@@ -51,6 +51,10 @@ in {
 
     virtualisation.spiceUSBRedirection.enable = cfg.usbRedirection.enable;
 
+    environment.sessionVariables.LIBVIRT_DEFAULT_URI = "qemu:///system";
+
+    networking.firewall.trustedInterfaces = ["virbr0"];
+
     frost.system.storage.impermanence.directories = [
       "/var/lib/libvirt"
     ];
