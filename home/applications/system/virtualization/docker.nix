@@ -14,7 +14,6 @@ in {
       pkgs.lazydocker
       pkgs.docker-credential-helpers
       pkgs.docker-language-server
-      pkgs.docker-compose-language-service
       pkgs.hadolint
     ];
   };

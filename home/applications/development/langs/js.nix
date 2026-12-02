@@ -10,8 +10,9 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      pkgs.vtsls # Brain
-      pkgs.prettierd
+      pkgs.vtsls # LSP (JS/TS)
+      pkgs.vscode-langservers-extracted # LSPs (HTML, CSS, JSON)
+      pkgs.prettierd # Formatter
     ];
   };
 }

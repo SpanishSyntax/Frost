@@ -11,8 +11,10 @@ in {
   config = lib.mkIf cfg.enable {
     home.packages = [
       pkgs.texlab # LSP
-      pkgs.texlivePackages.latexindent # Formatter
-      pkgs.proselint # Linter
+      pkgs.tex-fmt # Formatter
+      (pkgs.texlive.combine {
+        inherit (pkgs.texlive) scheme-minimal chktex;
+      }) # Linter (used natively by texlab)
     ];
   };
 }
