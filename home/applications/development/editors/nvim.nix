@@ -53,6 +53,9 @@ in {
         pkgs.ripgrep
         pkgs.fd
         pkgs.chafa
+        pkgs.tree-sitter
+        pkgs.gcc
+        pkgs.gnumake
       ];
 
       providers = {
