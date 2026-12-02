@@ -22,8 +22,13 @@ in {
       engine = {
         color = "always";
         log_level = "info";
+        image_copy_tmp_dir = "/var/lib/containers/tmp";
       };
     };
+
+    systemd.tmpfiles.rules = [
+      "d /var/lib/containers/tmp 0755 root root -"
+    ];
 
     frost.system.storage.impermanence.directories = [
       "/var/lib/containers"

@@ -4,7 +4,6 @@
   ...
 }: let
   cfg = config.frost.virtualization.stacks.pgadmin;
-  tmpDir = "/var/lib/containers/tmp";
 in {
   options.frost.virtualization.stacks.pgadmin = {
     enable = lib.mkEnableOption "pgAdmin 4 web interface";
@@ -78,9 +77,6 @@ in {
       environmentFiles = lib.optionals (cfg.sopsFile != null) [
         config.sops.secrets.pgadmin.path
       ];
-      environment = {
-        TMPDIR = tmpDir;
-      };
       extraOptions = ["--add-host=host.docker.internal:host-gateway"];
     };
   };

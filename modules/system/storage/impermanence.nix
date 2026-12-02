@@ -15,6 +15,11 @@ in {
       default = "/persist";
       description = "Root mount path for persistent storage.";
     };
+    persistMachineId = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether to persist /etc/machine-id in persistPath. Disable when managed declaratively (e.g. MicroVM SMBIOS machineId).";
+    };
     directories = lib.mkOption {
       type = lib.types.listOf lib.types.anything;
       default = [];
@@ -41,8 +46,8 @@ in {
         ++ cfg.directories;
 
       files =
-        [
-          "/etc/machine-id"
+        lib.optional cfg.persistMachineId "/etc/machine-id"
+        ++ [
           "/var/lib/systemd/credential.secret"
         ]
         ++ cfg.files;

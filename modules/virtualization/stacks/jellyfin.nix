@@ -4,7 +4,6 @@
   ...
 }: let
   cfg = config.frost.virtualization.stacks.jellyfin;
-  tmpDir = "/var/lib/containers/tmp";
 in {
   options.frost.virtualization.stacks.jellyfin = {
     enable = lib.mkEnableOption "Jellyfin";
@@ -62,13 +61,9 @@ in {
         "${toString cfg.port}:8096/tcp"
         "7359:7359/udp"
       ];
-      environment =
-        {
-          TMPDIR = tmpDir;
-        }
-        // lib.optionalAttrs (cfg.publishedServerUrl != null) {
-          JELLYFIN_PublishedServerUrl = cfg.publishedServerUrl;
-        };
+      environment = lib.optionalAttrs (cfg.publishedServerUrl != null) {
+        JELLYFIN_PublishedServerUrl = cfg.publishedServerUrl;
+      };
       volumes = [
         "/mnt/services/jellyfin/config:/config"
         "/mnt/services/jellyfin/cache:/cache"

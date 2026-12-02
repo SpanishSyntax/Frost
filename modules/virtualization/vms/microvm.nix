@@ -140,6 +140,11 @@ in {
     {
       microvm.host.enable = cfg.enable;
     }
+    # MicroVM guests declare /etc/machine-id statically from SMBIOS microvm.machineId;
+    # disable impermanence bind-mounting /persist/etc/machine-id to avoid collision.
+    (lib.mkIf ((config.microvm.machineId or null) != null) {
+      frost.system.storage.impermanence.persistMachineId = lib.mkDefault false;
+    })
     (lib.mkIf cfg.enable (let
       enabledVms = lib.filterAttrs (_name: vm: vm.enable) cfg.vms;
     in {
