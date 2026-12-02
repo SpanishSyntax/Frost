@@ -124,11 +124,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795295837,
-        "narHash": "sha256-/j0LioTH3ZdpaMsbYeq2mwsLOqhUC1JufVrHugHSkfY=",
+        "lastModified": 1796227182,
+        "narHash": "sha256-WuPTmcS+diSbHxH2MAKspfcpFgxNMI+DpSA1ULDEePI=",
         "owner": "SpanishSyntax",
         "repo": "Basecamp",
-        "rev": "559b312e9bba92ea807f33a96e4f59555547e51a",
+        "rev": "428c703dcccdd915450cf466f136051c77806adf",
         "type": "github"
       },
       "original": {
