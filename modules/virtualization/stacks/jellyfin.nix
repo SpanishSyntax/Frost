@@ -27,6 +27,31 @@ in {
       default = true;
       description = "Whether to open the Jellyfin port in the firewall.";
     };
+    configDir = lib.mkOption {
+      type = lib.types.str;
+      default = "/mnt/services/jellyfin/config";
+      description = "Host path bind-mounted to /config inside the Jellyfin container (SQLite DB, metadata, settings).";
+    };
+    cacheDir = lib.mkOption {
+      type = lib.types.str;
+      default = "/mnt/services/jellyfin/cache";
+      description = "Host path bind-mounted to /cache inside the Jellyfin container.";
+    };
+    mediaDir = lib.mkOption {
+      type = lib.types.str;
+      default = "/mnt/services/jellyfin/media";
+      description = "Host path bind-mounted to /media inside the Jellyfin container.";
+    };
+    extraMediaDir = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = "/mnt/services/jellyfin/media2";
+      description = "Optional secondary read-only media path bind-mounted to /media2.";
+    };
+    fontsDir = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = "/mnt/services/jellyfin/fonts";
+      description = "Optional custom fonts directory bind-mounted read-only to /usr/local/share/fonts/custom.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -64,13 +89,18 @@ in {
       environment = lib.optionalAttrs (cfg.publishedServerUrl != null) {
         JELLYFIN_PublishedServerUrl = cfg.publishedServerUrl;
       };
-      volumes = [
-        "/mnt/services/jellyfin/config:/config"
-        "/mnt/services/jellyfin/cache:/cache"
-        "/mnt/services/jellyfin/media:/media"
-        "/mnt/services/jellyfin/media2:/media2:ro"
-        "/mnt/services/jellyfin/fonts:/usr/local/share/fonts/custom:ro"
-      ];
+      volumes =
+        [
+          "${cfg.configDir}:/config"
+          "${cfg.cacheDir}:/cache"
+          "${cfg.mediaDir}:/media"
+        ]
+        ++ lib.optionals (cfg.extraMediaDir != null) [
+          "${cfg.extraMediaDir}:/media2:ro"
+        ]
+        ++ lib.optionals (cfg.fontsDir != null) [
+          "${cfg.fontsDir}:/usr/local/share/fonts/custom:ro"
+        ];
       extraOptions = [
         "--restart=unless-stopped"
       ];

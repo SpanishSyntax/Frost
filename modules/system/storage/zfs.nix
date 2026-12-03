@@ -12,6 +12,16 @@ in {
       default = [];
       description = "List of extra ZFS pools to import automatically on boot.";
     };
+    autoScrub = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether to enable periodic ZFS pool scrubbing.";
+    };
+    autoTrim = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether to enable periodic ZFS pool trimming.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -31,8 +41,8 @@ in {
     };
 
     services.zfs = {
-      autoScrub.enable = true;
-      trim.enable = true;
+      autoScrub.enable = cfg.autoScrub;
+      trim.enable = cfg.autoTrim;
     };
   };
 }
