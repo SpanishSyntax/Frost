@@ -1436,6 +1436,7 @@
         "snowpack": "snowpack",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
+        "subtui": "subtui",
         "tapes": "tapes",
         "tapes-deck": "tapes-deck",
         "zen-browser": "zen-browser"
@@ -1644,6 +1645,26 @@
       "original": {
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
+        "type": "github"
+      }
+    },
+    "subtui": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790950576,
+        "narHash": "sha256-sX6I9fqbHP26526dIOECTpEkw8Zj+87YBxjlC2/2olw=",
+        "owner": "MattiaPun",
+        "repo": "SubTUI",
+        "rev": "6229111adcc8ba850f8c84bf0df0b1172c32817b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MattiaPun",
+        "repo": "SubTUI",
         "type": "github"
       }
     },
