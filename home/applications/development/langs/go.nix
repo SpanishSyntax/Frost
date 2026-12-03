@@ -11,7 +11,7 @@ in {
   config = lib.mkIf cfg.enable {
     home.packages = [
       pkgs.gopls # Brain
-      pkgs.gotools # Janitor (goimports)
+      (lib.lowPrio pkgs.gotools) # Janitor (goimports); lowPrio avoids bin/play collision with sox
       pkgs.go-tools # Diagnostics (staticcheck)
       pkgs.golangci-lint # Diagnostics
     ];
