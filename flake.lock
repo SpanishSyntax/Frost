@@ -366,11 +366,11 @@
         "serpantinum-dots": "serpantinum-dots"
       },
       "locked": {
-        "lastModified": 1795289887,
-        "narHash": "sha256-/Rc0I47JypTLN24ogpEbuYuHipSwfgJetGhh6Bwqi14=",
+        "lastModified": 1796388387,
+        "narHash": "sha256-UbtvyfckAZW6/ymsCMYDsX3c5MbQnvpKIHMaeRSIWJE=",
         "owner": "SpanishSyntax",
         "repo": "featured-tapes",
-        "rev": "bac8beec6aee17dc34018c7f190bca63baeaa51e",
+        "rev": "5ef0ece62eaca678ca019a91494a4beecfa19f40",
         "type": "github"
       },
       "original": {
@@ -856,11 +856,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795295846,
-        "narHash": "sha256-bDKFYgwqLYAPqSRnB9WnGzPy+DUMpK5I+n0ZUywmMEM=",
+        "lastModified": 1796387073,
+        "narHash": "sha256-2OIv9j9CB4mMyeBlfp0Q9Hp2eqBdVFR0hcITopjZKJo=",
         "owner": "SpanishSyntax",
         "repo": "Helm",
-        "rev": "78eddfcbcc29514b2dd0a50a2bcf78a72815a70e",
+        "rev": "f3ef9ca9c0d71f93e209ff993c939fc9787c01c2",
         "type": "github"
       },
       "original": {

@@ -73,6 +73,25 @@ in {
       '';
     };
 
+    installApps = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Whether `featured-tapes` should also install each rice's bundled user-facing apps
+        (terminals, shells, editors, file managers such as `foot`, `ghostty`, `fish`, `helix`, `micro`).
+        Set to `false` if you manage your own terminal/shell/editor stack and only want core shell/bar/font runtime deps.
+      '';
+    };
+
+    excludePackages = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      example = ["foot" "fish" "ghostty"];
+      description = ''
+        List of package `pname`s (or `name`s) to omit from `featured-tapes`'s `home.packages`.
+      '';
+    };
+
     localTapes = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [];
@@ -96,6 +115,7 @@ in {
       programs.featured-tapes = {
         enable = true;
         tapes = cfg.featured;
+        inherit (cfg) installApps excludePackages;
       };
     })
     (lib.mkIf (cfg.localTapes != []) {
