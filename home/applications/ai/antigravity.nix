@@ -30,7 +30,6 @@ in {
       ".gemini/config/GEMINI.md".source = mkSource "GEMINI.md";
       ".gemini/config/skills".source = mkSource "skills";
       ".gemini/config/agents".source = mkSource "agents";
-      ".gemini/antigravity-cli/settings.json".source = mkSource "settings.json";
     };
   });
 }
