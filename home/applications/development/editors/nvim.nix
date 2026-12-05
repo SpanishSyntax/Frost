@@ -15,11 +15,31 @@
     } ''
       resvg -w 1024 "${inputs.self}/assets/wordmark.svg" $out
     '';
+
+  nvimLaunch = pkgs.writeShellScriptBin "nvim-launch" ''
+    term="''${TERMINAL:-kitty}"
+    if [ -n "''${1:-}" ] && [ -e "$1" ]; then
+      if [ -d "$1" ]; then
+        cd "$1" || true
+        exec "$term" -e nvim
+      else
+        cd "$(dirname "$1")" || true
+        exec "$term" -e nvim "$@"
+      fi
+    else
+      exec "$term" -e nvim "$@"
+    fi
+  '';
 in {
   imports = [inputs.mnw.homeManagerModules.mnw];
 
   options.frost.home.apps.development.editors.nvim = {
     enable = lib.mkEnableOption "Neovim";
+    defaultFor = lib.mkOption {
+      type = lib.types.either lib.types.bool (lib.types.listOf lib.types.str);
+      default = false;
+      description = "Set Neovim as XDG default (`true` for all text/code formats, or a list of MIME groups/types with optional `!` exclusions).";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -29,7 +49,23 @@ in {
         then config.programs.mnw.finalPackage.devMode
         else config.programs.mnw.finalPackage
       )
+      nvimLaunch
     ];
+
+    xdg.desktopEntries.nvim = {
+      name = "Neovim";
+      genericName = "Text Editor";
+      comment = "Edit text files";
+      exec = "${nvimLaunch}/bin/nvim-launch %F";
+      icon = "nvim";
+      terminal = false;
+      type = "Application";
+      categories = ["Utility" "TextEditor" "Development"];
+      mimeType = env.xdg.mimeGroups.text;
+    };
+
+    frost.home.environment.xdg.defaultApplications =
+      env.xdg.mkMimeDefaults "nvim.desktop" ["text"] cfg.defaultFor;
 
     home.sessionVariables = {
       EDITOR = "nvim";

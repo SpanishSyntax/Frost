@@ -8,7 +8,10 @@
 
     apps = {
       development = {
-        editors.nvim.enable = true;
+        editors.nvim = {
+          enable = true;
+          defaultFor = true;
+        };
         langs = {
           bash.enable = true;
           matlab.enable = true;
@@ -23,7 +26,10 @@
       };
 
       graphics = {
-        viewers.gnome_image_viewer.enable = true;
+        viewers.gnome_image_viewer = {
+          enable = true;
+          defaultFor = true;
+        };
       };
 
       media = {
@@ -31,13 +37,19 @@
       };
 
       network = {
-        browsers.firefox.enable = true;
+        browsers.firefox = {
+          enable = true;
+          defaultFor = true;
+        };
         remote.dnsutils.enable = true;
       };
 
       office = {
         readers = {
-          sioyek.enable = true;
+          sioyek = {
+            enable = true;
+            defaultFor = true;
+          };
           zathura.enable = true;
         };
       };
@@ -57,7 +69,10 @@
           zip.enable = true;
         };
         desktop = {
-          gnome_files.enable = true;
+          gnome_files = {
+            enable = true;
+            defaultFor = true;
+          };
           gnome_system_monitor.enable = true;
         };
         shell = {
@@ -69,7 +84,10 @@
           fzf.enable = true;
           glow.enable = true;
           jq.enable = true;
-          kitty.enable = true;
+          kitty = {
+            enable = true;
+            defaultFor = true;
+          };
           ripgrep.enable = true;
           starship.enable = true;
           tmux.enable = true;
