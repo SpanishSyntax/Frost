@@ -12,9 +12,7 @@ in {
     home.packages = [
       pkgs.texlab # LSP
       pkgs.tex-fmt # Formatter
-      (pkgs.texlive.combine {
-        inherit (pkgs.texlive) scheme-minimal chktex;
-      }) # Linter (used natively by texlab)
+      (pkgs.texliveMinimal.withPackages (ps: [ps.chktex])) # Linter (used natively by texlab)
     ];
   };
 }
