@@ -50,13 +50,63 @@
       "video/x-msvideo"
     ];
 
+    audio = [
+      "audio/mpeg"
+      "audio/mp4"
+      "audio/flac"
+      "audio/x-flac"
+      "audio/ogg"
+      "audio/x-vorbis+ogg"
+      "audio/opus"
+      "audio/x-opus+ogg"
+      "audio/wav"
+      "audio/x-wav"
+      "audio/aac"
+      "audio/webm"
+      "audio/x-m4a"
+    ];
+
     archive = [
       "application/zip"
       "application/x-tar"
       "application/gzip"
+      "application/x-compressed-tar"
+      "application/bzip2"
+      "application/x-bzip2"
+      "application/x-bzip-compressed-tar"
       "application/x-xz"
+      "application/x-xz-compressed-tar"
+      "application/zstd"
+      "application/x-zstd-compressed-tar"
       "application/x-7z-compressed"
       "application/vnd.rar"
+    ];
+
+    document = [
+      "application/vnd.oasis.opendocument.text"
+      "application/vnd.oasis.opendocument.text-template"
+      "application/msword"
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
+      "application/rtf"
+      "text/rtf"
+    ];
+
+    spreadsheet = [
+      "application/vnd.oasis.opendocument.spreadsheet"
+      "application/vnd.oasis.opendocument.spreadsheet-template"
+      "application/vnd.ms-excel"
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.template"
+    ];
+
+    presentation = [
+      "application/vnd.oasis.opendocument.presentation"
+      "application/vnd.oasis.opendocument.presentation-template"
+      "application/vnd.ms-powerpoint"
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      "application/vnd.openxmlformats-officedocument.presentationml.slideshow"
+      "application/vnd.openxmlformats-officedocument.presentationml.template"
     ];
 
     text = [
@@ -68,7 +118,18 @@
       "text/x-c++src"
       "text/x-go"
       "text/x-java"
+      "text/javascript"
+      "application/javascript"
       "text/x-javascript"
+      "text/typescript"
+      "application/typescript"
+      "text/x-typescript"
+      "text/css"
+      "application/json"
+      "application/xml"
+      "text/xml"
+      "text/csv"
+      "text/tab-separated-values"
       "text/x-julia"
       "text/x-lua"
       "text/x-nix"
@@ -77,6 +138,7 @@
       "text/x-sh"
       "text/markdown"
       "text/x-tex"
+      "text/vnd.typst"
       "text/x-typst"
       "application/toml"
       "application/yaml"
@@ -108,6 +170,20 @@
 
   conflicts =
     lib.filterAttrs (_: apps: builtins.length (lib.unique apps) > 1) cfg.defaultApplications;
+
+  typescriptMime = pkgs.writeTextDir "share/mime/packages/frost-typescript.xml" ''
+    <?xml version="1.0" encoding="UTF-8"?>
+    <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+      <mime-type type="application/typescript">
+        <comment>TypeScript source code</comment>
+        <sub-class-of type="text/javascript"/>
+        <glob pattern="*.ts" weight="60"/>
+        <glob pattern="*.tsx" weight="60"/>
+        <glob pattern="*.mts" weight="60"/>
+        <glob pattern="*.cts" weight="60"/>
+      </mime-type>
+    </mime-info>
+  '';
 in {
   options.frost.home.environment.xdg = {
     enable = lib.mkEnableOption "XDG";
@@ -149,6 +225,7 @@ in {
       xdg-user-dirs
       xdg-user-dirs-gtk
       xdg-utils
+      typescriptMime
     ];
 
     xdg = {
