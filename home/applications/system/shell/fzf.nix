@@ -22,13 +22,14 @@ in {
 
       defaultCommand = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
 
-      fileWidgetCommand = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
-      changeDirWidgetCommand = "fd --type d --strip-cwd-prefix --hidden --exclude .git";
-
-      fileWidgetOptions = [
-        "--preview '${lib.getExe pkgs.bat} --color=always --line-range :500 {}'"
-      ];
-      historyWidgetOptions = ["--sort" "--exact"];
+      fileWidget = {
+        command = "fd --type f --strip-cwd-prefix --hidden --exclude .git";
+        options = [
+          "--preview '${lib.getExe pkgs.bat} --color=always --line-range :500 {}'"
+        ];
+      };
+      changeDirWidget.command = "fd --type d --strip-cwd-prefix --hidden --exclude .git";
+      historyWidget.options = ["--sort" "--exact"];
     };
   };
 }

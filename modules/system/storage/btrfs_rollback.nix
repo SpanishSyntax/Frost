@@ -18,7 +18,6 @@ in {
 
   config = lib.mkIf (cfg.enable && cfg.rollbackBtrfsInitrd) {
     boot.initrd.supportedFilesystems = ["btrfs"];
-    boot.initrd.systemd.enable = true;
 
     boot.initrd.systemd.storePaths = [
       pkgs.btrfs-progs

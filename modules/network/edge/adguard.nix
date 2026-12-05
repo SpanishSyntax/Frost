@@ -117,10 +117,11 @@ in {
     services.adguardhome = {
       enable = true;
       openFirewall = cfg.openFirewall;
-      host = "0.0.0.0";
-      port = cfg.port;
       settings =
         lib.recursiveUpdate {
+          http = {
+            address = "0.0.0.0:${toString cfg.port}";
+          };
           dns = {
             bootstrap_dns = cfg.bootstrapDns;
             upstream_dns = cfg.upstreamDns;

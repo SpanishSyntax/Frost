@@ -226,10 +226,7 @@ in {
       };
     })
     (lib.mkIf cfg.guest.optimizations.enable {
-      # 1. Sub-second boot: Bypass systemd stage-1 initrd in favor of fast scripted initrd
-      boot.initrd.systemd.enable = lib.mkDefault false;
-
-      # 2. Prevent bundling hundreds of physical SATA/SCSI/USB drivers into the guest initrd
+      # 1. Prevent bundling hundreds of physical SATA/SCSI/USB drivers into the guest initrd
       boot.initrd.includeDefaultModules = lib.mkDefault false;
 
       # 3. Embed only virtio hypervisor drivers and guest filesystems
@@ -260,10 +257,10 @@ in {
       systemd.services.lastlog2-import.enable = lib.mkForce false;
 
       # 6. Volatile in-memory logs capped at 32MB to protect virtual image wear
-      services.journald.extraConfig = ''
-        Storage=volatile
-        RuntimeMaxUse=32M
-      '';
+      services.journald.settings.Journal = {
+        Storage = lib.mkDefault "volatile";
+        RuntimeMaxUse = lib.mkDefault "32M";
+      };
     })
   ];
 }

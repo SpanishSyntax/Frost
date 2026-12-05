@@ -24,6 +24,5 @@
     ];
 
     consoleLogLevel = lib.mkDefault 3;
-    initrd.verbose = lib.mkDefault false;
   };
 }

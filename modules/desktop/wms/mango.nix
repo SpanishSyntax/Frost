@@ -20,7 +20,7 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    programs.mangowc = {
+    programs.mango = {
       enable = true;
       package = pkgs.mangowc.override {
         enableXWayland = cfg.xwayland.enable;
