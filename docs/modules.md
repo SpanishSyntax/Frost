@@ -115,7 +115,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `browsers` | `chrome`, `firefox`, `tor`, `zen` | Hardened and daily-driver web browsers |
+| `browsers` | `chrome`, `firefox`, `ladybird`, `tor`, `zen` | Hardened and daily-driver web browsers |
 | `chat` | `discord`, `teams`, `telegram`, `tut`, `whatsapp` | Desktop and TUI messaging clients |
 | `remote` | `dnsutils`, `eduvpn`, `gnome_network_displays`, `iperf`, `kde_connect`, `mappers`, `openssl`, `remmina` | Network diagnostics, VPN clients, Miracast displays, and RDP/VNC clients |
 | `transfer` | `aria2`, `gnome_torrents`, `parabolic` | Multi-connection downloaders, BitTorrent, and media streams |
