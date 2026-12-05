@@ -17,7 +17,13 @@
     '';
 
   nvimLaunch = pkgs.writeShellScriptBin "nvim-launch" ''
-    term="''${TERMINAL:-kitty}"
+    term="''${TERMINAL:-}"
+    if [ -z "$term" ]; then
+      def="$(xdg-mime query default x-scheme-handler/terminal 2>/dev/null || true)"
+      term="''${def%.desktop}"
+    fi
+    term="''${term:-foot}"
+
     if [ -n "''${1:-}" ] && [ -e "$1" ]; then
       if [ -d "$1" ]; then
         cd "$1" || true
@@ -68,7 +74,8 @@ in {
       env.xdg.mkMimeDefaults "nvim.desktop" ["text"] cfg.defaultFor;
 
     home.sessionVariables = {
-      EDITOR = "nvim";
+      EDITOR = lib.mkDefault "nvim";
+    } // lib.optionalAttrs (cfg.defaultFor != false && cfg.defaultFor != []) {
       VISUAL = "nvim";
     };
 

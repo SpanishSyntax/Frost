@@ -21,6 +21,10 @@ in {
       pkgs.vscode
     ];
 
+    home.sessionVariables = lib.mkIf (cfg.defaultFor != false && cfg.defaultFor != []) {
+      VISUAL = "code";
+    };
+
     frost.home.environment.xdg.defaultApplications =
       xdg.mkMimeDefaults "code.desktop" ["text"] cfg.defaultFor;
   };

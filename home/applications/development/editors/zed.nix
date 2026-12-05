@@ -21,6 +21,10 @@ in {
       pkgs.zed-editor-fhs
     ];
 
+    home.sessionVariables = lib.mkIf (cfg.defaultFor != false && cfg.defaultFor != []) {
+      VISUAL = "zeditor";
+    };
+
     frost.home.environment.xdg.defaultApplications =
       xdg.mkMimeDefaults "dev.zed.Zed.desktop" ["text"] cfg.defaultFor;
   };
