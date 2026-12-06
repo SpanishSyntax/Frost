@@ -83,9 +83,94 @@
       }
     '';
   };
+  wlumaToggle = pkgs.writeShellApplication {
+    name = "wluma-toggle";
+    runtimeInputs = [
+      pkgs.libnotify
+      pkgs.systemd
+    ];
+    text = ''
+      ACTION="''${1:-toggle}"
+      QUIET=0
+      if [ "$ACTION" = "--quiet" ]; then
+        QUIET=1
+        ACTION="toggle"
+      elif [ "''${2:-}" = "--quiet" ]; then
+        QUIET=1
+      fi
+
+      notify_state() {
+        local state="$1"
+        local icon="$2"
+        [ "$QUIET" -eq 1 ] && return 0
+        notify-send \
+          -a "Auto-Brightness" \
+          -i "$icon" \
+          -u low \
+          -h string:x-canonical-private-synchronous:wluma-toggle \
+          "Auto-Brightness" "$state" || true
+      }
+
+      is_active() {
+        systemctl --user is-active --quiet wluma.service
+      }
+
+      start_wluma() {
+        if systemctl --user start wluma.service && is_active; then
+          notify_state "Enabled (ambient light sensor)" "display-brightness-symbolic"
+        else
+          notify_state "Failed to start wluma" "dialog-warning-symbolic"
+          exit 1
+        fi
+      }
+
+      stop_wluma() {
+        systemctl --user stop wluma.service
+        notify_state "Disabled (manual brightness)" "display-brightness-off-symbolic"
+      }
+
+      case "$ACTION" in
+        toggle)
+          if is_active; then
+            stop_wluma
+          else
+            start_wluma
+          fi
+          ;;
+        on|enable|start)
+          start_wluma
+          ;;
+        off|disable|stop)
+          stop_wluma
+          ;;
+        status)
+          if is_active; then
+            echo "enabled"
+            exit 0
+          else
+            echo "disabled"
+            exit 1
+          fi
+          ;;
+        *)
+          echo "Usage: wluma-toggle [toggle|on|off|status] [--quiet]" >&2
+          exit 2
+          ;;
+      esac
+    '';
+  };
 in {
   options.frost.hardware.sensors.wluma = {
     enable = lib.mkEnableOption "wluma Wayland automatic brightness daemon";
+
+    autoStart = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Whether to start `wluma.service` automatically with `graphical-session.target`.
+        Set to `false` to leave auto-brightness disabled at login and toggle it on demand via `wluma-toggle`.
+      '';
+    };
 
     package = lib.mkOption {
       type = lib.types.package;
@@ -130,7 +215,10 @@ in {
   config = lib.mkIf cfg.enable {
     frost.hardware.sensors.iio.enable = lib.mkDefault true;
 
-    environment.systemPackages = [cfg.package];
+    environment.systemPackages = [
+      cfg.package
+      wlumaToggle
+    ];
 
     # Allow the active seat user and `video` group to write sysfs backlight brightness
     services.udev.extraRules = ''
@@ -146,7 +234,7 @@ in {
       description = "wluma automatic Wayland display brightness daemon";
       partOf = ["graphical-session.target"];
       after = ["graphical-session.target"];
-      wantedBy = ["graphical-session.target"];
+      wantedBy = lib.optionals cfg.autoStart ["graphical-session.target"];
       unitConfig.ConditionEnvironment = [
         "WAYLAND_DISPLAY"
         "!XDG_CURRENT_DESKTOP=GNOME"
