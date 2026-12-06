@@ -14,6 +14,40 @@
     ["${cfg.package}/bin/astra-airlock"]
     ++ map lib.escapeShellArg cfg.extraArgs
   );
+  kanshiConfig = pkgs.writeText "permafrost-kanshi.conf" ''
+    profile undocked {
+      output "${cfg.primaryOutput}" enable position 0,0
+    }
+
+    profile docked-single {
+      output "${cfg.primaryOutput}" enable position 0,0
+      output * disable
+    }
+
+    profile docked-multi {
+      output "${cfg.primaryOutput}" enable position 0,0
+      ...output * disable
+    }
+  '';
+  airlockSession = pkgs.writeShellApplication {
+    name = "permafrost-session";
+    runtimeInputs = [pkgs.kanshi];
+    text = ''
+      kanshi -c ${lib.escapeShellArg kanshiConfig} &
+      kanshi_pid=$!
+      cleanup() {
+        kill "$kanshi_pid" 2>/dev/null || true
+        wait "$kanshi_pid" 2>/dev/null || true
+      }
+      trap cleanup EXIT INT TERM
+
+      ${airlockCmd}
+    '';
+  };
+  sessionCmd =
+    if cfg.primaryOutput != null
+    then lib.getExe airlockSession
+    else airlockCmd;
 in {
   options.frost.desktop.dms.permafrost = {
     enable = lib.mkEnableOption "PermaFrost Material 3 display manager greeter";
@@ -27,21 +61,35 @@ in {
       default = "cage";
       description = "The Wayland compositor to run the greeter in.";
     };
+    primaryOutput = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "eDP-1";
+      description = ''
+        Pin the greeter to a single named output (e.g. `"eDP-1"`). Launches
+        `kanshi` alongside `astra-airlock` inside Cage so external displays are
+        disabled at startup and stay disabled across hotplug/wake events.
+      '';
+    };
     cageMode = lib.mkOption {
       type = lib.types.enum ["last" "extend"];
-      default = "last";
+      default =
+        if cfg.primaryOutput != null
+        then "extend"
+        else "last";
+      defaultText = lib.literalExpression ''if config.frost.desktop.dms.permafrost.primaryOutput != null then "extend" else "last"'';
       description = ''
         Cage multi-monitor mode (`-m`). `"last"` renders only on the
         last-connected output (preventing stretching across multiple screens);
-        `"extend"` enables all connected outputs (required when selecting a
-        specific output via `extraArgs` like `["--only" "eDP-1"]`).
+        `"extend"` enables all connected outputs (used when `primaryOutput` or
+        manual `extraArgs` manage outputs via `wlr-output-management`).
       '';
     };
     extraArgs = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [];
-      example = ["--only" "HDMI-A-1"];
-      description = "Extra CLI arguments passed to `astra-airlock` (e.g. `wlr-randr` monitor flags).";
+      example = ["--tty"];
+      description = "Extra CLI arguments passed to `astra-airlock`.";
     };
   };
 
@@ -51,7 +99,7 @@ in {
       settings.default_session = {
         command =
           if cfg.compositor == "cage"
-          then "${pkgs.cage}/bin/cage -s -m ${cfg.cageMode} -- ${airlockCmd} >/dev/null 2>&1"
+          then "${pkgs.cage}/bin/cage -s -m ${cfg.cageMode} -- ${sessionCmd} >/dev/null 2>&1"
           else "${pkgs.hyprland}/bin/Hyprland >/dev/null 2>&1";
         user = "greeter";
       };
