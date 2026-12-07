@@ -1946,11 +1946,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796488567,
-        "narHash": "sha256-0CnyvnYYldPYyK/rYBqKO55pzqMzKtLU+ZY3ncYDdbM=",
+        "lastModified": 1796674430,
+        "narHash": "sha256-VjzwvPvFH+DNj0Wpp7WCjB0kupuAeK1e08wDhWkXK2U=",
         "owner": "SpanishSyntax",
         "repo": "tapes",
-        "rev": "11f0cfa2ce7c6dd23a4753ee2b75eb392370e4ef",
+        "rev": "12ad39d5e0d5953ccf24521f299c70abfc7a1c14",
         "type": "github"
       },
       "original": {
@@ -1970,11 +1970,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796132424,
-        "narHash": "sha256-TJbR6qZeSGdSIZPHVbKisn2hvZB6aZEUXzLM4+/QibY=",
+        "lastModified": 1796674430,
+        "narHash": "sha256-w9fe0GEAKl3+8LkntqkXUmxiDgV3fL/1UhbDKsMDWKc=",
         "owner": "SpanishSyntax",
         "repo": "tapes-deck",
-        "rev": "82908b09b69934c01c3dad5819a6ad643c7079c3",
+        "rev": "ea5ac55bc2f8776cfefc286a107d78993c033a2b",
         "type": "github"
       },
       "original": {
