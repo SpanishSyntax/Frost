@@ -28,7 +28,7 @@ Frost provides a strict 2-level option hierarchy for system-level NixOS modules 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `audio` | `pipewire` | Low-latency PipeWire sound server with ALSA, PulseAudio, and JACK emulation |
+| `audio` | `pipewire` | Low-latency PipeWire sound server with `rtkit`, ALSA/PulseAudio/JACK emulation, and dynamic sample-rate switching (`clock.rate`, `clock.allowedRates`) |
 | `peripherals` | `bluetooth`, `gpu_screen_recorder`, `i2c`, `printing`, `uinput` | BlueZ stack, KMS `gpu-screen-recorder` wrappers, I2C bus support, CUPS printing, and `uinput` permissions |
 | `power` | `power` (`frost.hardware.power`) | Laptop power profiles, TLP / thermal management, and battery charge thresholds |
 | `sensors` | `iio`, `wluma` | `iio-sensor-proxy` accelerometer/ALS daemon and `wluma` Wayland auto-brightness (`autoStart`, `capturer = "none" \| "wayland"`, `keyboardBacklight`, `wluma-toggle` CLI, udev backlight rules) |
