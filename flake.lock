@@ -145,11 +145,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796491348,
-        "narHash": "sha256-a/7vvHaWzusVSjobn3WTkGPhf+0XGE8veAlktnxUTuw=",
+        "lastModified": 1796737086,
+        "narHash": "sha256-TvEfA4j5kM3AD9BynZF+hrmHiXhhHy6tOTYqOVi6vhw=",
         "owner": "SpanishSyntax",
         "repo": "Beacon",
-        "rev": "5b5b2009cf7c69ec8c72fb9ccec1137170cec207",
+        "rev": "5e1bb4f20a785e8a786ae8f8cbbbf9b745124e27",
         "type": "github"
       },
       "original": {
