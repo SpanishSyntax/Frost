@@ -230,11 +230,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796492506,
-        "narHash": "sha256-Xe/XMREBux1nyOVKe78Ickbb8Vdw6RCeBa997tzir90=",
+        "lastModified": 1796814757,
+        "narHash": "sha256-ofhVBLiTMzaHQMG1s/2F3qUVzgtNrFN4DaSXxE2q01o=",
         "owner": "SpanishSyntax",
         "repo": "Igloo",
-        "rev": "71acacc07c7e089463e799df522de223460bcb63",
+        "rev": "5a9276f6cb653bca8a9e6b70621105a8bcd0520a",
         "type": "github"
       },
       "original": {
