@@ -1,20 +1,15 @@
 # Antigravity Global Environment Rules
 
-## 1. Tooling Priority: Sled MCP Preference
-When inspecting the filesystem, git repositories, docker containers, systemd units, or Nix configuration:
-- **DO NOT** use `run_command` for standard unix/git/inspection commands (`ls`, `cat`, `head`, `tail`, `tree`, `find`, `grep`, `stat`, `git status`, `git diff`, `git log`, `docker ps`, `systemctl status`, etc.).
-- **ALWAYS** call the `sled` MCP server using `call_mcp_tool`.
-  - **`sled/ls`**: `{"path": ".", "all_files": false, "long": false}` (filters out `.git`, `node_modules`, `result`, `.direnv`, `__pycache__`, etc.)
-  - **`sled/tree`**: `{"path": ".", "max_depth": 3}`
-  - **`sled/cat`**: `{"path": "...", "max_lines": 200}`
-  - **`sled/head`** / **`sled/tail`**: `{"path": "...", "lines": 50}`
-  - **`sled/grep`**: `{"path": "...", "pattern": "..."}`
-  - **`sled/find`**: `{"path": "...", "name": "*pattern*"}`
-  - **`sled/git_status`**, **`sled/git_diff`**, **`sled/git_log`**
-  - **`sled/nix_flake_check`**, **`sled/nix_flake_show`**, **`sled/nixos_generations`**
-  - **`sled/docker_ps`**, **`sled/docker_logs`**
-  - **`sled/systemctl_status`**, **`sled/journalctl`**
-- Reserve `run_command` strictly for commands without atomic MCP equivalents (e.g. running builds, test suites, or execution scripts).
+## 1. Tooling Priority: Native, Specialized MCPs & Sled
+Choose the right tool tier for the job rather than forcing every shell/file call through one server:
+- **File Reads, Edits & Code Search**: Prefer the harness's built-in file tools (`read_file`, `write_file`, `edit_file`) and search/terminal tools for routine file inspection and edits.
+- **Specialized Domain MCPs First**:
+  - Use **`nixos`** (`mcp-nixos`) when querying nixpkgs packages, NixOS options, Home Manager options, FlakeHub, or Noogle signatures.
+  - Use **`context7`** for live library/framework documentation and **`fetch`** for retrieving web pages.
+  - When connected via the Meta-MCP **`gateway`**, use `gateway_search_tools` / `gateway_invoke` to discover and invoke `nixos`, `context7`, `fetch`, `colab`, and `sled` tools on demand.
+- **Sled MCP (`sled`)**:
+  - Prefer **`sled`** for **Icebergs ecosystem tools** (`snowpack_*`, bridged tools) and **structured host/ops inspection** (`docker_ps`, `docker_logs`, `systemctl_status`, `journalctl`, `nixos_generations`, `nix_flake_check`, `git_status`, `git_diff`, `git_log`, `ss_ports`, `ip_addr`) instead of ad-hoc `bash` pipelines.
+- **Shell Execution (`run_command`)**: Use for builds, test suites, flake updates, and execution scripts without an MCP equivalent.
 
 ## 2. Frost Architecture Conventions
 When generating or modifying Nix code in Frost:

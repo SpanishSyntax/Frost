@@ -67,7 +67,7 @@ in {
         };
         "gpg \"ssh\"" = {
           allowedSignersFile = "~/.ssh/allowed_signers";
-          defaultKeyCommand = "ssh-add -L";
+          defaultKeyCommand = "sh -c 'ssh-add -L | sed s/^/key::/'";
         };
       };
     };
