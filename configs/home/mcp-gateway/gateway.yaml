@@ -1,0 +1,20 @@
+# Frost MCP Gateway Starter Configuration
+# Managed live via `mcp-tui` or `mcp-gateway add/remove` (hot-reloads in ~8ms)
+# Secrets: add sops-nix/env files under `env_files` and reference `${VAR}` in backend `env`.
+
+server:
+  host: "127.0.0.1"
+  port: 39400
+
+auth:
+  enabled: false
+
+meta_mcp:
+  enabled: true
+  cache_tools: true
+
+backends:
+  sled:
+    command: "sled serve"
+    description: "Sled atomic host/ops & Icebergs MCP bridge"
+    enabled: true
