@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.frost.hardware.peripherals.gpu_screen_recorder;
@@ -11,5 +12,14 @@ in {
 
   config = lib.mkIf cfg.enable {
     programs.gpu-screen-recorder.enable = true;
+
+    hardware.graphics = {
+      enable = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        intel-vaapi-driver
+        libvdpau-va-gl
+      ];
+    };
   };
 }
