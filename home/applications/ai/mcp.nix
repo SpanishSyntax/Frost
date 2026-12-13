@@ -5,11 +5,7 @@
   ...
 }: let
   cfg = config.frost.home.apps.ai.mcp;
-  gatewayLinkPath = "${config.xdg.configHome}/mcp-gateway/gateway.yaml";
-  gatewayLivePath =
-    if cfg.manageConfig
-    then toString (config.frost.home.environment.mkImpureSource "mcp-gateway/gateway.yaml")
-    else gatewayLinkPath;
+  yamlFormat = pkgs.formats.yaml {};
 
   colabMcpWrapper = pkgs.writeShellApplication {
     name = "colab-mcp";
@@ -19,181 +15,295 @@
     '';
   };
 
-  enabledServerPackages =
-    lib.optional cfg.packages.nixos.enable pkgs.mcp-nixos
-    ++ lib.optional cfg.packages.context7.enable pkgs.context7-mcp
-    ++ lib.optional cfg.packages.fetch.enable pkgs.mcp-server-fetch
-    ++ lib.optional cfg.packages.colab.enable colabMcpWrapper
-    ++ lib.optional cfg.packages.filesystem.enable pkgs.mcp-server-filesystem
-    ++ lib.optional cfg.packages.git.enable pkgs.mcp-server-git
-    ++ lib.optional cfg.packages.memory.enable pkgs.mcp-server-memory
-    ++ lib.optional cfg.packages.sequentialThinking.enable pkgs.mcp-server-sequential-thinking
-    ++ lib.optional cfg.packages.playwright.enable pkgs.playwright-mcp
-    ++ lib.optional cfg.packages.github.enable pkgs.github-mcp-server
-    ++ cfg.packages.extra;
-
-  mcpTuiPkg = pkgs.writeShellApplication {
-    name = "mcp-tui";
-    runtimeInputs = [cfg.package pkgs.fzf pkgs.yq-go];
+  postgresMcpWrapper = pkgs.writeShellApplication {
+    name = "postgres-mcp";
+    runtimeInputs = [pkgs.uv pkgs.python3];
     text = ''
-      RAW_CFG="''${MCP_GATEWAY_CONFIG:-''${XDG_CONFIG_HOME:-$HOME/.config}/mcp-gateway/gateway.yaml}"
-      CFG="$(readlink -f "$RAW_CFG" 2>/dev/null || printf '%s' "$RAW_CFG")"
-
-      ensure_cfg() {
-        if [[ ! -f "$CFG" ]]; then
-          mkdir -p "$(dirname "$CFG")"
-          printf 'backends: {}\n' > "$CFG"
-        fi
-      }
-
-      cmd_list() {
-        ensure_cfg
-        local names
-        names="$(yq -r '.backends // {} | keys | .[]' "$CFG" 2>/dev/null || true)"
-        if [[ -z "$names" ]]; then
-          echo "No backends configured in $CFG"
-          return 0
-        fi
-        while IFS= read -r name; do
-          [[ -z "$name" ]] && continue
-          local enabled kind target
-          enabled="$(yq -r ".backends.\"$name\".enabled // true" "$CFG")"
-          if [[ "$(yq -r ".backends.\"$name\" | has(\"http_url\")" "$CFG")" == "true" ]]; then
-            kind="http"
-            target="$(yq -r ".backends.\"$name\".http_url" "$CFG")"
-          elif [[ "$(yq -r ".backends.\"$name\" | has(\"a2a_url\")" "$CFG")" == "true" ]]; then
-            kind="a2a"
-            target="$(yq -r ".backends.\"$name\".a2a_url" "$CFG")"
-          else
-            kind="stdio"
-            target="$(yq -r ".backends.\"$name\".command // \"\"" "$CFG")"
-          fi
-          printf '%-20s [%-8s] %-6s %s\n' "$name" "$( [[ "$enabled" == "true" ]] && echo enabled || echo disabled )" "$kind" "$target"
-        done <<< "$names"
-      }
-
-      cmd_toggle() {
-        local name="$1"
-        ensure_cfg
-        local cur next
-        cur="$(yq -r ".backends.\"$name\".enabled // true" "$CFG")"
-        if [[ "$cur" == "true" ]]; then
-          next="false"
-        else
-          next="true"
-        fi
-        yq -i ".backends.\"$name\".enabled = $next" "$CFG"
-        echo "Set '$name' enabled=$next in $CFG (gateway hot-reloads automatically)"
-      }
-
-      cmd_remove() {
-        local name="$1"
-        ensure_cfg
-        mcp-gateway remove -c "$CFG" "$name"
-      }
-
-      cmd_tui() {
-        ensure_cfg
-        while true; do
-          local list_output choice name action spec
-          list_output="$(cmd_list)"
-          choice="$(
-            {
-              echo "[+] Add new MCP backend"
-              echo "[?] Doctor (health check)"
-              echo "[%] Stats (token savings)"
-              echo "[e] Edit gateway.yaml"
-              echo "$list_output"
-            } | fzf --height=80% --border --prompt="mcp-tui ($CFG)> " \
-              --header="Enter: act on item | Esc: quit" \
-              --preview="item=\$(echo {} | awk '{print \$1}'); if [[ \"\$item\" != '['* ]]; then yq -C \".backends.\\\"\$item\\\"\" \"$CFG\" 2>/dev/null; else echo \"Action: {}\"; fi" || true
-          )"
-          [[ -z "$choice" ]] && break
-          case "$choice" in
-            "[+] Add new MCP backend")
-              read -r -p "Backend name: " name
-              [[ -z "$name" ]] && continue
-              read -r -p "Command or http_url (leave blank for built-in registry): " spec
-              if [[ -z "$spec" ]]; then
-                mcp-gateway add -c "$CFG" "$name" || true
-              elif [[ "$spec" == http://* || "$spec" == https://* ]]; then
-                mcp-gateway add -c "$CFG" --url "$spec" "$name" || true
-              else
-                mcp-gateway add -c "$CFG" --command "$spec" "$name" || true
-              fi
-              read -r -p "Press Enter to continue..." _
-              ;;
-            "[?] Doctor (health check)")
-              mcp-gateway doctor -c "$CFG" || true
-              read -r -p "Press Enter to continue..." _
-              ;;
-            "[%] Stats (token savings)")
-              mcp-gateway stats -c "$CFG" || true
-              read -r -p "Press Enter to continue..." _
-              ;;
-            "[e] Edit gateway.yaml")
-              "''${EDITOR:-nvim}" "$CFG"
-              ;;
-            *)
-              name="$(awk '{print $1}' <<< "$choice")"
-              [[ -z "$name" ]] && continue
-              action="$(printf '%s\n' "toggle" "remove" "back" | fzf --height=25% --border --prompt="$name> " || true)"
-              case "$action" in
-                "toggle") cmd_toggle "$name" ;;
-                "remove") cmd_remove "$name"; read -r -p "Press Enter to continue..." _ ;;
-                *) ;;
-              esac
-              ;;
-          esac
-        done
-      }
-
-      sub="''${1:-tui}"
-      if [[ $# -gt 0 ]]; then
-        shift
-      fi
-      case "$sub" in
-        tui) cmd_tui ;;
-        list) cmd_list ;;
-        add) ensure_cfg; exec mcp-gateway add -c "$CFG" "$@" ;;
-        remove) [[ $# -ge 1 ]] || { echo "Usage: mcp-tui remove <name>" >&2; exit 1; }; cmd_remove "$1" ;;
-        toggle) [[ $# -ge 1 ]] || { echo "Usage: mcp-tui toggle <name>" >&2; exit 1; }; cmd_toggle "$1" ;;
-        doctor) ensure_cfg; exec mcp-gateway doctor -c "$CFG" "$@" ;;
-        stats) ensure_cfg; exec mcp-gateway stats -c "$CFG" "$@" ;;
-        edit) ensure_cfg; exec "''${EDITOR:-nvim}" "$CFG" ;;
-        ui) echo "http://${cfg.host}:${toString cfg.port}/ui" ;;
-        -h|--help|help)
-          cat <<'EOF'
-      mcp-tui — Live MCP Gateway manager (backed by Git-tracked gateway.yaml)
-
-      Usage:
-        mcp-tui                  Launch interactive fzf manager
-        mcp-tui list             List backends in gateway.yaml
-        mcp-tui add <args...>    Add a backend (passes -c $MCP_GATEWAY_CONFIG)
-        mcp-tui toggle <name>    Enable/disable a backend in gateway.yaml
-        mcp-tui remove <name>    Remove a backend from gateway.yaml
-        mcp-tui doctor           Run mcp-gateway health check
-        mcp-tui stats            Show token savings & invocation stats
-        mcp-tui edit             Open gateway.yaml in $EDITOR
-        mcp-tui ui               Print gateway web dashboard URL
-      EOF
-          ;;
-        *)
-          echo "Unknown subcommand: $sub (try mcp-tui --help)" >&2
-          exit 1
-          ;;
-      esac
+      exec uvx postgres-mcp "$@"
     '';
   };
+
+  formatArg = arg:
+    if builtins.match "[A-Za-z0-9_./:=+-]+" arg != null
+    then arg
+    else lib.escapeShellArg arg;
+
+  mkStdioBackend = {
+    cmd,
+    args ? [],
+    description,
+    env ? {},
+  }:
+    {
+      command =
+        if args == []
+        then cmd
+        else "${cmd} ${lib.concatStringsSep " " (map formatArg args)}";
+      inherit description;
+      enabled = true;
+    }
+    // lib.optionalAttrs (env != {}) {inherit env;};
+
+  builtinCatalog = {
+    sled = {
+      pkg = null; # installed by frost.home.apps.ai.sled
+      cmd = "sled";
+      defaultEnable = config.frost.home.apps.ai.sled.enable;
+      defaultArgs = ["serve"];
+      description = "Sled atomic host/ops & Icebergs MCP bridge";
+    };
+    nixos = {
+      pkg = pkgs.mcp-nixos;
+      cmd = lib.getExe pkgs.mcp-nixos;
+      defaultEnable = true;
+      defaultArgs = [];
+      description = "NixOS, nixpkgs, Home Manager, FlakeHub, and Noogle search";
+    };
+    context7 = {
+      pkg = pkgs.context7-mcp;
+      cmd = lib.getExe pkgs.context7-mcp;
+      defaultEnable = true;
+      defaultArgs = [];
+      description = "Live versioned library and framework documentation";
+    };
+    fetch = {
+      pkg = pkgs.mcp-server-fetch;
+      cmd = lib.getExe pkgs.mcp-server-fetch;
+      defaultEnable = true;
+      defaultArgs = [];
+      description = "Web page fetching and markdown conversion";
+    };
+    colab = {
+      pkg = colabMcpWrapper;
+      cmd = lib.getExe colabMcpWrapper;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Google Colab remote GPU runtime bridge";
+    };
+    filesystem = {
+      pkg = pkgs.mcp-server-filesystem;
+      cmd = lib.getExe pkgs.mcp-server-filesystem;
+      defaultEnable = false;
+      defaultArgs = [config.home.homeDirectory];
+      description = "Filesystem MCP server scoped to allowed directories";
+    };
+    git = {
+      pkg = pkgs.mcp-server-git;
+      cmd = lib.getExe pkgs.mcp-server-git;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Git repository inspection and operations";
+    };
+    memory = {
+      pkg = pkgs.mcp-server-memory;
+      cmd = lib.getExe pkgs.mcp-server-memory;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Persistent knowledge-graph memory server";
+    };
+    sequentialThinking = {
+      pkg = pkgs.mcp-server-sequential-thinking;
+      cmd = lib.getExe pkgs.mcp-server-sequential-thinking;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Structured step-by-step reasoning server";
+    };
+    time = {
+      pkg = pkgs.mcp-server-time;
+      cmd = lib.getExe pkgs.mcp-server-time;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Time and timezone conversion tools";
+    };
+    playwright = {
+      pkg = pkgs.playwright-mcp;
+      cmd = lib.getExe pkgs.playwright-mcp;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Playwright browser automation and debugging";
+    };
+    firefoxDevtools = {
+      pkg = pkgs.firefox-devtools-mcp;
+      cmd = lib.getExe pkgs.firefox-devtools-mcp;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Firefox DevTools browser automation";
+    };
+    pdf = {
+      pkg = pkgs.pdf-mcp;
+      cmd = lib.getExe pkgs.pdf-mcp;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Large PDF inspection without context overflow";
+    };
+    markitdown = {
+      pkg = pkgs.markitdown-mcp;
+      cmd = lib.getExe pkgs.markitdown-mcp;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Convert documents and Office files to Markdown";
+    };
+    codebaseMemory = {
+      pkg = pkgs.codebase-memory-mcp;
+      cmd = lib.getExe pkgs.codebase-memory-mcp;
+      defaultEnable = false;
+      defaultArgs = [];
+      description = "Persistent codebase knowledge-graph indexer";
+    };
+    github = {
+      pkg = pkgs.github-mcp-server;
+      cmd = lib.getExe pkgs.github-mcp-server;
+      defaultEnable = false;
+      defaultArgs = ["stdio"];
+      description = "Official GitHub MCP server (PRs, issues, repos)";
+    };
+    postgres = {
+      pkg = postgresMcpWrapper;
+      cmd = lib.getExe postgresMcpWrapper;
+      defaultEnable = false;
+      defaultArgs = ["--access-mode=restricted"];
+      description = "Read-only PostgreSQL/PostGIS MCP server (requires DATABASE_URI in env/envFiles)";
+    };
+  };
+
+  mkBuiltinServerOption = name: spec: {
+    enable = lib.mkOption {
+      type = lib.types.bool;
+      default = spec.defaultEnable;
+      description = "Install and enable the `${name}` MCP backend (${spec.description}).";
+    };
+
+    args = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = spec.defaultArgs;
+      description = "CLI arguments passed to `${name}`.";
+    };
+
+    env = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      default = {};
+      description = "Environment variables passed to `${name}` (supports `\${VAR}` from `envFiles`).";
+    };
+  };
+
+  extraServerSubmodule = lib.types.submodule {
+    options = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether this backend is enabled in `gateway.yaml`.";
+      };
+
+      package = lib.mkOption {
+        type = lib.types.nullOr lib.types.package;
+        default = null;
+        description = "Optional Nix package to install on `PATH` for this backend.";
+      };
+
+      command = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "Stdio command line (e.g. `uvx ...`, `npx -y ...`, or binary path).";
+      };
+
+      http_url = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "Remote Streamable HTTP / SSE MCP endpoint URL.";
+      };
+
+      a2a_url = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "Optional A2A agent endpoint URL.";
+      };
+
+      description = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        description = "Short backend description shown by `mcp-gateway`.";
+      };
+
+      env = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = {};
+        description = "Environment variables for this backend.";
+      };
+    };
+  };
+
+  builtinBackends =
+    lib.concatMapAttrs (
+      name: spec: let
+        scfg = cfg.servers.${name};
+      in
+        lib.optionalAttrs scfg.enable {
+          ${name} = mkStdioBackend {
+            inherit (spec) cmd description;
+            inherit (scfg) args env;
+          };
+        }
+    )
+    builtinCatalog;
+
+  extraBackends =
+    lib.concatMapAttrs (
+      name: scfg:
+        lib.optionalAttrs scfg.enable {
+          ${name} =
+            {
+              enabled = true;
+            }
+            // lib.optionalAttrs (scfg.command != null) {inherit (scfg) command;}
+            // lib.optionalAttrs (scfg.http_url != null) {inherit (scfg) http_url;}
+            // lib.optionalAttrs (scfg.a2a_url != null) {inherit (scfg) a2a_url;}
+            // lib.optionalAttrs (scfg.description != "") {inherit (scfg) description;}
+            // lib.optionalAttrs (scfg.env != {}) {inherit (scfg) env;};
+        }
+    )
+    cfg.extraServers;
+
+  builtinPackages =
+    lib.concatLists (
+      lib.mapAttrsToList (
+        name: spec:
+          lib.optional (cfg.servers.${name}.enable && spec.pkg != null) spec.pkg
+      )
+      builtinCatalog
+    );
+
+  extraPackages =
+    lib.concatLists (
+      lib.mapAttrsToList (
+        _: scfg:
+          lib.optional (scfg.enable && scfg.package != null) scfg.package
+      )
+      cfg.extraServers
+    );
+
+  baseGatewayConfig =
+    {
+      server = {
+        inherit (cfg) host port;
+      };
+      auth = {
+        enabled = false;
+      };
+      meta_mcp = {
+        enabled = true;
+        cache_tools = cfg.cacheTools;
+      };
+      backends = builtinBackends // extraBackends;
+    }
+    // lib.optionalAttrs (cfg.envFiles != []) {
+      env_files = cfg.envFiles;
+    };
+
+  gatewayConfig = lib.recursiveUpdate baseGatewayConfig cfg.extraConfig;
+  gatewayConfigFile = yamlFormat.generate "mcp-gateway.yaml" gatewayConfig;
 in {
   options.frost.home.apps.ai.mcp = {
-    enable = lib.mkEnableOption "Unified MCP hub via mcp-gateway + Home Manager programs.mcp";
-
-    manageConfig = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Link `~/.config/mcp-gateway/gateway.yaml` from `configsPath` (or Frost starter template) via `mkSource`.";
-    };
+    enable = lib.mkEnableOption "Unified declarative MCP hub via mcp-gateway + Home Manager programs.mcp";
 
     package = lib.mkOption {
       type = lib.types.package;
@@ -213,10 +323,23 @@ in {
       description = "Port where mcp-gateway listens.";
     };
 
-    tui.enable = lib.mkOption {
+    cacheTools = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Install interactive `mcp-tui` helper for live gateway.yaml management.";
+      description = "Whether `meta_mcp.cache_tools` is enabled in generated `gateway.yaml`.";
+    };
+
+    envFiles = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      example = ["/run/secrets/mcp.env"];
+      description = "Optional env/sops-nix secret files loaded by `mcp-gateway` for `\${VAR}` interpolation.";
+    };
+
+    extraConfig = lib.mkOption {
+      type = lib.types.attrs;
+      default = {};
+      description = "Extra top-level YAML settings recursively merged into generated `gateway.yaml`.";
     };
 
     directServers = lib.mkOption {
@@ -225,38 +348,12 @@ in {
       description = "Optional additional MCP servers exposed directly via `programs.mcp.servers` alongside `gateway`.";
     };
 
-    packages = {
-      nixos.enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "Install `mcp-nixos` on PATH for gateway.yaml.";
-      };
+    servers = lib.mapAttrs mkBuiltinServerOption builtinCatalog;
 
-      context7.enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "Install `context7-mcp` on PATH for gateway.yaml.";
-      };
-
-      fetch.enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "Install `mcp-server-fetch` on PATH for gateway.yaml.";
-      };
-
-      colab.enable = lib.mkEnableOption "Install `colab-mcp` wrapper on PATH for gateway.yaml";
-      filesystem.enable = lib.mkEnableOption "Install `mcp-server-filesystem` on PATH";
-      git.enable = lib.mkEnableOption "Install `mcp-server-git` on PATH";
-      memory.enable = lib.mkEnableOption "Install `mcp-server-memory` on PATH";
-      sequentialThinking.enable = lib.mkEnableOption "Install `mcp-server-sequential-thinking` on PATH";
-      playwright.enable = lib.mkEnableOption "Install `playwright-mcp` on PATH";
-      github.enable = lib.mkEnableOption "Install `github-mcp-server` on PATH";
-
-      extra = lib.mkOption {
-        type = lib.types.listOf lib.types.package;
-        default = [];
-        description = "Additional MCP server packages installed on PATH for gateway.yaml.";
-      };
+    extraServers = lib.mkOption {
+      type = lib.types.attrsOf extraServerSubmodule;
+      default = {};
+      description = "Additional per-host/per-user MCP backends (Nix packages, `uvx`/`npx`, or remote `http_url`).";
     };
   };
 
@@ -274,14 +371,12 @@ in {
 
     home.packages =
       [cfg.package]
-      ++ lib.optional cfg.tui.enable mcpTuiPkg
-      ++ enabledServerPackages;
+      ++ builtinPackages
+      ++ extraPackages;
 
-    home.sessionVariables.MCP_GATEWAY_CONFIG = gatewayLivePath;
+    home.sessionVariables.MCP_GATEWAY_CONFIG = "${config.xdg.configHome}/mcp-gateway/gateway.yaml";
 
-    xdg.configFile."mcp-gateway/gateway.yaml" = lib.mkIf cfg.manageConfig {
-      source = config.frost.home.environment.mkSource "mcp-gateway/gateway.yaml";
-    };
+    xdg.configFile."mcp-gateway/gateway.yaml".source = gatewayConfigFile;
 
     systemd.user.services.mcp-gateway = {
       Unit = {
@@ -289,7 +384,7 @@ in {
         After = ["network.target"];
       };
       Service = {
-        ExecStart = "${lib.getExe cfg.package} serve --config ${gatewayLivePath}";
+        ExecStart = "${lib.getExe cfg.package} serve --config ${gatewayConfigFile}";
         Environment = ["PATH=${config.home.profileDirectory}/bin:/run/current-system/sw/bin"];
         Restart = "on-failure";
         RestartSec = 3;
