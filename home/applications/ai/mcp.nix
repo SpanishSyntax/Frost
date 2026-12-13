@@ -281,14 +281,27 @@
       cfg.extraServers
     );
 
+  useSops = cfg.sopsFile != null;
+
   baseGatewayConfig =
     {
       server = {
         inherit (cfg) host port;
       };
-      auth = {
-        enabled = false;
-      };
+      auth =
+        if useSops
+        then {
+          enabled = true;
+          bearer_token = config.sops.placeholder."mcp_gateway_admin_token";
+          single_user = true;
+          public_paths = [
+            "/health"
+            "/mcp"
+          ];
+        }
+        else {
+          enabled = false;
+        };
       meta_mcp = {
         enabled = true;
         cache_tools = cfg.cacheTools;
@@ -301,6 +314,10 @@
 
   gatewayConfig = lib.recursiveUpdate baseGatewayConfig cfg.extraConfig;
   gatewayConfigFile = yamlFormat.generate "mcp-gateway.yaml" gatewayConfig;
+  activeGatewayConfigPath =
+    if useSops
+    then config.sops.templates."mcp-gateway.yaml".path
+    else "${gatewayConfigFile}";
 in {
   options.frost.home.apps.ai.mcp = {
     enable = lib.mkEnableOption "Unified declarative MCP hub via mcp-gateway + Home Manager programs.mcp";
@@ -327,6 +344,15 @@ in {
       type = lib.types.bool;
       default = true;
       description = "Whether `meta_mcp.cache_tools` is enabled in generated `gateway.yaml`.";
+    };
+
+    sopsFile = lib.mkOption {
+      type = lib.types.nullOr lib.types.path;
+      default = null;
+      description = ''
+        Optional SOPS YAML file containing `mcp_gateway_admin_token` to enable admin dashboard
+        (`/ui`) and management authentication while keeping `/health` and `/mcp` public locally.
+      '';
     };
 
     envFiles = lib.mkOption {
@@ -374,20 +400,39 @@ in {
       ++ builtinPackages
       ++ extraPackages;
 
+    sops.secrets."mcp_gateway_admin_token" = lib.mkIf useSops {
+      sopsFile = cfg.sopsFile;
+      format = "yaml";
+    };
+
+    sops.templates."mcp-gateway.yaml" = lib.mkIf useSops {
+      mode = "0400";
+      file = gatewayConfigFile;
+    };
+
     home.sessionVariables.MCP_GATEWAY_CONFIG = "${config.xdg.configHome}/mcp-gateway/gateway.yaml";
 
-    xdg.configFile."mcp-gateway/gateway.yaml".source = gatewayConfigFile;
+    xdg.configFile."mcp-gateway/gateway.yaml".source =
+      if useSops
+      then config.lib.file.mkOutOfStoreSymlink config.sops.templates."mcp-gateway.yaml".path
+      else gatewayConfigFile;
 
     systemd.user.services.mcp-gateway = {
-      Unit = {
-        Description = "Universal MCP Gateway (Meta-MCP Multiplexer)";
-        After = ["network.target"];
-      };
+      Unit =
+        {
+          Description = "Universal MCP Gateway (Meta-MCP Multiplexer)";
+          After =
+            ["network.target"]
+            ++ lib.optional useSops "sops-nix.service";
+          Wants = lib.optional useSops "sops-nix.service";
+          X-Restart-Triggers = ["${gatewayConfigFile}"];
+        };
       Service = {
-        ExecStart = "${lib.getExe cfg.package} serve --config ${gatewayConfigFile}";
+        ExecStart = "${lib.getExe cfg.package} serve --config ${activeGatewayConfigPath}";
         Environment = ["PATH=${config.home.profileDirectory}/bin:/run/current-system/sw/bin"];
         Restart = "on-failure";
         RestartSec = 3;
+        TimeoutStopSec = 10;
       };
       Install = {
         WantedBy = ["default.target"];
