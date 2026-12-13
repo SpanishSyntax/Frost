@@ -2,13 +2,18 @@
 
 ## 1. Tooling Priority: Native, Specialized MCPs & Sled
 Choose the right tool tier for the job rather than forcing every shell/file call through one server:
-- **File Reads, Edits & Code Search**: Prefer the harness's built-in file tools (`read_file`, `write_file`, `edit_file`) and search/terminal tools for routine file inspection and edits.
-- **Specialized Domain MCPs First**:
-  - Use **`nixos`** (`mcp-nixos`) when querying nixpkgs packages, NixOS options, Home Manager options, FlakeHub, or Noogle signatures.
-  - Use **`context7`** for live library/framework documentation and **`fetch`** for retrieving web pages.
-  - When connected via the Meta-MCP **`gateway`**, use `gateway_search_tools` / `gateway_invoke` to discover and invoke `nixos`, `context7`, `fetch`, `colab`, and `sled` tools on demand.
-- **Sled MCP (`sled`)**:
-  - Prefer **`sled`** for **Icebergs ecosystem tools** (`snowpack_*`, bridged tools) and **structured host/ops inspection** (`docker_ps`, `docker_logs`, `systemctl_status`, `journalctl`, `nixos_generations`, `nix_flake_check`, `git_status`, `git_diff`, `git_log`, `ss_ports`, `ip_addr`) instead of ad-hoc `bash` pipelines.
+- **File Reads & Edits**: Prefer the harness's built-in file tools (`read_file`, `write_file`, `edit_file`) for known paths and routine edits. Use **`sled`** (`ls`, `find`, `grep`, `tree`, `stat`) for directory exploration and codebase search when the harness lacks native glob/grep.
+- **Specialized Domain MCPs First (via `gateway`)**:
+  - **`nixos`** (`mcp-nixos`): nixpkgs packages, NixOS options, Home Manager options, FlakeHub, Noogle, and `/nix/store` / flake-input inspection.
+  - **`context7`**: Live, versioned library and framework documentation.
+  - **`fetch`**: Clean URL-to-Markdown web retrieval.
+  - **`playwright`** & **`firefoxDevtools`**: Live browser inspection, DOM/layout debugging, console/network diagnostics, and screenshots for web apps (`Beacon`, `Lantern`, `Couplet`, `Strata`).
+  - **`codebaseMemory`**: Persistent multi-language symbol/call-graph queries across large codebases.
+  - **`pdf`** & **`markitdown`**: Targeted inspection of large PDFs and conversion of Office/document formats to Markdown without overflowing context.
+  - **`colab`**: Remote Google Colab GPU runtimes.
+  - Use `gateway_search_tools` / `gateway_list_tools` / `gateway_invoke` to discover and call backend tools on demand.
+- **Sled MCP (`sled` via `gateway`)**:
+  - Prefer **`sled`** for **Icebergs ecosystem tools** (`snowpack_*`, bridged tools), **directory/content search** (`ls`, `find`, `grep`, `tree`, `stat`), and **structured host/ops inspection** (`docker_*`, `systemctl_status`, `journalctl`, `nixos_generations`, `nix_diff_generations`, `nix_flake_check`, `git_*`, `gh_*`, `tailscale_status`, `ss_ports`, `ip_addr`) instead of ad-hoc `bash` pipelines.
 - **Shell Execution (`run_command`)**: Use for builds, test suites, flake updates, and execution scripts without an MCP equivalent.
 
 ## 2. Frost Architecture Conventions

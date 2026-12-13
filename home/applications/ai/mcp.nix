@@ -302,6 +302,9 @@
         else {
           enabled = false;
         };
+      cache = {
+        enabled = cfg.responseCache;
+      };
       meta_mcp = {
         enabled = true;
         cache_tools = cfg.cacheTools;
@@ -344,6 +347,12 @@ in {
       type = lib.types.bool;
       default = true;
       description = "Whether `meta_mcp.cache_tools` is enabled in generated `gateway.yaml`.";
+    };
+
+    responseCache = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Whether `cache.enabled` (tool-call response caching) is enabled. Defaults to `false` so mutating/build tools (e.g. `snowpack_build`) never return stale results.";
     };
 
     sopsFile = lib.mkOption {
