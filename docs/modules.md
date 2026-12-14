@@ -78,7 +78,9 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `ai` | `antigravity`, `beacon`, `flox`, `n8n`, `opencode`, `sled` | AI coding agents, Sled atomic MCP server bridge, learning harness, and workflow automation |
+| `agents` | `amp`, `antigravity`, `beacon`, `claude_code`, `codex`, `hermes`, `openclaw`, `opencode`, `pi` | Interactive AI agents and harnesses (`hermes` includes optional `webui` systemd service + GTK4/WebKitGTK `hermes-panel` / `hermes-panel-toggle`) |
+| `infra` | `cliproxyapi`, `mcp`, `sled` | Local OpenAI-compatible multi-provider router (`cliproxyapi` on `:8317`), unified `mcp-gateway` (`:39400/mcp`), and Sled atomic MCP bridge |
+| `workflows` | `comfyui`, `flox`, `n8n` | Visual diffusion node graphs, environment workflows, and automation pipelines |
 
 #### Development (`frost.home.apps.development.*`)
 

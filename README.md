@@ -220,7 +220,7 @@ Over 110 modular application wrappers organized by XDG desktop categories under 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `apps.ai` | `antigravity`, `beacon`, `flox`, `n8n`, `opencode`, `sled` | AI coding agents, Sled atomic MCP server bridge, learning harness, and workflow automation |
+| `apps.ai` | `agents` (`amp`, `antigravity`, `beacon`, `claude_code`, `codex`, `hermes`, `openclaw`, `opencode`, `pi`), `infra` (`cliproxyapi`, `mcp`, `sled`), `workflows` (`comfyui`, `flox`, `n8n`) | AI agents (`hermes` + `webui`/GTK4 panel, `antigravity`, `opencode`, `beacon`), unified `mcp-gateway` & `cliproxyapi` model router, `sled` MCP bridge, and generative/automation workflows |
 | `apps.development` | `editors` (`nvim`, `vscode`, `zed`, `android_studio`), `tools` (`basecamp`, `git`, `heimdall`, `postman`, `prism`, `dbeaver`), `langs` (`bash`, `cpp`, `go`, `java`, `js`, `latex`, `lua`, `markdown`, `nginx`, `nix`, `python`, `rust`, `toml`, `typst`, `yaml`) | IDEs, DevShell scaffolding (`basecamp`), terminal UI (`prism`), and 15 language toolchains/LSPs |
 | `apps.gaming` | `launchers` (`gamemode`, `heroic`, `waylandcraft`) | GameMode, Heroic Launcher, and native Wayland Minecraft Fabric stack (`prismlauncher` + `waylandcraft`) |
 | `apps.graphics` | `raster` (`gimp`, `sly`), `vector` (`inkscape`), `cad` (`blender`, `model_viewer`), `viewers` (`gnome_image_viewer`, `gnome_image_editor`), `scanning` (`gnome_scanner`, `gnome_ocr`) | 2D/3D graphics authoring, CAD, OCR, and image viewers |
