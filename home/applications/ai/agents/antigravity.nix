@@ -37,6 +37,25 @@ in {
       description = "Whether Home Manager should link Antigravity `~/.gemini` configs from `configsPath` (or Frost starter configs).";
     };
 
+    manageLooseSkills = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether Home Manager should symlink `~/.gemini/config/skills` from `antigravity/skills`. Set false when all skills are bundled into plugins.";
+    };
+
+    manageLooseAgents = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Whether Home Manager should symlink `~/.gemini/config/agents` from `antigravity/agents`. Set false when all agents are bundled into plugins.";
+    };
+
+    plugins = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      example = ["icebergs-studio" "academic-workbench"];
+      description = "Local plugin directory names under `antigravity/plugins/` to symlink individually into `~/.gemini/config/plugins/` (preserves Marketplace plugins).";
+    };
+
     enableMcpIntegration = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -52,7 +71,7 @@ in {
       inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity
     ];
 
-    home.file = lib.mkMerge [
+    home.file = lib.mkMerge ([
       (lib.mkIf useSharedMcp {
         ".gemini/config/mcp_config.json".source = antigravityMcpFile;
       })
@@ -61,9 +80,16 @@ in {
       })
       (lib.mkIf cfg.manageConfig {
         ".gemini/config/GEMINI.md".source = mkSource "GEMINI.md";
+      })
+      (lib.mkIf (cfg.manageConfig && cfg.manageLooseSkills) {
         ".gemini/config/skills".source = mkSource "skills";
+      })
+      (lib.mkIf (cfg.manageConfig && cfg.manageLooseAgents) {
         ".gemini/config/agents".source = mkSource "agents";
       })
-    ];
+    ]
+    ++ lib.optionals cfg.manageConfig (map (plugin: {
+      ".gemini/config/plugins/${plugin}".source = mkSource "plugins/${plugin}";
+    }) cfg.plugins));
   });
 }

@@ -232,6 +232,40 @@
     };
   };
 
+  routingProfileSubmodule = lib.types.submodule {
+    options = {
+      description = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        description = "Human-readable profile description shown by `gateway_list_profiles`.";
+      };
+
+      allow_backends = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+        default = null;
+        description = "Optional glob list of allowed backend server names.";
+      };
+
+      deny_backends = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+        default = null;
+        description = "Optional glob list of denied backend server names (evaluated after `allow_backends`).";
+      };
+
+      allow_tools = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+        default = null;
+        description = "Optional glob list of allowed tool names.";
+      };
+
+      deny_tools = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+        default = null;
+        description = "Optional glob list of denied tool names (evaluated after `allow_tools`).";
+      };
+    };
+  };
+
   builtinBackends =
     lib.concatMapAttrs (
       name: spec: let
@@ -281,6 +315,17 @@
       cfg.extraServers
     );
 
+  renderedProfiles =
+    lib.mapAttrs (
+      _: pcfg:
+        {inherit (pcfg) description;}
+        // lib.optionalAttrs (pcfg.allow_backends != null) {inherit (pcfg) allow_backends;}
+        // lib.optionalAttrs (pcfg.deny_backends != null) {inherit (pcfg) deny_backends;}
+        // lib.optionalAttrs (pcfg.allow_tools != null) {inherit (pcfg) allow_tools;}
+        // lib.optionalAttrs (pcfg.deny_tools != null) {inherit (pcfg) deny_tools;}
+    )
+    cfg.routingProfiles;
+
   useSops = cfg.sopsFile != null;
 
   baseGatewayConfig =
@@ -313,6 +358,10 @@
     }
     // lib.optionalAttrs (cfg.envFiles != []) {
       env_files = cfg.envFiles;
+    }
+    // lib.optionalAttrs (cfg.routingProfiles != {}) {
+      routing_profiles = renderedProfiles;
+      default_routing_profile = cfg.defaultRoutingProfile;
     };
 
   gatewayConfig = lib.recursiveUpdate baseGatewayConfig cfg.extraConfig;
@@ -389,6 +438,18 @@ in {
       type = lib.types.attrsOf extraServerSubmodule;
       default = {};
       description = "Additional per-host/per-user MCP backends (Nix packages, `uvx`/`npx`, or remote `http_url`).";
+    };
+
+    defaultRoutingProfile = lib.mkOption {
+      type = lib.types.str;
+      default = "default";
+      description = "Default `mcp-gateway` routing profile applied to new sessions when `routingProfiles` is non-empty.";
+    };
+
+    routingProfiles = lib.mkOption {
+      type = lib.types.attrsOf routingProfileSubmodule;
+      default = {};
+      description = "Named session routing profiles (`routing_profiles` in `gateway.yaml`) selectable via `gateway_set_profile`.";
     };
   };
 
