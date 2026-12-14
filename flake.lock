@@ -260,6 +260,22 @@
         "type": "github"
       }
     },
+    "colab-mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775076095,
+        "narHash": "sha256-a2ObK9IGWd9z2oe6b8iU3LEZIhXuOH6P54P1Fidphbw=",
+        "owner": "googlecolab",
+        "repo": "colab-mcp",
+        "rev": "b9ab3899e0f1fa493390b1fd6d54aa2e464ecdf1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "googlecolab",
+        "repo": "colab-mcp",
+        "type": "github"
+      }
+    },
     "compose2nix": {
       "inputs": {
         "nixpkgs": [
@@ -1391,6 +1407,22 @@
         "type": "github"
       }
     },
+    "notebooklm-mcp-cli": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797181864,
+        "narHash": "sha256-sfV1gS8EybBsAeALBW6h2aewzMhEeR0ZtqzTd+EdE8A=",
+        "owner": "jacob-bd",
+        "repo": "gemini-notebook-mcp-cli",
+        "rev": "97a221922440ff313f941728bcb189fc83899695",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jacob-bd",
+        "repo": "gemini-notebook-mcp-cli",
+        "type": "github"
+      }
+    },
     "onchg": {
       "inputs": {
         "nix-pre-commit": "nix-pre-commit",
@@ -1562,6 +1594,7 @@
         "borealis": "borealis",
         "caelestia-cli": "caelestia-cli",
         "caelestia-shell": "caelestia-shell",
+        "colab-mcp": "colab-mcp",
         "compose2nix": "compose2nix",
         "disko": "disko",
         "featured-tapes": "featured-tapes",
@@ -1579,6 +1612,7 @@
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_5",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "notebooklm-mcp-cli": "notebooklm-mcp-cli",
         "permafrost": "permafrost",
         "prism": "prism",
         "rime": "rime",

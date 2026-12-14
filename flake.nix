@@ -202,6 +202,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    colab-mcp = {
+      url = "github:googlecolab/colab-mcp";
+      flake = false;
+    };
+
+    notebooklm-mcp-cli = {
+      url = "github:jacob-bd/gemini-notebook-mcp-cli";
+      flake = false;
+    };
+
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
     };

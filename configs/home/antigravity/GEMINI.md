@@ -10,8 +10,10 @@ Choose the right tool tier for the job rather than forcing every shell/file call
   - **`playwright`** & **`firefoxDevtools`**: Live browser inspection, DOM/layout debugging, console/network diagnostics, and screenshots for web apps (`Beacon`, `Lantern`, `Couplet`, `Strata`).
   - **`codebaseMemory`**: Persistent multi-language symbol/call-graph queries across large codebases.
   - **`pdf`** & **`markitdown`**: Targeted inspection of large PDFs and conversion of Office/document formats to Markdown without overflowing context.
-  - **`colab`**: Remote Google Colab GPU runtimes.
+  - **`notebooklm`**: Query and manage Google NotebookLM notebooks, sources, and Studio artifacts (after `nlm login`).
   - Use `gateway_search_tools` / `gateway_list_tools` / `gateway_invoke` to discover and call backend tools on demand.
+- **Direct Interactive MCPs (outside `gateway`)**:
+  - **`colab`**: Interactive browser-paired Google Colab notebook bridge (launched directly in your desktop session so browser auth and dynamic `tools/list_changed` work).
 - **Sled MCP (`sled` via `gateway`)**:
   - Prefer **`sled`** for **Icebergs ecosystem tools** (`snowpack_*`, bridged tools), **directory/content search** (`ls`, `find`, `grep`, `tree`, `stat`), and **structured host/ops inspection** (`docker_*`, `systemctl_status`, `journalctl`, `nixos_generations`, `nix_diff_generations`, `nix_flake_check`, `git_*`, `gh_*`, `tailscale_status`, `ss_ports`, `ip_addr`) instead of ad-hoc `bash` pipelines.
 - **Shell Execution (`run_command`)**: Use for builds, test suites, flake updates, and execution scripts without an MCP equivalent.

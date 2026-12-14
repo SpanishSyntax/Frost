@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -9,10 +10,32 @@
 
   colabMcpWrapper = pkgs.writeShellApplication {
     name = "colab-mcp";
-    runtimeInputs = [pkgs.uv pkgs.git pkgs.python3];
+    runtimeInputs = [pkgs.uv pkgs.python3 pkgs.xdg-utils];
     text = ''
-      exec uvx git+https://github.com/googlecolab/colab-mcp "$@"
+      exec uvx --from ${inputs.colab-mcp} colab-mcp "$@"
     '';
+  };
+
+  notebooklmMcpBin = pkgs.writeShellApplication {
+    name = "notebooklm-mcp";
+    runtimeInputs = [pkgs.uv pkgs.python3];
+    text = ''
+      exec uvx --from ${inputs.notebooklm-mcp-cli} notebooklm-mcp "$@"
+    '';
+  };
+
+  notebooklmCliBin = pkgs.writeShellApplication {
+    name = "nlm";
+    runtimeInputs = [pkgs.uv pkgs.python3 pkgs.xdg-utils];
+    text = ''
+      exec uvx --from ${inputs.notebooklm-mcp-cli} nlm "$@"
+    '';
+  };
+
+  notebooklmMcpPkg = pkgs.symlinkJoin {
+    name = "notebooklm-mcp-cli";
+    paths = [notebooklmMcpBin notebooklmCliBin];
+    meta.mainProgram = "notebooklm-mcp";
   };
 
   postgresMcpWrapper = pkgs.writeShellApplication {
@@ -77,8 +100,17 @@
       pkg = colabMcpWrapper;
       cmd = lib.getExe colabMcpWrapper;
       defaultEnable = false;
+      defaultDirect = true;
       defaultArgs = [];
-      description = "Google Colab remote GPU runtime bridge";
+      description = "Google Colab interactive browser notebook bridge";
+    };
+    notebooklm = {
+      pkg = notebooklmMcpPkg;
+      cmd = lib.getExe notebooklmMcpPkg;
+      defaultEnable = false;
+      defaultDirect = false;
+      defaultArgs = [];
+      description = "Google NotebookLM notebooks, sources, research, and Studio generation";
     };
     filesystem = {
       pkg = pkgs.mcp-server-filesystem;
@@ -171,6 +203,12 @@
       type = lib.types.bool;
       default = spec.defaultEnable;
       description = "Install and enable the `${name}` MCP backend (${spec.description}).";
+    };
+
+    direct = lib.mkOption {
+      type = lib.types.bool;
+      default = spec.defaultDirect or false;
+      description = "Expose `${name}` directly via `programs.mcp.servers` instead of routing it through `mcp-gateway.service` (required for interactive browser-paired servers like `colab`).";
     };
 
     args = lib.mkOption {
@@ -271,11 +309,27 @@
       name: spec: let
         scfg = cfg.servers.${name};
       in
-        lib.optionalAttrs scfg.enable {
+        lib.optionalAttrs (scfg.enable && !scfg.direct) {
           ${name} = mkStdioBackend {
             inherit (spec) cmd description;
             inherit (scfg) args env;
           };
+        }
+    )
+    builtinCatalog;
+
+  builtinDirectServers =
+    lib.concatMapAttrs (
+      name: spec: let
+        scfg = cfg.servers.${name};
+      in
+        lib.optionalAttrs (scfg.enable && scfg.direct) {
+          ${name} =
+            {
+              command = spec.cmd;
+            }
+            // lib.optionalAttrs (scfg.args != []) {inherit (scfg) args;}
+            // lib.optionalAttrs (scfg.env != {}) {inherit (scfg) env;};
         }
     )
     builtinCatalog;
@@ -462,6 +516,7 @@ in {
             url = "http://${cfg.host}:${toString cfg.port}/mcp";
           };
         }
+        // builtinDirectServers
         // cfg.directServers;
     };
 
