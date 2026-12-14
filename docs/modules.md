@@ -12,7 +12,7 @@ Frost provides a strict 2-level option hierarchy for system-level NixOS modules 
 | :--- | :--- | :--- |
 | `boot` | `console`, `plymouth` | TTY console settings and Plymouth boot splash (`source = "adi1090x" \| "bgrt" \| "catppuccin" \| "builtin" \| "custom"` with build-time Lanczos `.webm`/`.mp4`/`.gif`/PNG-dir compiler, `fit = "contain" \| "cover" \| "native"`, and lazy frame loading) |
 | `locale` | `datetime`, `fonts`, `locales` | Timezone, NTP, system font stack, and locale defaults |
-| `runtime` | `environment`, `fhs`, `home_manager` | Base system packages, `nix-ld` / FHS compatibility, and Home Manager integration |
+| `runtime` | `environment`, `fhs`, `home_manager`, `nh` | Base system packages, `nix-ld` / FHS compatibility, Home Manager integration, and `nh` Nix CLI helper (`nom` + `nvd` + `nh clean`) |
 | `storage` | `btrfs_rollback`, `impermanence`, `trash`, `zfs` | Ephemeral root rollback, `/persist` bind-mounts, trash management, and OpenZFS |
 
 ### Desktop & Display Management (`frost.desktop.*`)
