@@ -3,9 +3,9 @@
   lib,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.pi;
+  cfg = config.frost.home.apps.ai.agents.pi;
 in {
-  options.frost.home.apps.ai.pi = {
+  options.frost.home.apps.ai.agents.pi = {
     enable = lib.mkEnableOption "Pi Coding Agent";
 
     mutableSettings = lib.mkOption {

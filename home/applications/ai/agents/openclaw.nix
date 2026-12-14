@@ -5,9 +5,9 @@
   inputs,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.openclaw;
+  cfg = config.frost.home.apps.ai.agents.openclaw;
 in {
-  options.frost.home.apps.ai.openclaw = {
+  options.frost.home.apps.ai.agents.openclaw = {
     enable = lib.mkEnableOption "OpenClaw autonomous AI assistant";
 
     allowInsecure = lib.mkOption {

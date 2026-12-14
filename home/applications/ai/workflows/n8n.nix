@@ -4,9 +4,9 @@
   lib,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.n8n;
+  cfg = config.frost.home.apps.ai.workflows.n8n;
 in {
-  options.frost.home.apps.ai.n8n.enable = lib.mkEnableOption "N8N";
+  options.frost.home.apps.ai.workflows.n8n.enable = lib.mkEnableOption "N8N";
 
   config = lib.mkIf cfg.enable {
     home.packages = [

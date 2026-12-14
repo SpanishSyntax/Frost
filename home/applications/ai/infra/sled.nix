@@ -5,7 +5,7 @@
   inputs,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.sled;
+  cfg = config.frost.home.apps.ai.infra.sled;
   sledPkg = config.programs.sled.package;
   httpArgs =
     [
@@ -32,7 +32,7 @@
 in {
   imports = [inputs.sled.homeManagerModules.default];
 
-  options.frost.home.apps.ai.sled = {
+  options.frost.home.apps.ai.infra.sled = {
     enable = lib.mkEnableOption "Enable Sled Central MCP Store & Server Bridge";
 
     manageConfig = lib.mkOption {

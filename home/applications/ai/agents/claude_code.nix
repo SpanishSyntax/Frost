@@ -3,44 +3,44 @@
   lib,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.codex;
+  cfg = config.frost.home.apps.ai.agents.claude_code;
 in {
-  options.frost.home.apps.ai.codex = {
-    enable = lib.mkEnableOption "OpenAI Codex CLI";
+  options.frost.home.apps.ai.agents.claude_code = {
+    enable = lib.mkEnableOption "Claude Code";
 
     enableMcpIntegration = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Whether to integrate `programs.mcp.servers` into Codex.";
+      description = "Whether to integrate `programs.mcp.servers` into Claude Code.";
     };
 
     mutableSettings = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Merge declared settings into writable Codex config during activation.";
+      description = "Merge declared settings into writable Claude Code settings during activation.";
     };
 
     settings = lib.mkOption {
       type = lib.types.attrs;
       default = {};
-      description = "Additional Codex settings passed to `programs.codex.settings`.";
+      description = "Additional Claude Code settings passed to `programs.claude-code.settings`.";
     };
 
     context = lib.mkOption {
       type = lib.types.nullOr (lib.types.either lib.types.lines lib.types.path);
       default = null;
-      description = "Global context written to `CODEX_HOME/AGENTS.md`.";
+      description = "Global context written to Claude Code's `CLAUDE.md`.";
     };
 
     skills = lib.mkOption {
       type = lib.types.either (lib.types.attrsOf (lib.types.either lib.types.lines lib.types.path)) lib.types.path;
       default = {};
-      description = "Skills directory or attrset passed to `programs.codex.skills`.";
+      description = "Skills directory or attrset passed to `programs.claude-code.skills`.";
     };
   };
 
   config = lib.mkIf cfg.enable {
-    programs.codex =
+    programs.claude-code =
       {
         enable = true;
         inherit (cfg) enableMcpIntegration mutableSettings settings skills;

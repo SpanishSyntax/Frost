@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.amp;
+  cfg = config.frost.home.apps.ai.agents.amp;
   jsonFormat = pkgs.formats.json {};
   isMcpEnabled = server: (server.enabled or null) != false && (server.disabled or false) != true;
   useSharedMcp =
@@ -29,7 +29,7 @@
       "amp.mcpServers" = transformedServers;
     };
 in {
-  options.frost.home.apps.ai.amp = {
+  options.frost.home.apps.ai.agents.amp = {
     enable = lib.mkEnableOption "Sourcegraph Amp CLI";
 
     package = lib.mkOption {

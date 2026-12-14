@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.mcp;
+  cfg = config.frost.home.apps.ai.infra.mcp;
   yamlFormat = pkgs.formats.yaml {};
 
   colabMcpWrapper = pkgs.writeShellApplication {
@@ -46,9 +46,9 @@
 
   builtinCatalog = {
     sled = {
-      pkg = null; # installed by frost.home.apps.ai.sled
+      pkg = null; # installed by frost.home.apps.ai.infra.sled
       cmd = "sled";
-      defaultEnable = config.frost.home.apps.ai.sled.enable;
+      defaultEnable = config.frost.home.apps.ai.infra.sled.enable;
       defaultArgs = ["serve"];
       description = "Sled atomic host/ops & Icebergs MCP bridge";
     };
@@ -322,7 +322,7 @@
     then config.sops.templates."mcp-gateway.yaml".path
     else "${gatewayConfigFile}";
 in {
-  options.frost.home.apps.ai.mcp = {
+  options.frost.home.apps.ai.infra.mcp = {
     enable = lib.mkEnableOption "Unified declarative MCP hub via mcp-gateway + Home Manager programs.mcp";
 
     package = lib.mkOption {

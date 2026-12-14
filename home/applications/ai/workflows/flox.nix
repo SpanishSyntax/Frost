@@ -5,9 +5,9 @@
   lib,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.flox;
+  cfg = config.frost.home.apps.ai.workflows.flox;
 in {
-  options.frost.home.apps.ai.flox = {
+  options.frost.home.apps.ai.workflows.flox = {
     enable = lib.mkEnableOption "Flox";
   };
 

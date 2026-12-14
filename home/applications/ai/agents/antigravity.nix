@@ -5,7 +5,7 @@
   inputs,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.antigravity;
+  cfg = config.frost.home.apps.ai.agents.antigravity;
   jsonFormat = pkgs.formats.json {};
   isMcpEnabled = server: (server.enabled or null) != false && (server.disabled or false) != true;
   useSharedMcp =
@@ -28,7 +28,7 @@
     mcpServers = transformedServers;
   };
 in {
-  options.frost.home.apps.ai.antigravity = {
+  options.frost.home.apps.ai.agents.antigravity = {
     enable = lib.mkEnableOption "Google Antigravity";
 
     manageConfig = lib.mkOption {

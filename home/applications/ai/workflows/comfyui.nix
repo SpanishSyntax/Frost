@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.comfyui;
+  cfg = config.frost.home.apps.ai.workflows.comfyui;
   serviceArgs =
     [
       "--listen"
@@ -14,7 +14,7 @@
     ]
     ++ cfg.extraArgs;
 in {
-  options.frost.home.apps.ai.comfyui = {
+  options.frost.home.apps.ai.workflows.comfyui = {
     enable = lib.mkEnableOption "ComfyUI modular diffusion model GUI and API";
 
     package = lib.mkOption {

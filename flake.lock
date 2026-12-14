@@ -913,6 +913,26 @@
         "type": "github"
       }
     },
+    "hermes-webui": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797233897,
+        "narHash": "sha256-PssJk5LZsrO4bYG/tFnvt9VKgR+hZmV9kboTeRM631Q=",
+        "owner": "nesquena",
+        "repo": "hermes-webui",
+        "rev": "abf27bf75161a79637503363bc3ce1981ad80b43",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nesquena",
+        "repo": "hermes-webui",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -1550,6 +1570,7 @@
         "goggles": "goggles",
         "helm": "helm",
         "hermes-agent": "hermes-agent",
+        "hermes-webui": "hermes-webui",
         "home-manager": "home-manager_3",
         "impermanence": "impermanence",
         "lantern": "lantern",

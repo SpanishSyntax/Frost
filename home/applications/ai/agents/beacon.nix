@@ -6,7 +6,7 @@
   wrapBin,
   ...
 }: let
-  cfg = config.frost.home.apps.ai.beacon;
+  cfg = config.frost.home.apps.ai.agents.beacon;
   env =
     lib.optionalAttrs (cfg.dataPath != null) {LH_DATA_DIR = cfg.dataPath;}
     // lib.optionalAttrs (cfg.repoPath != null) {LEARNHARNESS_REPO = cfg.repoPath;};
@@ -34,7 +34,7 @@
     '';
   };
 in {
-  options.frost.home.apps.ai.beacon = {
+  options.frost.home.apps.ai.agents.beacon = {
     enable = lib.mkEnableOption "Beacon AI learning agent harness";
 
     dataPath = lib.mkOption {
