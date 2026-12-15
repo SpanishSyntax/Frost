@@ -1453,11 +1453,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794859319,
-        "narHash": "sha256-PnkXIsRV5SSAcnLYQknKA5G8fWnJuYTtmRAVYLifAkQ=",
+        "lastModified": 1797338113,
+        "narHash": "sha256-OUjxtV8gEnT4F28dSODlAsmzdYb4sgUZKt5PIRKz4/g=",
         "owner": "SpanishSyntax",
         "repo": "PermaFrost",
-        "rev": "9fe1b47625a77ca950b72bf84de6bd19ea7db1c0",
+        "rev": "e103d74bb2b2c77d9e415f75215f2179bb23cb02",
         "type": "github"
       },
       "original": {
