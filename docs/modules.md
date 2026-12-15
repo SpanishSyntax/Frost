@@ -21,7 +21,7 @@ Frost provides a strict 2-level option hierarchy for system-level NixOS modules 
 | :--- | :--- | :--- |
 | `dms` | `permafrost`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, `cosmic_greeter` | Decoupled display managers with unified `frost.desktop.dms.defaultSession` resolution |
 | `des` | `gnome`, `plasma`, `cosmic`, `xfce`, `cinnamon`, `mate`, `lxqt`, `budgie` | Full desktop environments (co-installable without portal or service conflicts) |
-| `wms` | `hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile` | Wayland and X11 window managers with session-scoped Polkit agents, IIO rotation (`hyprland.iioOutput`, `hyprland.iioTabletModeOnly`, `sway` `rot8`), and XWayland toggles (`niri.xwayland.enable`, `mango.xwayland.enable`) |
+| `wms` | `hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile` | Wayland and X11 window managers with IIO rotation (`hyprland.iioOutput`, `hyprland.iioTabletModeOnly`, `sway` `rot8`) and XWayland toggles (`niri.xwayland.enable`, `mango.xwayland.enable`) |
 | `portals` | `xdg`, `fjord` | Session-scoped XDG Desktop Portal unifier (`<session>-portals.conf`) and Fjord (Wormhole Material 3) portal |
 
 ### Hardware (`frost.hardware.*`)
@@ -47,7 +47,7 @@ Frost provides a strict 2-level option hierarchy for system-level NixOS modules 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `auth` | `pam`, `polkit`, `yubikey` | PAM U2F/FIDO2 authentication, Polkit daemon, and YubiKey smartcard/udev rules |
+| `auth` | `pam`, `polkit`, `yubikey` | PAM U2F/FIDO2 authentication, Polkit daemon + WM-agnostic authentication agent (`agent = "soteria" \| "kde" \| "gnome" \| "mate" \| "pantheon" \| "hyprpolkitagent" \| "custom" \| "none"`, `skipDesktops`), and YubiKey smartcard/udev rules |
 | `secrets` | `gnome_keyring`, `onepassword`, `sops_nix` | SOPS-nix runtime decryption, GNOME Keyring, and 1Password CLI/GUI integration |
 
 ### Virtualization (`frost.virtualization.*`)

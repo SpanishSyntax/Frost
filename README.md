@@ -243,7 +243,7 @@ Frost cleanly separates five desktop layers so multiple Desktop Environments, Wi
 
 1. **Display Managers (`frost.desktop.dms.*`)**: `permafrost`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, and `cosmic_greeter` are decoupled from any specific DE/WM and share unified `frost.desktop.dms.defaultSession` resolution.
 2. **Desktop Environments (`frost.desktop.des.*`)**: 8 full DEs (`gnome`, `plasma`, `cosmic`, `xfce`, `cinnamon`, `mate`, `lxqt`, `budgie`) that can be co-installed alongside standalone WMs.
-3. **Window Managers (`frost.desktop.wms.*`)**: 9 standalone WMs (`hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile`) with session-scoped Polkit agents (`ConditionEnvironment`) and IIO screen rotation (`hyprland` Lua/legacy + `iioTabletModeOnly`, `sway` `rot8`).
+3. **Window Managers (`frost.desktop.wms.*`)**: 9 standalone WMs (`hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile`) with compositor-scoped IIO screen rotation (`hyprland` Lua/legacy + `iioTabletModeOnly`, `sway` `rot8`), decoupled from Polkit UI agents (`frost.security.auth.polkit.agent`).
 4. **Session-Scoped Portals (`frost.desktop.portals.*`)**: `xdg` generates per-compositor `<session>-portals.conf` files so custom portals like `fjord` apply only to registered WMs and never hijack full DEs like GNOME or Plasma.
 5. **User Shells & Rices (`frost.home.desktop.*` & `tapes`)**: `caelestia` injectors target `~/.config/uwsm/env-<compositor>`, while user daemons (`borealis`, `shards`) respect `manageConfig` and `systemd.enable`.
 

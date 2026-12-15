@@ -6,7 +6,6 @@
 }: let
   cfg = config.frost.desktop.wms.hyprland;
   iioEnabled = config.frost.hardware.sensors.iio.enable or false;
-  polkitEnabled = config.frost.security.auth.polkit.enable or false;
 
   hyprlandIioScript = pkgs.writeShellApplication {
     name = "frost-hyprland-iio";
@@ -150,22 +149,6 @@ in {
           ExecStart = "${hyprlandIioScript}/bin/frost-hyprland-iio";
           Restart = "on-failure";
           RestartSec = 2;
-        };
-      };
-
-      hyprpolkitagent = lib.mkIf polkitEnabled {
-        description = "Hyprland Polkit Authentication Agent";
-        documentation = ["https://wiki.hyprland.org/Hypr-Ecosystem/hyprpolkitagent/"];
-        partOf = ["graphical-session.target"];
-        after = ["graphical-session.target"];
-        wantedBy = ["graphical-session.target"];
-        unitConfig.ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
-        serviceConfig = {
-          Type = "simple";
-          ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
-          Restart = "on-failure";
-          RestartSec = 1;
-          TimeoutStopSec = 10;
         };
       };
     };

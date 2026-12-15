@@ -16,7 +16,7 @@ in {
         Unit = {
           Description = "1Password Password Manager";
           PartOf = ["graphical-session.target"];
-          After = ["graphical-session.target" "hyprpolkitagent.service"];
+          After = ["graphical-session.target" "frost-polkit-agent.service"];
         };
         Service = {
           Type = "simple";
