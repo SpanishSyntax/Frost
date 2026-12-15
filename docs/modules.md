@@ -47,7 +47,7 @@ Frost provides a strict 2-level option hierarchy for system-level NixOS modules 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `auth` | `pam`, `polkit`, `yubikey` | PAM U2F/FIDO2 authentication, Polkit daemon + WM-agnostic authentication agent (`agent = "soteria" \| "kde" \| "gnome" \| "mate" \| "pantheon" \| "hyprpolkitagent" \| "custom" \| "none"`, `skipDesktops`), and YubiKey smartcard/udev rules |
+| `auth` | `pam`, `polkit`, `yubikey` | PAM U2F/FIDO2 authentication, Polkit daemon + WM-agnostic authentication agent (`agent = "kde" \| "pantheon" \| "soteria" \| "gnome" \| "mate" \| "hyprpolkitagent" \| "custom" \| "none"`, `skipDesktops`), and YubiKey smartcard/udev rules |
 | `secrets` | `gnome_keyring`, `onepassword`, `sops_nix` | SOPS-nix runtime decryption, GNOME Keyring, and 1Password CLI/GUI integration |
 
 ### Virtualization (`frost.virtualization.*`)

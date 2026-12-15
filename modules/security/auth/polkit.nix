@@ -85,28 +85,28 @@ in {
 
     agent = lib.mkOption {
       type = lib.types.enum [
-        "soteria"
         "kde"
+        "pantheon"
+        "soteria"
         "gnome"
         "mate"
-        "pantheon"
         "hyprpolkitagent"
         "custom"
         "none"
       ];
       default =
         if hasStandaloneWm
-        then "soteria"
+        then "kde"
         else "none";
-      defaultText = lib.literalExpression ''if any frost.desktop.wms.*.enable then "soteria" else "none"'';
+      defaultText = lib.literalExpression ''if any frost.desktop.wms.*.enable then "kde" else "none"'';
       description = ''
         Graphical Polkit authentication agent UI started as `frost-polkit-agent.service`
         for standalone window managers / Wayland compositors:
-        - `"soteria"`: Modern GTK4/libadwaita agent (Rust, lightweight, Wayland/X11)
-        - `"kde"`: Qt6/Kirigami agent (`polkit-kde-agent-1`, inherits `qtengine` themes)
+        - `"kde"`: Qt6/Kirigami agent (`polkit-kde-agent-1`, full `pam_u2f`/biometric + `PAM_TEXT_INFO` cue support, inherits `qtengine` themes)
+        - `"pantheon"`: Elementary GTK4/libadwaita Polkit agent (immediate `pam_u2f` touch, no inline cue text)
+        - `"soteria"`: Lightweight Rust/GTK4 agent (password-first; does not initiate PAM until submit or display `PAM_TEXT_INFO` cues)
         - `"gnome"`: Classic GTK3 `polkit-gnome` agent
         - `"mate"`: Lightweight GTK3 `mate-polkit` agent
-        - `"pantheon"`: Elementary Pantheon Polkit agent
         - `"hyprpolkitagent"`: Hyprland `hyprtoolkit` agent
         - `"custom"`: Custom executable via `customExecStart` (e.g., Quickshell/Igloo)
         - `"none"`: Daemon/policy only — no graphical agent unit (headless servers or shell-provided agents)
