@@ -22,6 +22,24 @@ in {
         else "u2f_keys";
       description = "SOPS secret key name for PAM U2F authentication.";
     };
+    interactive = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether `pam_u2f` prompts and waits for Enter before testing for a U2F device.
+        Leave `false` for YubiKeys with tactile touch sensors so Polkit/1Password and sudo
+        accept a single tap and immediately fall back to password when unplugged.
+      '';
+    };
+    enableOnLogin = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether to enable `pam_u2f` globally across all PAM services including `login`/`greetd`.
+        Disabled by default so display managers (e.g. PermaFrost/greetd) pass the login password
+        to `pam_gnome_keyring.so` for automatic keyring unlock instead of short-circuiting on U2F.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -41,11 +59,12 @@ in {
     };
 
     security.pam.u2f = {
-      enable = true;
+      enable = cfg.enableOnLogin;
+      control = "sufficient";
       settings =
         {
           cue = true;
-          interactive = true;
+          interactive = cfg.interactive;
         }
         // lib.optionalAttrs (cfg.sopsFile != null) {
           authfile = config.sops.secrets.u2f_keys.path;
@@ -53,13 +72,9 @@ in {
     };
 
     security.pam.services = {
-      sudo.u2fAuth = true;
-      "1password" = {
-        u2fAuth = true;
-      };
-      polkit-1 = {
-        u2fAuth = true;
-      };
+      sudo.u2f.enable = true;
+      "1password".u2f.enable = true;
+      polkit-1.u2f.enable = true;
     };
   };
 }
