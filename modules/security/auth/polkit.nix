@@ -36,6 +36,19 @@
     then null
     else agentSpecs.${cfg.agent}.execStart;
 
+  # Ensure XDG_SESSION_ID is exported for agents like Soteria that read it directly
+  # (UWSM exposes it via %t/uwsm/env_session.conf; non-UWSM WMs fall back to loginctl).
+  launchScript = pkgs.writeShellScript "frost-polkit-agent-launch" ''
+    if [ -z "''${XDG_SESSION_ID:-}" ]; then
+      XDG_SESSION_ID="$(${pkgs.systemd}/bin/loginctl list-sessions --no-legend \
+        | ${pkgs.gawk}/bin/awk -v u="$USER" '$3 == u && $4 != "-" { print $1; exit }')"
+      if [ -n "$XDG_SESSION_ID" ]; then
+        export XDG_SESSION_ID
+      fi
+    fi
+    exec ${resolvedExecStart}
+  '';
+
   # Skip starting the standalone Polkit UI agent inside full DEs that ship their own
   # built-in agent (handling colon-separated XDG_CURRENT_DESKTOP lists like `ubuntu:GNOME`).
   # Exiting non-zero from ExecCondition causes systemd to cleanly skip the unit (not fail).
@@ -120,6 +133,18 @@ in {
 
     security.polkit.enable = true;
 
+    # Prevent packages that pull in `polkit_gnome` (e.g. desktop rices/tapes) from
+    # racing `frost-polkit-agent.service` via XDG autostart (`/etc/xdg` precedes user profiles).
+    environment.etc."xdg/autostart/polkit-gnome-authentication-agent-1.desktop" =
+      lib.mkIf (cfg.agent != "none") {
+        text = ''
+          [Desktop Entry]
+          Type=Application
+          Name=PolicyKit Authentication Agent
+          Hidden=true
+        '';
+      };
+
     systemd.user.services.frost-polkit-agent = lib.mkIf (cfg.agent != "none") {
       description = "Frost Polkit Authentication Agent (${cfg.agent})";
       partOf = ["graphical-session.target"];
@@ -128,7 +153,8 @@ in {
       serviceConfig =
         {
           Type = "simple";
-          ExecStart = resolvedExecStart;
+          EnvironmentFile = "-%t/uwsm/env_session.conf";
+          ExecStart = "${launchScript}";
           Restart = "on-failure";
           RestartSec = 1;
           TimeoutStopSec = 10;
