@@ -48,7 +48,7 @@ in {
     systemd.user.services.yubikey-touch-detector = {
       serviceConfig.ExecStart = [
         "" # This clears the default package command configuration line
-        "${pkgs.yubikey-touch-detector}/bin/yubikey-touch-detector --libnotify"
+        "${pkgs.yubikey-touch-detector}/bin/yubikey-touch-detector --notify"
       ];
     };
 
