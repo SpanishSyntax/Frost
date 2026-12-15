@@ -14,6 +14,17 @@
     };
     kde = {
       execStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
+      # polkit-kde-agent-1 uses Kirigami/QtQuick Controls 2 without hardcoding a style.
+      # Outside Plasma, QT_STYLE_OVERRIDE (e.g. "Adwaita-dark" from GTK/Qt setups) causes
+      # QQmlApplicationEngine to look for a non-existent QML module and crash.
+      # Defaulting to org.kde.desktop bridges Kirigami controls to the active QStyle/QPalette
+      # (including qtengine) and bundles qqc2-desktop-style so `agent = "kde"` is self-contained.
+      extraSetup = ''
+        unset QT_STYLE_OVERRIDE
+        export QT_QUICK_CONTROLS_STYLE="''${QT_QUICK_CONTROLS_STYLE:-org.kde.desktop}"
+        export QML2_IMPORT_PATH="${pkgs.kdePackages.qqc2-desktop-style}/lib/qt-6/qml''${QML2_IMPORT_PATH:+:$QML2_IMPORT_PATH}"
+        export QT_PLUGIN_PATH="${pkgs.kdePackages.qqc2-desktop-style}/lib/qt-6/plugins''${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+      '';
     };
     gnome = {
       execStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
@@ -36,6 +47,11 @@
     then null
     else agentSpecs.${cfg.agent}.execStart;
 
+  resolvedExtraSetup =
+    if cfg.agent == "custom" || cfg.agent == "none"
+    then ""
+    else agentSpecs.${cfg.agent}.extraSetup or "";
+
   # Ensure XDG_SESSION_ID is exported for agents like Soteria that read it directly
   # (UWSM exposes it via %t/uwsm/env_session.conf; non-UWSM WMs fall back to loginctl).
   launchScript = pkgs.writeShellScript "frost-polkit-agent-launch" ''
@@ -46,6 +62,7 @@
         export XDG_SESSION_ID
       fi
     fi
+    ${resolvedExtraSetup}
     exec ${resolvedExecStart}
   '';
 

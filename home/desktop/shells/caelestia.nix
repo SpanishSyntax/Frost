@@ -58,6 +58,11 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    # Let qtengine (~/.config/qtengine/config.json) own Qt styles instead of
+    # leaking QT_STYLE_OVERRIDE=Adwaita-dark into environment.d (which also crashes
+    # QtQuick Controls 2 / Kirigami apps like polkit-kde-agent-1).
+    qt.style.name = lib.mkForce null;
+
     # Avoid duplicate caelestia-shell package in home.packages when the caelestia featured tape already provides it
     home.packages = lib.optional (!caelestiaTapeEnabled) cfg.package;
 
@@ -98,6 +103,7 @@ in {
 
       # 3. Caelestia Qt & Platform overrides
       export QT_QPA_PLATFORMTHEME='qtengine'
+      unset QT_STYLE_OVERRIDE
       export QT_WAYLAND_DISABLE_WINDOWDECORATION='1'
       export QT_AUTO_SCREEN_SCALE_FACTOR='1'
     '';
