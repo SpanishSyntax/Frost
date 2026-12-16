@@ -275,6 +275,26 @@
         "type": "github"
       }
     },
+    "compass": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797431596,
+        "narHash": "sha256-UVQvkeP5KGxncoINUGgocLby5bpqjW8e19CjAhyW2pk=",
+        "owner": "SpanishSyntax",
+        "repo": "Compass",
+        "rev": "093316d5704d230e049d5fb281250a339a112cf4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SpanishSyntax",
+        "repo": "Compass",
+        "type": "github"
+      }
+    },
     "compose2nix": {
       "inputs": {
         "nixpkgs": [
@@ -1581,6 +1601,7 @@
         "caelestia-cli": "caelestia-cli",
         "caelestia-shell": "caelestia-shell",
         "colab-mcp": "colab-mcp",
+        "compass": "compass",
         "compose2nix": "compose2nix",
         "disko": "disko",
         "featured-tapes": "featured-tapes",

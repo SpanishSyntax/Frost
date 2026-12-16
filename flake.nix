@@ -175,6 +175,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    compass = {
+      url = "github:SpanishSyntax/Compass";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     sled = {
       url = "github:SpanishSyntax/Sled";
       inputs.nixpkgs.follows = "nixpkgs";
