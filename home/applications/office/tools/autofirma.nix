@@ -7,6 +7,7 @@
   ...
 }: let
   cfg = config.frost.home.apps.office.tools.autofirma;
+  autofirmaPkgs = inputs.autofirma-nix.packages.${pkgs.stdenv.hostPlatform.system};
 in {
   imports = [
     inputs.autofirma-nix.homeManagerModules.default
@@ -26,11 +27,11 @@ in {
 
   config = lib.mkIf cfg.enable {
     # Enable AutoFirma with Firefox integration
-    # Use autofirma-nix's own pre-evaluated package so its Maven FOD hashes stay
-    # decoupled from Frost's nixpkgs updates and hit nix-community.cachix.org.
+    # Use autofirma-nix's own pre-evaluated packages so they stay completely
+    # decoupled from Frost's nixpkgs updates.
     programs.autofirma = {
       enable = true;
-      package = inputs.autofirma-nix.packages.${pkgs.stdenv.hostPlatform.system}.autofirma;
+      package = autofirmaPkgs.autofirma;
       firefoxIntegration.profiles = {
         default = {
           enable = true;
@@ -42,19 +43,25 @@ in {
     programs.dnieremote = lib.mkIf cfg.dnieRemote.enable ({
         enable = true;
       }
-      // lib.optionalAttrs (cfg.dnieRemote.package != null) {
-        package = cfg.dnieRemote.package;
-      });
+      // (
+        if cfg.dnieRemote.package != null
+        then {package = cfg.dnieRemote.package;}
+        else lib.optionalAttrs (autofirmaPkgs ? dnieremote) {package = autofirmaPkgs.dnieremote;}
+      ));
 
     # FNMT certificate configurator
-    programs.configuradorfnmt = {
-      enable = true;
-      firefoxIntegration.profiles = {
-        default = {
-          enable = true;
+    programs.configuradorfnmt =
+      {
+        enable = true;
+        firefoxIntegration.profiles = {
+          default = {
+            enable = true;
+          };
         };
+      }
+      // lib.optionalAttrs (autofirmaPkgs ? configuradorfnmt) {
+        package = autofirmaPkgs.configuradorfnmt;
       };
-    };
 
     # Configure Firefox
     programs.firefox = {
