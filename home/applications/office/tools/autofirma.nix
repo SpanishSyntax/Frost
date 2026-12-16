@@ -26,8 +26,11 @@ in {
 
   config = lib.mkIf cfg.enable {
     # Enable AutoFirma with Firefox integration
+    # Use autofirma-nix's own pre-evaluated package so its Maven FOD hashes stay
+    # decoupled from Frost's nixpkgs updates and hit nix-community.cachix.org.
     programs.autofirma = {
       enable = true;
+      package = inputs.autofirma-nix.packages.${pkgs.stdenv.hostPlatform.system}.autofirma;
       firefoxIntegration.profiles = {
         default = {
           enable = true;
