@@ -65,6 +65,18 @@ in {
         '';
     };
 
+    # Expose 1Password's SSH agent socket to both login shells and systemd/graphical
+    # user sessions (UWSM, Hyprland, GNOME, Git SSH signing via `ssh-add -L`).
+    environment.extraInit = lib.mkIf (cfg.agent == "onepassword") ''
+      export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+    '';
+
+    environment.etc."environment.d/60-frost-ssh-agent.conf" = lib.mkIf (cfg.agent == "onepassword") {
+      text = ''
+        SSH_AUTH_SOCK=$HOME/.1password/agent.sock
+      '';
+    };
+
     services.gnome.gcr-ssh-agent.enable = lib.mkForce (cfg.agent == "gcr");
   };
 }
