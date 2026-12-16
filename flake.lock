@@ -401,11 +401,11 @@
         "serpantinum-dots": "serpantinum-dots"
       },
       "locked": {
-        "lastModified": 1797432515,
-        "narHash": "sha256-iX9GCWpypdAQAAaRhEMZz+88zXDuKYx26PGoAgOpdes=",
+        "lastModified": 1797433239,
+        "narHash": "sha256-VEovaZgodw4LbIC8edobl2M3A9siGGiqYv0bmsgfoRk=",
         "owner": "SpanishSyntax",
         "repo": "featured-tapes",
-        "rev": "e4e9b7dfc655ba729c27503328247abb97c1cf1d",
+        "rev": "7de07ba06d2538e165d49b3db1549e7b7c37765e",
         "type": "github"
       },
       "original": {
