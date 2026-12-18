@@ -32,8 +32,6 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      pkgs.git
-      pkgs.git-lfs
       pkgs.gh
       pkgs.ghr
       pkgs.lazygit
@@ -62,10 +60,7 @@ in {
         core = {
           editor = "nvim";
         };
-        gpg = {
-          format = "ssh";
-        };
-        "gpg \"ssh\"" = {
+        gpg.ssh = {
           allowedSignersFile = "~/.ssh/allowed_signers";
           defaultKeyCommand = "sh -c 'ssh-add -L | sed s/^/key::/'";
         };
