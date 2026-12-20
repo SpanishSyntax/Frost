@@ -123,11 +123,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796492586,
-        "narHash": "sha256-XRxAvh6VzlC7c3aLf3Atn++yR/hc+GVnXLU5TzsMMgU=",
+        "lastModified": 1797795356,
+        "narHash": "sha256-+7SUs23wbBW65OOZoR5gZoikp/QgCTdhkX3IMgzvMKM=",
         "owner": "SpanishSyntax",
         "repo": "Basecamp",
-        "rev": "217ea195552d52343fce17e926a351a3085347d8",
+        "rev": "e91606ec1647c84350b8975bdbf898751306521c",
         "type": "github"
       },
       "original": {
@@ -168,11 +168,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797783152,
-        "narHash": "sha256-plSJhn9iDWsUH8XOkW0Dz3g8ZyBCMEjyUdUN9Cxe6Mo=",
+        "lastModified": 1797795356,
+        "narHash": "sha256-E9Ym9k6ZdGx6saKu8ST8zaiTSi5Qs8EHL/Mco/Fw6ug=",
         "owner": "SpanishSyntax",
         "repo": "Borealis",
-        "rev": "7960585c3215a676534955da7bbb083ded193d40",
+        "rev": "ee61cd4c5f2227ad6cb33ce0fb5a8dd6991b06e2",
         "type": "github"
       },
       "original": {
@@ -891,11 +891,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227640,
-        "narHash": "sha256-MRDt6FKgmKDpqKWwqAcXS/DPphaa2Hj5ChafQ8R4M+8=",
+        "lastModified": 1797795356,
+        "narHash": "sha256-j920TCvtW1Lfdnw8squGINettYNWXx04LkUGubD/2K4=",
         "owner": "SpanishSyntax",
         "repo": "Goggles",
-        "rev": "9571828f8d5a396d4c36e29b1108318590e2e0a0",
+        "rev": "28471d50c3bbf1404b65f2bb2ce2fce9064f5959",
         "type": "github"
       },
       "original": {
@@ -1099,11 +1099,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227646,
-        "narHash": "sha256-DfbgXCUtCr1rqzN4KeXVgeTdeCgSyl+YLzBBU7MnSo4=",
+        "lastModified": 1797783469,
+        "narHash": "sha256-RaqvPcPEfJwLX/hj+cz0iaX2TOzXVO27G4q1opAbJFI=",
         "owner": "SpanishSyntax",
         "repo": "Lantern",
-        "rev": "66da92c04111a40b655ad5097a3b6a751a86eb88",
+        "rev": "0f01ae888123c11e9914b5aa2654078aa61c43e6",
         "type": "github"
       },
       "original": {
@@ -1590,11 +1590,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227662,
-        "narHash": "sha256-Gf2J+t9wPldZKx1T0b0UkB/uLhesnSMQsh8bEuXUYZ0=",
+        "lastModified": 1797795356,
+        "narHash": "sha256-WxVxx8VKFgJFG7aHWWgO8sdRVvLLqrFsB8oZpWqibKs=",
         "owner": "SpanishSyntax",
         "repo": "Rime",
-        "rev": "9b3d4e1287fa082bfc26c905d5db20311e0a8368",
+        "rev": "9d259b2a349788edd627de55717b4c339bd95ae3",
         "type": "github"
       },
       "original": {
@@ -1677,11 +1677,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227663,
-        "narHash": "sha256-g4z0yIp17jYBCMTT+kSrTvUUGd9SQxD/Q+f+8IujbXk=",
+        "lastModified": 1797783468,
+        "narHash": "sha256-PqMy53gtnUglTcdrQfbe9GpfEg+bjmwe0SLu2UcFgEM=",
         "owner": "SpanishSyntax",
         "repo": "Searchlight",
-        "rev": "9a4a1f041e42bf732770b8d90ff771504e7bc956",
+        "rev": "8e0ab6f14f476b8e48c1b234c6243435ff533e9d",
         "type": "github"
       },
       "original": {
@@ -1737,11 +1737,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227665,
-        "narHash": "sha256-RFyZn8Oa5eGXS/1PoMJOmEcDlCE+qY3GIHhAGtrNtoA=",
+        "lastModified": 1797795357,
+        "narHash": "sha256-+1F9oWF8zAyRIpEtdHjZ2E9AeW1aaEV4mI07GI77wuU=",
         "owner": "SpanishSyntax",
         "repo": "Skald",
-        "rev": "93794024e228c0a1f26068b1164aac6980cef342",
+        "rev": "c72b024a50b9877f9b5ce34784a57d6634dc9ba3",
         "type": "github"
       },
       "original": {
@@ -1761,11 +1761,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797118376,
-        "narHash": "sha256-0nnwrA+r3/CtK2fOI/QaT3XYiBHSJzTVdXx2wGe38+Y=",
+        "lastModified": 1797783469,
+        "narHash": "sha256-ds7QV1LQY57RZ0STr8tIHzJIqr+yL/wkqcXpohD8AXs=",
         "owner": "SpanishSyntax",
         "repo": "Sled",
-        "rev": "bae7e696811f2b238b86d8cc318c21b87d855403",
+        "rev": "4ceef59be067103dfc43379dc0af36884f3a6105",
         "type": "github"
       },
       "original": {
@@ -1785,11 +1785,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227667,
-        "narHash": "sha256-8XAw6IpYNfWCkaufbfEZlEOL7z+Vi567fiZgf0GYG5s=",
+        "lastModified": 1797795357,
+        "narHash": "sha256-+KI2zxSzMlontu0oFmgwAi4oFuTVH3QRmCN3o2A/4Ls=",
         "owner": "SpanishSyntax",
         "repo": "Snowpack",
-        "rev": "c6d2adfea66656e867a20e8c1e40f43f971426d6",
+        "rev": "9b8b8803bf9efef7b58f6d49f7c9ecea4d147a22",
         "type": "github"
       },
       "original": {
