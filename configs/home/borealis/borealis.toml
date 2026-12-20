@@ -1,0 +1,86 @@
+# ==============================================================================
+# BOREALIS v0.2 - Starter Configuration (Frost)
+# ==============================================================================
+
+[general]
+target = "auto"
+policy = "adaptive"
+cooldown = 120
+telemetry_interval = 900
+include_videos = true
+
+[target]
+transition_type = "fade"
+transition_step = 90
+no_smart = false
+
+[policy]
+mode = "adaptive"
+pause_on_fullscreen = true
+music_palette_echo = true
+music_weight = 0.35
+visual_weight = 0.60
+tag_weight = 0.25
+palette_weight = 0.15
+temperature = 0.12
+top_k = 8
+recency_half_life = 3600
+prefer_landscape = false
+
+[policy.axes]
+brightness = 0.38
+warmth = 0.28
+chroma = 0.18
+busyness = 0.16
+
+[groups.environment]
+members = ["solar", "weather", "air_quality", "space", "lunar"]
+weight = 1.0
+arbitration = "blend"
+
+[groups.context]
+members = ["desktop", "music"]
+weight = 0.85
+arbitration = "priority"
+
+[groups.wellbeing]
+members = ["system"]
+weight = 1.0
+arbitration = "clamp"
+
+[plugins.location]
+enabled = true
+interval = 86400
+
+[plugins.weather]
+enabled = true
+interval = 900
+
+[plugins.air_quality]
+enabled = true
+interval = 1800
+
+[plugins.space]
+enabled = true
+interval = 900
+
+[plugins.solar]
+enabled = true
+interval = 60
+
+[plugins.lunar]
+enabled = true
+interval = 3600
+
+[plugins.system]
+enabled = true
+interval = 15
+fatigue_hours = 4.0
+
+[plugins.desktop]
+enabled = true
+interval = 5
+
+[plugins.music]
+enabled = true
+interval = 10

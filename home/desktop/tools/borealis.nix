@@ -22,9 +22,9 @@
   finalSettings =
     lib.recursiveUpdate {
       general = {
-        backend = cfg.backend;
-        interval = cfg.interval;
-        telemetry_interval = cfg.telemetryInterval;
+        target = cfg.target;
+        policy = cfg.policy;
+        cooldown = cfg.cooldown;
       };
     }
     cfg.settings;
@@ -38,9 +38,16 @@
     if resolvedDirs == []
     then "-d ${config.home.homeDirectory}/.local/share/wallpapers"
     else lib.concatMapStringsSep " " (d: "-d ${toString d}") resolvedDirs;
+
+  # When manageConfig = true, let ~/.config/borealis/borealis.toml own target/policy
+  # so `borealis policy` / `borealis target` edits take effect immediately.
+  runtimeFlags =
+    if cfg.manageConfig
+    then ""
+    else " -t ${cfg.target} -p ${cfg.policy}";
 in {
   options.frost.home.desktop.tools.borealis = {
-    enable = lib.mkEnableOption "Borealis dynamic atmospheric wallpaper engine";
+    enable = lib.mkEnableOption "Borealis atmospheric wallpaper decision engine";
 
     package = lib.mkOption {
       type = lib.types.package;
@@ -72,22 +79,22 @@ in {
       description = "Additional user wallpaper directories to index.";
     };
 
-    backend = lib.mkOption {
-      type = lib.types.enum ["awww" "swww" "hyprpaper" "command"];
-      default = "awww";
-      description = "Wallpaper display backend to use.";
+    target = lib.mkOption {
+      type = lib.types.enum ["auto" "caelestia" "awww" "swww" "hyprpaper" "command" "none"];
+      default = "auto";
+      description = "Output target preset (`auto` uses Caelestia Shell when running, otherwise falls back to `awww`).";
     };
 
-    interval = lib.mkOption {
-      type = lib.types.int;
-      default = 20;
-      description = "Wallpaper rotation interval in seconds.";
+    policy = lib.mkOption {
+      type = lib.types.enum ["adaptive" "mirror" "contrary" "palette"];
+      default = "adaptive";
+      description = "Wallpaper selection policy strategy.";
     };
 
-    telemetryInterval = lib.mkOption {
+    cooldown = lib.mkOption {
       type = lib.types.int;
-      default = 900;
-      description = "Telemetry refresh interval in seconds.";
+      default = 120;
+      description = "Minimum seconds between automatic `borealis apply` switches.";
     };
 
     settings = lib.mkOption {
@@ -101,15 +108,21 @@ in {
       default = false;
       description = ''
         Whether Home Manager should link `~/.config/borealis` from `configsPath` via `mkSource`.
-        When `false`, declarative `settings` are generated into `~/.config/borealis/borealis.toml` if non-empty.
+        When `false`, declarative `settings` are generated into `~/.config/borealis/borealis.toml`.
       '';
     };
 
-    systemd = {
+    timer = {
       enable = lib.mkOption {
         type = lib.types.bool;
         default = true;
-        description = "Whether to run the Borealis wallpaper daemon via a systemd user service.";
+        description = "Whether to periodically trigger `borealis apply` via a systemd user timer (0 MB idle RAM).";
+      };
+
+      interval = lib.mkOption {
+        type = lib.types.str;
+        default = "10m";
+        description = "Systemd timer interval (e.g. `10m`, `15m`).";
       };
     };
   };
@@ -117,8 +130,8 @@ in {
   config = lib.mkIf cfg.enable {
     home.packages =
       [cfg.package]
-      ++ lib.optional (cfg.backend == "awww" && (pkgs ? awww)) pkgs.awww
-      ++ lib.optional (cfg.backend == "swww" && (pkgs ? swww)) pkgs.swww;
+      ++ lib.optional ((cfg.target == "awww" || cfg.target == "auto") && (pkgs ? awww)) pkgs.awww
+      ++ lib.optional (cfg.target == "swww" && (pkgs ? swww)) pkgs.swww;
 
     xdg.configFile = lib.mkMerge [
       (lib.mkIf cfg.manageConfig {
@@ -127,22 +140,33 @@ in {
           recursive = true;
         };
       })
-      (lib.mkIf (!cfg.manageConfig && cfg.settings != {}) {
+      (lib.mkIf (!cfg.manageConfig) {
         "borealis/borealis.toml".source = tomlFormat.generate "borealis.toml" finalSettings;
       })
     ];
 
-    systemd.user.services.borealis = lib.mkIf cfg.systemd.enable {
+    systemd.user.services.borealis = lib.mkIf cfg.timer.enable {
       Unit = {
-        Description = "Borealis Dynamic Atmospheric Wallpaper Daemon";
-        PartOf = ["graphical-session.target"];
-        After = ["graphical-session.target"];
+        Description = "Borealis Atmospheric Wallpaper Apply";
+        After = ["graphical-session.target" "caelestia.service"];
         ConditionEnvironment = "!XDG_CURRENT_DESKTOP=GNOME";
       };
       Service = {
-        ExecStart = "${cfg.package}/bin/borealis ${dirArgs} -b ${cfg.backend} run";
-        Restart = "on-failure";
-        RestartSec = 5;
+        Type = "oneshot";
+        EnvironmentFile = "-%t/uwsm/env_session.conf";
+        ExecStart = "${cfg.package}/bin/borealis ${dirArgs}${runtimeFlags} apply";
+      };
+    };
+
+    systemd.user.timers.borealis = lib.mkIf cfg.timer.enable {
+      Unit = {
+        Description = "Borealis Periodic Wallpaper Timer";
+        PartOf = ["graphical-session.target"];
+      };
+      Timer = {
+        OnStartupSec = "15s";
+        OnUnitActiveSec = cfg.timer.interval;
+        Unit = "borealis.service";
       };
       Install = {
         WantedBy = ["graphical-session.target"];
