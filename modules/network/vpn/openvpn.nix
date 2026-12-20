@@ -8,6 +8,7 @@
 in {
   options.frost.network.vpn.openvpn = {
     enable = lib.mkEnableOption "OpenVPN feature set";
+    trustInterface = lib.mkEnableOption "Trust all inbound traffic on tun+ interfaces (only enable for private/self-hosted OpenVPN networks)";
   };
 
   config = lib.mkIf cfg.enable {
@@ -19,8 +20,9 @@ in {
       openvpn
     ];
 
-    # Trust standard OpenVPN tunnels (tun0, tun1, etc.)
-    networking.firewall.trustedInterfaces = [
+    # Outbound OpenVPN tunnels work under the stateful firewall without trusting
+    # tun+. Only opt in when running a trusted private OpenVPN mesh/server.
+    networking.firewall.trustedInterfaces = lib.mkIf cfg.trustInterface [
       "tun+"
     ];
   };

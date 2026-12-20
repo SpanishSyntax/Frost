@@ -8,6 +8,7 @@
 in {
   options.frost.network.vpn.eduvpn = {
     enable = lib.mkEnableOption "eduVPN system integration";
+    trustInterface = lib.mkEnableOption "Trust all inbound traffic on eduVPN tunnel interfaces (not recommended on shared campus networks)";
   };
 
   config = lib.mkIf cfg.enable {
@@ -20,8 +21,9 @@ in {
       wireguard-tools
     ];
 
-    # 4. Trust inbound packets on virtual tunnel interfaces
-    networking.firewall.trustedInterfaces = [
+    # 3. Do not trust shared institutional VPN interfaces by default; outbound
+    # traffic and return packets are handled by NixOS's stateful firewall.
+    networking.firewall.trustedInterfaces = lib.mkIf cfg.trustInterface [
       "wg-eduvpn+"
       "tun-eduvpn+"
     ];

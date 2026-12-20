@@ -41,7 +41,7 @@ Frost provides a strict 2-level option hierarchy for system-level NixOS modules 
 | `edge` | `adguard`, `caddy`, `cloudflared` | DNS sinkhole, automatic HTTPS reverse proxy, and Cloudflare Zero Trust tunnels |
 | `remote` | `kde_connect`, `ssh`, `wayvnc` | Hardened OpenSSH daemon, KDE Connect firewall/daemon, and WayVNC |
 | `sync` | `google_drive`, `syncthing` | System-level Syncthing and Google Drive sync helpers |
-| `vpn` | `eduvpn`, `openvpn`, `tailscale`, `wireguard` | Mesh and traditional VPN tunnels |
+| `vpn` | `eduvpn`, `openvpn`, `riseup`, `tailscale`, `wireguard` | Mesh, institutional, privacy, and traditional VPN tunnels (inbound trust opt-in via `trustInterface`) |
 
 ### Security (`frost.security.*`)
 
