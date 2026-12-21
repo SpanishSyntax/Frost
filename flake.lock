@@ -168,11 +168,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797799690,
-        "narHash": "sha256-xK6TzwopYpqdGB33eusVcHL2lMhzVu2qtzW1Xx6gmWQ=",
+        "lastModified": 1797874440,
+        "narHash": "sha256-kSuj6xjWVY62a1T9Q4gTopr3/iJbzhhpOIW5GzwaQRk=",
         "owner": "SpanishSyntax",
         "repo": "Borealis",
-        "rev": "90b01b4482a7b3f185a22eb58521c9c534464684",
+        "rev": "e8a187048a749284e75fbd05f9a0ca579091215e",
         "type": "github"
       },
       "original": {
