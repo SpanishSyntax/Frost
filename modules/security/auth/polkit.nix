@@ -108,7 +108,7 @@ in {
         - `"gnome"`: Classic GTK3 `polkit-gnome` agent
         - `"mate"`: Lightweight GTK3 `mate-polkit` agent
         - `"hyprpolkitagent"`: Hyprland `hyprtoolkit` agent
-        - `"custom"`: Custom executable via `customExecStart` (e.g., Quickshell/Igloo)
+        - `"custom"`: Custom executable via `customExecStart` (e.g., Quickshell/Caelestia)
         - `"none"`: Daemon/policy only — no graphical agent unit (headless servers or shell-provided agents)
       '';
     };

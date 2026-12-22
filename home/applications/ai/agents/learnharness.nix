@@ -47,7 +47,7 @@ in {
     repoPath = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
-      example = "\${config.home.homeDirectory}/Icebergs/Beacon";
+      example = "\${config.home.homeDirectory}/learnharness";
       description = ''
         Optional path to the LearnHarness repository checkout so the desktop application
         launches seamlessly from any working directory or app launcher.
