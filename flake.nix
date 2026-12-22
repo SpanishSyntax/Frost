@@ -318,12 +318,34 @@
     };
 
     packages.x86_64-linux = let
-      pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
+      system = "x86_64-linux";
+      pkgs = inputs.nixpkgs.legacyPackages.${system};
       installer = import ./installer {inherit pkgs inputs;};
     in {
       frost-install = installer.frostInstall;
       frost-recover = installer.frostRecover;
       default = installer.frostInstall;
+
+      # Pre-built cache targets (pushed to https://glacier.cachix.org by CI)
+      caelestia-shell = inputs.caelestia-shell.packages.${system}.with-cli;
+      airlock = inputs.airlock.packages.${system}.default;
+      atlas = inputs.atlas.packages.${system}.default;
+      flightdeck = inputs.flightdeck.packages.${system}.default;
+      stowaway = inputs.stowaway.packages.${system}.default;
+      wormhole = inputs.wormhole.packages.${system}.default;
+      learnharness = inputs.learnharness.packages.${system}.default;
+
+      barograph = inputs.barograph.packages.${system}.default;
+      basecamp = inputs.basecamp.packages.${system}.default;
+      borealis = inputs.borealis.packages.${system}.default;
+      goggles = inputs.goggles.packages.${system}.default;
+      lantern = inputs.lantern.packages.${system}.default;
+      prism = inputs.prism.packages.${system}.default;
+      rime = inputs.rime.packages.${system}.default;
+      searchlight = inputs.searchlight.packages.${system}.default;
+      skald = inputs.skald.packages.${system}.default;
+      sled = inputs.sled.packages.${system}.default;
+      snowpack = inputs.snowpack.packages.${system}.default;
     };
 
     apps.x86_64-linux = let

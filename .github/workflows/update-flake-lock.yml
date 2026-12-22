@@ -16,6 +16,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,9 +36,11 @@ jobs:
         run: nix flake check --no-build
 
       - name: Commit and push
+        id: commit
         run: |
           if git diff --quiet flake.lock; then
             echo "No flake.lock changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -44,3 +48,12 @@ jobs:
           git add flake.lock
           git commit -m "chore(flake): update flake.lock"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  cache:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/cache.yml
+    with:
+      ref: main
+    secrets: inherit
