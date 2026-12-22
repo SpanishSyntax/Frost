@@ -71,21 +71,12 @@
       url = "github:Gerg-L/mnw";
     };
 
-    tapes = {
-      url = "github:SpanishSyntax/tapes";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
-    tapes-deck = {
-      url = "github:SpanishSyntax/tapes-deck";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.tapes.follows = "tapes";
-    };
+    # Keep upstream nixpkgs on tapes & tapes-deck so they hit https://tapes.cachix.org
+    tapes.url = "github:futurekismo-oss/tapes";
+    tapes-deck.url = "github:LilaccFlowerr/tapes-deck";
 
     featured-tapes = {
-      url = "github:SpanishSyntax/featured-tapes";
+      url = "github:futurekismo-oss/featured-tapes";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
       inputs.caelestia-shell.follows = "caelestia-shell";
