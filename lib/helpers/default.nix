@@ -83,12 +83,16 @@
         {
           nixpkgs.config.allowUnfree = true;
           nixpkgs.overlays = [
-            (final: prev: {
-              unstable = import inputs.nixpkgs-unstable {
-                inherit (prev.stdenv.hostPlatform) system;
-                config.allowUnfree = true;
-              };
-            })
+            (final: prev:
+              {
+                unstable = import inputs.nixpkgs-unstable {
+                  inherit (prev.stdenv.hostPlatform) system;
+                  config.allowUnfree = true;
+                };
+              }
+              // lib.optionalAttrs (inputs ? quickshell) {
+                quickshell = inputs.quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
+              })
           ];
         }
       ]
@@ -117,12 +121,16 @@
         inherit system;
         config.allowUnfree = true;
         overlays = [
-          (final: prev: {
-            unstable = import inputs.nixpkgs-unstable {
-              inherit (prev.stdenv.hostPlatform) system;
-              config.allowUnfree = true;
-            };
-          })
+          (final: prev:
+            {
+              unstable = import inputs.nixpkgs-unstable {
+                inherit (prev.stdenv.hostPlatform) system;
+                config.allowUnfree = true;
+              };
+            }
+            // lib.optionalAttrs (inputs ? quickshell) {
+              quickshell = inputs.quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
+            })
         ];
       };
 

@@ -83,6 +83,11 @@
       inputs.m3shapes.follows = "m3shapes";
     };
 
+    quickshell = {
+      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     m3shapes = {
       url = "github:soramanew/m3shapes";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -103,6 +108,7 @@
     caelestia-shell = {
       url = "github:SpanishSyntax/caelestia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.quickshell.follows = "quickshell";
       inputs.caelestia-cli.follows = "caelestia-cli";
       inputs.caelestia-lib.follows = "caelestia-lib";
     };
@@ -327,6 +333,7 @@
       default = installer.frostInstall;
 
       # Pre-built cache targets (pushed to https://glacier.cachix.org by CI)
+      quickshell = inputs.quickshell.packages.${system}.default;
       caelestia-shell = inputs.caelestia-shell.packages.${system}.with-cli;
       airlock = inputs.airlock.packages.${system}.default;
       atlas = inputs.atlas.packages.${system}.default;

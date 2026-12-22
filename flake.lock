@@ -257,14 +257,17 @@
         "m3shapes": "m3shapes",
         "nixpkgs": [
           "nixpkgs"
+        ],
+        "quickshell": [
+          "quickshell"
         ]
       },
       "locked": {
-        "lastModified": 1797938034,
-        "narHash": "sha256-Bk9GCtoCUV6oN3llk3+QPQjnfnFZf9B9nju9c6M0VV8=",
+        "lastModified": 1797941285,
+        "narHash": "sha256-STiutS4Fy/C87t2ZTapM6gzfzITCPpE4M7euKHbzOg8=",
         "owner": "SpanishSyntax",
         "repo": "caelestia-shell",
-        "rev": "64b3e51c3ef40b5185b12f6459dd3934a39a87d7",
+        "rev": "89b4791373deebe7f0e894ea2720009f26ba110a",
         "type": "github"
       },
       "original": {
@@ -855,11 +858,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797936416,
-        "narHash": "sha256-+hO0b1E9t+IUYA7IFjyFPy20J292r7hA7DRridTsKaw=",
+        "lastModified": 1797940651,
+        "narHash": "sha256-sxD1uyQry2GNbUT19qVMS1wkYlJgqVQSakQFDBELz6c=",
         "owner": "SpanishSyntax",
         "repo": "learnharness",
-        "rev": "502ec9b9308074c13ead47d5b3ee4214001bba3e",
+        "rev": "02dc44fede5fec0568941018ea3a1564590a7dfa",
         "type": "github"
       },
       "original": {
@@ -1338,6 +1341,26 @@
         "type": "github"
       }
     },
+    "quickshell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+        "ref": "refs/heads/master",
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "revCount": 879,
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+      }
+    },
     "rime": {
       "inputs": {
         "flake-utils": [
@@ -1398,6 +1421,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "notebooklm-mcp-cli": "notebooklm-mcp-cli",
         "prism": "prism",
+        "quickshell": "quickshell",
         "rime": "rime",
         "searchlight": "searchlight",
         "skald": "skald",
