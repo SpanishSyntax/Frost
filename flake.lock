@@ -167,7 +167,9 @@
     },
     "caelestia-cli": {
       "inputs": {
-        "caelestia-lib": "caelestia-lib",
+        "caelestia-lib": [
+          "caelestia-lib"
+        ],
         "caelestia-shell": [],
         "nixpkgs": [
           "nixpkgs"
@@ -207,7 +209,6 @@
       "inputs": {
         "m3colours": "m3colours",
         "nixpkgs": [
-          "caelestia-cli",
           "nixpkgs"
         ]
       },
@@ -230,17 +231,20 @@
         "caelestia-cli": [
           "caelestia-cli"
         ],
+        "caelestia-lib": [
+          "caelestia-lib"
+        ],
         "m3shapes": "m3shapes",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797777666,
-        "narHash": "sha256-JF0mNIjW7Fh+5hZzid3GwxPf5/wrPznnGPPid88He4s=",
+        "lastModified": 1797937373,
+        "narHash": "sha256-oqxik+jB9estp3ttdHX8PfdcoBt0A8yjxDHFIf2p1d4=",
         "owner": "SpanishSyntax",
         "repo": "Igloo",
-        "rev": "bab54cb43d3c85bf97848b26010cc9c547b4ecb8",
+        "rev": "eac30879e4a268dc81e02c7ad0be3968360c7c44",
         "type": "github"
       },
       "original": {
@@ -1389,6 +1393,7 @@
         "beacon": "beacon",
         "borealis": "borealis",
         "caelestia-cli": "caelestia-cli",
+        "caelestia-lib": "caelestia-lib",
         "caelestia-shell": "caelestia-shell",
         "colab-mcp": "colab-mcp",
         "compass": "compass",

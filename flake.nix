@@ -126,16 +126,23 @@
       inputs.prism.follows = "prism";
     };
 
+    caelestia-lib = {
+      url = "github:caelestia-dots/lib";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     caelestia-cli = {
       url = "github:caelestia-dots/cli";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.caelestia-shell.follows = "";
+      inputs.caelestia-lib.follows = "caelestia-lib";
     };
 
     caelestia-shell = {
       url = "github:SpanishSyntax/Igloo";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.caelestia-cli.follows = "caelestia-cli";
+      inputs.caelestia-lib.follows = "caelestia-lib";
     };
 
     lantern = {
