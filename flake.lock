@@ -126,11 +126,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797428292,
-        "narHash": "sha256-7mUJW3rDacSzTa6cCeaF+oujR46U3XyGECXIR6sXDB4=",
+        "lastModified": 1797936416,
+        "narHash": "sha256-+hO0b1E9t+IUYA7IFjyFPy20J292r7hA7DRridTsKaw=",
         "owner": "SpanishSyntax",
         "repo": "Beacon",
-        "rev": "cd2ecc895b500709f4e3b06cec219060e7e1c1a9",
+        "rev": "502ec9b9308074c13ead47d5b3ee4214001bba3e",
         "type": "github"
       },
       "original": {
@@ -454,11 +454,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796490317,
-        "narHash": "sha256-ogaeJ9CJaIsRv6XYiYY8TxlNxQd0hBG0xL/Tt5/FxVA=",
+        "lastModified": 1797936124,
+        "narHash": "sha256-z7IFrPeUrHy+VcKXfFfy6oMhHmwo8EKG0v6ISymDu7Y=",
         "owner": "SpanishSyntax",
         "repo": "Fjord",
-        "rev": "9f850dd49318917ccbde1684f9abedfabbcd6b93",
+        "rev": "62de7b4b290a0d74fdf96e150860c06b981d0fd6",
         "type": "github"
       },
       "original": {
@@ -657,11 +657,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797432530,
-        "narHash": "sha256-6neLr9no9TUz+uj/++kIK+gmaY1freNoD6CJJn+CCGc=",
+        "lastModified": 1797936121,
+        "narHash": "sha256-XuUhSoRGKeXzYibWsfEteRWbcR69p3pNVo4JrnZduOQ=",
         "owner": "SpanishSyntax",
         "repo": "Helm",
-        "rev": "e8e9a8dc93b336511cdcf47fdf2c76f31f780a05",
+        "rev": "93c66d667e695ab7e10e4f561107d27be171a8d9",
         "type": "github"
       },
       "original": {
@@ -1245,11 +1245,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797432512,
-        "narHash": "sha256-qvz+rfW+zg5ZbIPDHOslLsOAUwZE5fM5qCCN8W0ox80=",
+        "lastModified": 1797936119,
+        "narHash": "sha256-W6sqbnt7GKAN83SGX/BjccvIkY4bpGt8RRyx8x2Fjmo=",
         "owner": "SpanishSyntax",
         "repo": "PermaFrost",
-        "rev": "4be13d86fa52db1aaab712f77b7c8e7a918b59b5",
+        "rev": "5734965745cc091f63d0a6a5b6bd880fd436ba66",
         "type": "github"
       },
       "original": {
@@ -1494,11 +1494,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796490305,
-        "narHash": "sha256-FbkYtxa0mEuP6039mnlqRRTKpN/t/WSJRXRZWTjjGEU=",
+        "lastModified": 1797936323,
+        "narHash": "sha256-NAKtyuc3wkcNovTFUlFBWiFUE4eo+sdhN40jFoSENS4=",
         "owner": "SpanishSyntax",
         "repo": "Shards",
-        "rev": "779f2fa349acb9d23b8a627c0e95e645a115c707",
+        "rev": "ed4bf8f5f8668bd54797754daaccb1a1cdd82bbf",
         "type": "github"
       },
       "original": {
