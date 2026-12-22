@@ -113,6 +113,11 @@
       inputs.caelestia-lib.follows = "caelestia-lib";
     };
 
+    caelestia-dots = {
+      url = "github:caelestia-dots/caelestia/unstable";
+      flake = false;
+    };
+
     airlock = {
       url = "github:SpanishSyntax/Airlock";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -212,6 +212,23 @@
     "caelestia-dots": {
       "flake": false,
       "locked": {
+        "lastModified": 1797915077,
+        "narHash": "sha256-wI8jnNUjdF8Lv/Lsm/GDWn4SmU4G45CU2sXXw5MTwj8=",
+        "owner": "caelestia-dots",
+        "repo": "caelestia",
+        "rev": "1f266eef844e33d092957290f37c14d814e11c90",
+        "type": "github"
+      },
+      "original": {
+        "owner": "caelestia-dots",
+        "ref": "unstable",
+        "repo": "caelestia",
+        "type": "github"
+      }
+    },
+    "caelestia-dots_2": {
+      "flake": false,
+      "locked": {
         "lastModified": 1793723847,
         "narHash": "sha256-1XnYxr8L/qyviOWn15JvSptvialjdqkLDB1qg8VL0GE=",
         "owner": "caelestia-dots",
@@ -399,7 +416,7 @@
     },
     "featured-tapes": {
       "inputs": {
-        "caelestia-dots": "caelestia-dots",
+        "caelestia-dots": "caelestia-dots_2",
         "caelestia-shell": [
           "caelestia-shell"
         ],
@@ -1397,6 +1414,7 @@
         "basecamp": "basecamp",
         "borealis": "borealis",
         "caelestia-cli": "caelestia-cli",
+        "caelestia-dots": "caelestia-dots",
         "caelestia-lib": "caelestia-lib",
         "caelestia-shell": "caelestia-shell",
         "colab-mcp": "colab-mcp",

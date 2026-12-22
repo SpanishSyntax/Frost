@@ -48,6 +48,17 @@ in {
       '';
     };
 
+    manageHypr = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether Home Manager should declaratively link upstream Caelestia Hyprland dotfiles
+        (`inputs.caelestia-dots/hypr`) into `~/.config/hypr` (recursive per-file symlinks so
+        `~/.config/hypr/scheme/current.lua` stays writable for `caelestia scheme`).
+        Do not combine with `"hypr"` in `frost.home.environment.extraConfigs`.
+      '';
+    };
+
     systemd = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -58,6 +69,13 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = !(cfg.manageHypr && builtins.elem "hypr" (config.frost.home.environment.extraConfigs or []));
+        message = "frost.home.desktop.shells.caelestia.manageHypr cannot be combined with \"hypr\" in frost.home.environment.extraConfigs.";
+      }
+    ];
+
     # Let qtengine (~/.config/qtengine/config.json) own Qt styles instead of
     # leaking QT_STYLE_OVERRIDE=Adwaita-dark into environment.d (which also crashes
     # QtQuick Controls 2 / Kirigami apps like polkit-kde-agent-1).
@@ -110,6 +128,11 @@ in {
 
     xdg.configFile."caelestia" = lib.mkIf cfg.manageConfig {
       source = config.frost.home.environment.mkSource "caelestia";
+      recursive = true;
+    };
+
+    xdg.configFile."hypr" = lib.mkIf (cfg.manageHypr && inputs ? caelestia-dots) {
+      source = "${inputs.caelestia-dots}/hypr";
       recursive = true;
     };
   };
