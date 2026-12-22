@@ -13,13 +13,13 @@
         "lastModified": 1797936119,
         "narHash": "sha256-W6sqbnt7GKAN83SGX/BjccvIkY4bpGt8RRyx8x2Fjmo=",
         "owner": "SpanishSyntax",
-        "repo": "PermaFrost",
+        "repo": "Airlock",
         "rev": "5734965745cc091f63d0a6a5b6bd880fd436ba66",
         "type": "github"
       },
       "original": {
         "owner": "SpanishSyntax",
-        "repo": "PermaFrost",
+        "repo": "Airlock",
         "type": "github"
       }
     },
@@ -56,13 +56,13 @@
         "lastModified": 1797431596,
         "narHash": "sha256-UVQvkeP5KGxncoINUGgocLby5bpqjW8e19CjAhyW2pk=",
         "owner": "SpanishSyntax",
-        "repo": "Compass",
+        "repo": "Atlas",
         "rev": "093316d5704d230e049d5fb281250a339a112cf4",
         "type": "github"
       },
       "original": {
         "owner": "SpanishSyntax",
-        "repo": "Compass",
+        "repo": "Atlas",
         "type": "github"
       }
     },
@@ -263,13 +263,13 @@
         "lastModified": 1797938034,
         "narHash": "sha256-Bk9GCtoCUV6oN3llk3+QPQjnfnFZf9B9nju9c6M0VV8=",
         "owner": "SpanishSyntax",
-        "repo": "Igloo",
+        "repo": "caelestia-shell",
         "rev": "64b3e51c3ef40b5185b12f6459dd3934a39a87d7",
         "type": "github"
       },
       "original": {
         "owner": "SpanishSyntax",
-        "repo": "Igloo",
+        "repo": "caelestia-shell",
         "type": "github"
       }
     },
@@ -573,13 +573,13 @@
         "lastModified": 1797936121,
         "narHash": "sha256-XuUhSoRGKeXzYibWsfEteRWbcR69p3pNVo4JrnZduOQ=",
         "owner": "SpanishSyntax",
-        "repo": "Helm",
+        "repo": "FlightDeck",
         "rev": "93c66d667e695ab7e10e4f561107d27be171a8d9",
         "type": "github"
       },
       "original": {
         "owner": "SpanishSyntax",
-        "repo": "Helm",
+        "repo": "FlightDeck",
         "type": "github"
       }
     },
@@ -858,13 +858,13 @@
         "lastModified": 1797936416,
         "narHash": "sha256-+hO0b1E9t+IUYA7IFjyFPy20J292r7hA7DRridTsKaw=",
         "owner": "SpanishSyntax",
-        "repo": "Beacon",
+        "repo": "learnharness",
         "rev": "502ec9b9308074c13ead47d5b3ee4214001bba3e",
         "type": "github"
       },
       "original": {
         "owner": "SpanishSyntax",
-        "repo": "Beacon",
+        "repo": "learnharness",
         "type": "github"
       }
     },
@@ -1617,13 +1617,13 @@
         "lastModified": 1797936323,
         "narHash": "sha256-NAKtyuc3wkcNovTFUlFBWiFUE4eo+sdhN40jFoSENS4=",
         "owner": "SpanishSyntax",
-        "repo": "Shards",
+        "repo": "Stowaway",
         "rev": "ed4bf8f5f8668bd54797754daaccb1a1cdd82bbf",
         "type": "github"
       },
       "original": {
         "owner": "SpanishSyntax",
-        "repo": "Shards",
+        "repo": "Stowaway",
         "type": "github"
       }
     },
@@ -1805,13 +1805,13 @@
         "lastModified": 1797936124,
         "narHash": "sha256-z7IFrPeUrHy+VcKXfFfy6oMhHmwo8EKG0v6ISymDu7Y=",
         "owner": "SpanishSyntax",
-        "repo": "Fjord",
+        "repo": "Wormhole",
         "rev": "62de7b4b290a0d74fdf96e150860c06b981d0fd6",
         "type": "github"
       },
       "original": {
         "owner": "SpanishSyntax",
-        "repo": "Fjord",
+        "repo": "Wormhole",
         "type": "github"
       }
     },

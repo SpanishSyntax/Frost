@@ -101,36 +101,36 @@
     };
 
     caelestia-shell = {
-      url = "github:SpanishSyntax/Igloo";
+      url = "github:SpanishSyntax/caelestia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.caelestia-cli.follows = "caelestia-cli";
       inputs.caelestia-lib.follows = "caelestia-lib";
     };
 
     airlock = {
-      url = "github:SpanishSyntax/PermaFrost";
+      url = "github:SpanishSyntax/Airlock";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.m3shapes.follows = "m3shapes";
     };
 
     atlas = {
-      url = "github:SpanishSyntax/Compass";
+      url = "github:SpanishSyntax/Atlas";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     flightdeck = {
-      url = "github:SpanishSyntax/Helm";
+      url = "github:SpanishSyntax/FlightDeck";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.m3shapes.follows = "m3shapes";
     };
 
     stowaway = {
-      url = "github:SpanishSyntax/Shards";
+      url = "github:SpanishSyntax/Stowaway";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     wormhole = {
-      url = "github:SpanishSyntax/Fjord";
+      url = "github:SpanishSyntax/Wormhole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -220,7 +220,7 @@
     #################################################################
 
     learnharness = {
-      url = "github:SpanishSyntax/Beacon";
+      url = "github:SpanishSyntax/learnharness";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };
