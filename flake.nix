@@ -9,6 +9,7 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flake-utils.url = "github:numtide/flake-utils";
 
     #################################################################
     # Other package managers
@@ -73,50 +74,64 @@
     tapes = {
       url = "github:SpanishSyntax/tapes";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
     };
 
     tapes-deck = {
       url = "github:SpanishSyntax/tapes-deck";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.tapes.follows = "tapes";
     };
 
     featured-tapes = {
       url = "github:SpanishSyntax/featured-tapes";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.caelestia-shell.follows = "caelestia-shell";
+      inputs.m3shapes.follows = "m3shapes";
     };
 
     #################################################################
     # Icebergs
     #################################################################
 
+    m3shapes = {
+      url = "github:soramanew/m3shapes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     barograph = {
       url = "github:SpanishSyntax/Barograph";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
     basecamp = {
       url = "github:SpanishSyntax/Basecamp";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
     beacon = {
       url = "github:SpanishSyntax/Beacon";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
     };
 
     borealis = {
       url = "github:SpanishSyntax/Borealis";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
     goggles = {
       url = "github:SpanishSyntax/Goggles";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
@@ -135,28 +150,34 @@
     lantern = {
       url = "github:SpanishSyntax/Lantern";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
+      inputs.barograph.follows = "barograph";
     };
 
     permafrost = {
       url = "github:SpanishSyntax/PermaFrost";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.m3shapes.follows = "m3shapes";
     };
 
     prism = {
       url = "github:SpanishSyntax/Prism";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
     };
 
     rime = {
       url = "github:SpanishSyntax/Rime";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
     searchlight = {
       url = "github:SpanishSyntax/Searchlight";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
@@ -173,6 +194,7 @@
     helm = {
       url = "github:SpanishSyntax/Helm";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.m3shapes.follows = "m3shapes";
     };
 
     compass = {
@@ -183,18 +205,21 @@
     sled = {
       url = "github:SpanishSyntax/Sled";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
     snowpack = {
       url = "github:SpanishSyntax/Snowpack";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
     skald = {
       url = "github:SpanishSyntax/Skald";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
     };
 
@@ -205,6 +230,7 @@
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
     };
 
     colab-mcp = {
