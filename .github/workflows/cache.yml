@@ -47,7 +47,7 @@ jobs:
         env:
           NIX_CONFIG: "access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}"
         run: |
-          out_paths=$(nix build --no-link --print-out-paths .#quickshell)
+          out_paths=$(nix build --no-link --print-out-paths .#quickshell-unwrapped .#quickshell)
           printf '%s\n' "$out_paths" | cachix push glacier
 
   caelestia-shell:

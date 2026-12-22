@@ -334,6 +334,7 @@
 
       # Pre-built cache targets (pushed to https://glacier.cachix.org by CI)
       quickshell = inputs.quickshell.packages.${system}.default;
+      quickshell-unwrapped = inputs.quickshell.packages.${system}.default.unwrapped;
       caelestia-shell = inputs.caelestia-shell.packages.${system}.with-cli;
       airlock = inputs.airlock.packages.${system}.default;
       atlas = inputs.atlas.packages.${system}.default;
