@@ -7,7 +7,7 @@ Choose the right tool tier for the job rather than forcing every shell/file call
   - **`nixos`** (`mcp-nixos`): nixpkgs packages, NixOS options, Home Manager options, FlakeHub, Noogle, and `/nix/store` / flake-input inspection.
   - **`context7`**: Live, versioned library and framework documentation.
   - **`fetch`**: Clean URL-to-Markdown web retrieval.
-  - **`playwright`** & **`firefoxDevtools`**: Live browser inspection, DOM/layout debugging, console/network diagnostics, and screenshots for web apps (`Beacon`, `Lantern`, `Couplet`, `Strata`).
+  - **`playwright`** & **`firefoxDevtools`**: Live browser inspection, DOM/layout debugging, console/network diagnostics, and screenshots for web apps (`LearnHarness`, `Lantern`, `Couplet`, `Strata`).
   - **`codebaseMemory`**: Persistent multi-language symbol/call-graph queries across large codebases.
   - **`pdf`** & **`markitdown`**: Targeted inspection of large PDFs and conversion of Office/document formats to Markdown without overflowing context.
   - **`notebooklm`**: Query and manage Google NotebookLM notebooks, sources, and Studio artifacts (after `nlm login`).

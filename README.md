@@ -62,7 +62,7 @@ Frost/
 └── home/                   # User-level Home Manager modules (frost.home.* namespace)
     ├── home.nix            # Central user module collector
     ├── applications/       # 110+ XDG-categorized app modules (ai, dev, gaming, graphics, ...)
-    ├── desktop/            # Wayland shells (caelestia) & desktop tools (borealis, shards, caelestia_cli)
+    ├── desktop/            # Wayland shells (caelestia) & desktop tools (borealis, stowaway, caelestia_cli)
     ├── environment/        # configsPath / extraConfigs / mkSource, fonts, GTK, XDG, ignores
     ├── services/           # User services (syncthing, google_drive)
     └── users/              # User profiles
@@ -210,7 +210,7 @@ All system modules follow a strict 2-level hierarchy (`frost.<domain>.<category>
 | `frost.hardware` | `audio` (`pipewire`), `peripherals` (`bluetooth`, `gpu_screen_recorder`, `i2c`, `printing`, `uinput`), `power`, `sensors` (`iio`, `wluma`) | Low-latency PipeWire audio, Bluetooth/CUPS/I2C/DDC/KMS recorder peripherals, laptop power management, IIO sensors, and `wluma` ALS auto-brightness |
 | `frost.network` | `stack` (`firewall`, `networking`), `edge` (`adguard`, `caddy`, `cloudflared`), `remote` (`kde_connect`, `ssh`, `wayvnc`), `sync` (`google_drive`, `syncthing`), `vpn` (`eduvpn`, `openvpn`, `riseup`, `tailscale`, `wireguard`) | Declarative firewall, NetworkManager/networkd (`waitOnline`), reverse proxies, SSH/WayVNC, sync daemons, and mesh/privacy VPNs |
 | `frost.security` | `auth` (`pam`, `polkit`, `yubikey`), `secrets` (`gnome_keyring`, `onepassword`, `sops_nix`) | PAM U2F/FIDO2 authentication, Polkit, YubiKey smartcard rules, SOPS-nix secrets, and 1Password |
-| `frost.desktop` | `dms` (`permafrost`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, `cosmic_greeter`, `defaultSession`), `des` (`gnome`, `plasma`, `cosmic`, `xfce`, `cinnamon`, `mate`, `lxqt`, `budgie`), `wms` (`hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile`), `portals` (`xdg`, `fjord`) | Decoupled display managers, co-installable desktop environments, standalone window managers, and session-scoped XDG portals |
+| `frost.desktop` | `dms` (`airlock`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, `cosmic_greeter`, `defaultSession`), `des` (`gnome`, `plasma`, `cosmic`, `xfce`, `cinnamon`, `mate`, `lxqt`, `budgie`), `wms` (`hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile`), `portals` (`xdg`, `wormhole`) | Decoupled display managers, co-installable desktop environments, standalone window managers, and session-scoped XDG portals |
 | `frost.virtualization` | `containers` (`docker`, `podman`, `oci`, `compose2nix`), `vms` (`libvirt`, `microvm`, `virtualbox`), `stacks` (`immich`, `jellyfin`, `pgadmin`) | Socket-activated Docker (`enableOnBoot`, `autoPrune`), Podman/OCI containers, KVM/MicroVMs, and self-hosted stacks |
 | `frost.programs` | `flatpak` (`bottles`, `flatseal`, `museum`), `gaming` (`steam`), `utilities` (`gnome_disks`, `gnome_disk_usage`, `iamb`) | System-level Flatpak management, Steam gaming stack, and disk utilities |
 
@@ -220,7 +220,7 @@ Over 110 modular application wrappers organized by XDG desktop categories under 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `apps.ai` | `agents` (`amp`, `antigravity`, `beacon`, `claude_code`, `codex`, `hermes`, `openclaw`, `opencode`, `pi`), `infra` (`cliproxyapi`, `mcp`, `sled`), `workflows` (`comfyui`, `flox`, `n8n`) | AI agents (`hermes` + `webui`/GTK4 panel, `antigravity`, `opencode`, `beacon`), unified `mcp-gateway` & `cliproxyapi` model router, `sled` MCP bridge, and generative/automation workflows |
+| `apps.ai` | `agents` (`amp`, `antigravity`, `claude_code`, `codex`, `hermes`, `learnharness`, `openclaw`, `opencode`, `pi`), `infra` (`cliproxyapi`, `mcp`, `sled`), `workflows` (`comfyui`, `flox`, `n8n`) | AI agents (`hermes` + `webui`/GTK4 panel, `antigravity`, `opencode`, `learnharness`), unified `mcp-gateway` & `cliproxyapi` model router, `sled` MCP bridge, and generative/automation workflows |
 | `apps.development` | `editors` (`nvim`, `vscode`, `zed`, `android_studio`), `tools` (`basecamp`, `git`, `heimdall`, `postman`, `prism`, `dbeaver`), `langs` (`bash`, `cpp`, `go`, `java`, `js`, `latex`, `lua`, `markdown`, `nginx`, `nix`, `python`, `rust`, `toml`, `typst`, `yaml`) | IDEs, DevShell scaffolding (`basecamp`), terminal UI (`prism`), and 15 language toolchains/LSPs |
 | `apps.gaming` | `launchers` (`gamemode`, `heroic`, `waylandcraft`) | GameMode, Heroic Launcher, and native Wayland Minecraft Fabric stack (`prismlauncher` + `waylandcraft`) |
 | `apps.graphics` | `raster` (`gimp`, `sly`), `vector` (`inkscape`), `cad` (`blender`, `model_viewer`), `viewers` (`gnome_image_viewer`, `gnome_image_editor`), `scanning` (`gnome_scanner`, `gnome_ocr`) | 2D/3D graphics authoring, CAD, OCR, and image viewers |
@@ -228,10 +228,10 @@ Over 110 modular application wrappers organized by XDG desktop categories under 
 | `apps.network` | `browsers` (`chrome`, `firefox`, `ladybird`, `tor`, `zen`), `chat` (`discord`, `teams`, `telegram`, `tut`, `whatsapp`), `remote` (`dnsutils`, `eduvpn`, `iperf`, `kde_connect`, `mappers`, `openssl`, `remmina`), `transfer` (`aria2`, `gnome_torrents`, `parabolic`) | Web browsers, messaging clients, remote desktop/network diagnostics, and file transfer |
 | `apps.office` | `docs` (`libreoffice`, `obsidian`, `marktext`, `rnote`), `readers` (`calibre`, `foliate`, `goggles`, `sioyek`, `zathura`, `zlibrary`), `tools` (`autofirma`, `ghostscript`, `mermaid`, `pandoc`, `searchlight`, `snowpack`, `stirling`, `zotero`) | Snowpack Typst/LaTeX compiler, Searchlight PDF search, Goggles GFM viewer, and document readers |
 | `apps.science` | `diagrams` (`drawio`, `lantern`), `electronics` (`kicad`), `gis` (`qgis`), `math` (`barograph`, `octave`) | Lantern interactive simulation compiler, Barograph figure extractor, KiCad, and QGIS |
-| `apps.settings` | `desktop` (`helm`, `nwg_look`, `tapes`), `packages` (`gnome_software`), `security` (`gnome_seahorse`, `onepassword`, `pass`, `sops`, `vulnix`) | Helm Hyprland studio, Tapes v2 (`tapes`, `tapes-deck`, `featured-tapes`), and secret managers |
-| `apps.system` | `shell` (`bat`, `curl`, `eza`, `fastfetch`, `fzf`, `glow`, `jq`, `kitty`, `ripgrep`, `starship`, `tmux`, `zoxide`, `zsh`), `core` (`bluetooth`, `sqlite`, `usbutils`, `zip`), `desktop` (`thunar`, `gnome_characters`, `gnome_file_roller`), `virtualization` (`distrobox`, `docker`, `virt_manager`) | Terminal emulators, modern Unix CLI stack, file managers, and Distrobox/VM frontends |
+| `apps.settings` | `desktop` (`flightdeck`, `nwg_look`, `tapes`), `packages` (`gnome_software`), `security` (`gnome_seahorse`, `onepassword`, `pass`, `sops`, `vulnix`) | FlightDeck Hyprland studio, Tapes v2 (`tapes`, `tapes-deck`, `featured-tapes`), and secret managers |
+| `apps.system` | `shell` (`bat`, `curl`, `eza`, `fastfetch`, `fzf`, `glow`, `jq`, `kitty`, `ripgrep`, `starship`, `tmux`, `zoxide`, `zsh`), `core` (`bluetooth`, `sqlite`, `usbutils`, `zip`), `desktop` (`atlas`, `thunar`, `gnome_characters`, `gnome_file_roller`), `virtualization` (`distrobox`, `docker`, `virt_manager`) | Terminal emulators, modern Unix CLI stack, file managers, and Distrobox/VM frontends |
 | `apps.utility` | `accessories` (`calculator`, `rime`, `rss`, `gnome_calculator`) | Rime batch filename sanitizer, desktop calculators, and utilities |
-| `desktop` | `shells` (`caelestia`), `tools` (`awww`, `borealis`, `caelestia_cli`, `shards`) | Decoupled Wayland desktop shell (`caelestia`), atmospheric wallpaper daemon (`borealis`), and clipboard overlay (`shards`) |
+| `desktop` | `shells` (`caelestia`), `tools` (`awww`, `borealis`, `caelestia_cli`, `stowaway`) | Decoupled Wayland desktop shell (`caelestia`), atmospheric wallpaper daemon (`borealis`), and clipboard overlay (`stowaway`) |
 | `environment` | `configsPath`, `mutable`, `extraConfigs`, `mkSource`, `fonts`, `gtk`, `xdg`, `ignores` | Centralized dotfile source resolver (live out-of-store symlinks vs pure Nix store) |
 | `services` | `google_drive`, `syncthing` | User-level Google Drive mount and Syncthing synchronization |
 
@@ -241,11 +241,11 @@ Over 110 modular application wrappers organized by XDG desktop categories under 
 
 Frost cleanly separates five desktop layers so multiple Desktop Environments, Window Managers, and shells can coexist on the same host without conflict:
 
-1. **Display Managers (`frost.desktop.dms.*`)**: `permafrost`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, and `cosmic_greeter` are decoupled from any specific DE/WM and share unified `frost.desktop.dms.defaultSession` resolution.
+1. **Display Managers (`frost.desktop.dms.*`)**: `airlock`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, and `cosmic_greeter` are decoupled from any specific DE/WM and share unified `frost.desktop.dms.defaultSession` resolution.
 2. **Desktop Environments (`frost.desktop.des.*`)**: 8 full DEs (`gnome`, `plasma`, `cosmic`, `xfce`, `cinnamon`, `mate`, `lxqt`, `budgie`) that can be co-installed alongside standalone WMs.
 3. **Window Managers (`frost.desktop.wms.*`)**: 9 standalone WMs (`hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile`) with compositor-scoped IIO screen rotation (`hyprland` Lua/legacy + `iioTabletModeOnly`, `sway` `rot8`), decoupled from Polkit UI agents (`frost.security.auth.polkit.agent`).
-4. **Session-Scoped Portals (`frost.desktop.portals.*`)**: `xdg` generates per-compositor `<session>-portals.conf` files so custom portals like `fjord` apply only to registered WMs and never hijack full DEs like GNOME or Plasma.
-5. **User Shells & Rices (`frost.home.desktop.*` & `tapes`)**: `caelestia` injectors target `~/.config/uwsm/env-<compositor>`, while user daemons (`borealis`, `shards`) respect `manageConfig` and `systemd.enable`.
+4. **Session-Scoped Portals (`frost.desktop.portals.*`)**: `xdg` generates per-compositor `<session>-portals.conf` files so custom portals like `wormhole` apply only to registered WMs and never hijack full DEs like GNOME or Plasma.
+5. **User Shells & Rices (`frost.home.desktop.*` & `tapes`)**: `caelestia` injectors target `~/.config/uwsm/env-<compositor>`, while user daemons (`borealis`, `stowaway`) respect `manageConfig` and `systemd.enable`.
 
 ### 1. Out-of-Store Dotfiles (`configsPath` & `extraConfigs`)
 

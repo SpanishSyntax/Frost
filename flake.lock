@@ -1,5 +1,28 @@
 {
   "nodes": {
+    "airlock": {
+      "inputs": {
+        "m3shapes": [
+          "m3shapes"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797936119,
+        "narHash": "sha256-W6sqbnt7GKAN83SGX/BjccvIkY4bpGt8RRyx8x2Fjmo=",
+        "owner": "SpanishSyntax",
+        "repo": "PermaFrost",
+        "rev": "5734965745cc091f63d0a6a5b6bd880fd436ba66",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SpanishSyntax",
+        "repo": "PermaFrost",
+        "type": "github"
+      }
+    },
     "antigravity-nix": {
       "inputs": {
         "flake-utils": [
@@ -20,6 +43,26 @@
       "original": {
         "owner": "jacopone",
         "repo": "antigravity-nix",
+        "type": "github"
+      }
+    },
+    "atlas": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797431596,
+        "narHash": "sha256-UVQvkeP5KGxncoINUGgocLby5bpqjW8e19CjAhyW2pk=",
+        "owner": "SpanishSyntax",
+        "repo": "Compass",
+        "rev": "093316d5704d230e049d5fb281250a339a112cf4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SpanishSyntax",
+        "repo": "Compass",
         "type": "github"
       }
     },
@@ -113,29 +156,6 @@
       "original": {
         "owner": "SpanishSyntax",
         "repo": "Basecamp",
-        "type": "github"
-      }
-    },
-    "beacon": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797936416,
-        "narHash": "sha256-+hO0b1E9t+IUYA7IFjyFPy20J292r7hA7DRridTsKaw=",
-        "owner": "SpanishSyntax",
-        "repo": "Beacon",
-        "rev": "502ec9b9308074c13ead47d5b3ee4214001bba3e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SpanishSyntax",
-        "repo": "Beacon",
         "type": "github"
       }
     },
@@ -286,26 +306,6 @@
         "type": "github"
       }
     },
-    "compass": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797431596,
-        "narHash": "sha256-UVQvkeP5KGxncoINUGgocLby5bpqjW8e19CjAhyW2pk=",
-        "owner": "SpanishSyntax",
-        "repo": "Compass",
-        "rev": "093316d5704d230e049d5fb281250a339a112cf4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SpanishSyntax",
-        "repo": "Compass",
-        "type": "github"
-      }
-    },
     "compose2nix": {
       "inputs": {
         "nixpkgs": [
@@ -451,26 +451,6 @@
         "type": "github"
       }
     },
-    "fjord": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797936124,
-        "narHash": "sha256-z7IFrPeUrHy+VcKXfFfy6oMhHmwo8EKG0v6ISymDu7Y=",
-        "owner": "SpanishSyntax",
-        "repo": "Fjord",
-        "rev": "62de7b4b290a0d74fdf96e150860c06b981d0fd6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SpanishSyntax",
-        "repo": "Fjord",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -580,6 +560,29 @@
         "type": "github"
       }
     },
+    "flightdeck": {
+      "inputs": {
+        "m3shapes": [
+          "m3shapes"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797936121,
+        "narHash": "sha256-XuUhSoRGKeXzYibWsfEteRWbcR69p3pNVo4JrnZduOQ=",
+        "owner": "SpanishSyntax",
+        "repo": "Helm",
+        "rev": "93c66d667e695ab7e10e4f561107d27be171a8d9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SpanishSyntax",
+        "repo": "Helm",
+        "type": "github"
+      }
+    },
     "flox": {
       "inputs": {
         "crane": "crane",
@@ -648,29 +651,6 @@
       "original": {
         "owner": "SpanishSyntax",
         "repo": "Goggles",
-        "type": "github"
-      }
-    },
-    "helm": {
-      "inputs": {
-        "m3shapes": [
-          "m3shapes"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797936121,
-        "narHash": "sha256-XuUhSoRGKeXzYibWsfEteRWbcR69p3pNVo4JrnZduOQ=",
-        "owner": "SpanishSyntax",
-        "repo": "Helm",
-        "rev": "93c66d667e695ab7e10e4f561107d27be171a8d9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SpanishSyntax",
-        "repo": "Helm",
         "type": "github"
       }
     },
@@ -862,6 +842,29 @@
       "original": {
         "owner": "SpanishSyntax",
         "repo": "Lantern",
+        "type": "github"
+      }
+    },
+    "learnharness": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797936416,
+        "narHash": "sha256-+hO0b1E9t+IUYA7IFjyFPy20J292r7hA7DRridTsKaw=",
+        "owner": "SpanishSyntax",
+        "repo": "Beacon",
+        "rev": "502ec9b9308074c13ead47d5b3ee4214001bba3e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SpanishSyntax",
+        "repo": "Beacon",
         "type": "github"
       }
     },
@@ -1239,29 +1242,6 @@
         "type": "github"
       }
     },
-    "permafrost": {
-      "inputs": {
-        "m3shapes": [
-          "m3shapes"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797936119,
-        "narHash": "sha256-W6sqbnt7GKAN83SGX/BjccvIkY4bpGt8RRyx8x2Fjmo=",
-        "owner": "SpanishSyntax",
-        "repo": "PermaFrost",
-        "rev": "5734965745cc091f63d0a6a5b6bd880fd436ba66",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SpanishSyntax",
-        "repo": "PermaFrost",
-        "type": "github"
-      }
-    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -1386,30 +1366,30 @@
     },
     "root": {
       "inputs": {
+        "airlock": "airlock",
         "antigravity-nix": "antigravity-nix",
+        "atlas": "atlas",
         "autofirma-nix": "autofirma-nix",
         "barograph": "barograph",
         "basecamp": "basecamp",
-        "beacon": "beacon",
         "borealis": "borealis",
         "caelestia-cli": "caelestia-cli",
         "caelestia-lib": "caelestia-lib",
         "caelestia-shell": "caelestia-shell",
         "colab-mcp": "colab-mcp",
-        "compass": "compass",
         "compose2nix": "compose2nix",
         "disko": "disko",
         "featured-tapes": "featured-tapes",
-        "fjord": "fjord",
         "flake-utils": "flake-utils_2",
+        "flightdeck": "flightdeck",
         "flox": "flox",
         "goggles": "goggles",
-        "helm": "helm",
         "hermes-agent": "hermes-agent",
         "hermes-webui": "hermes-webui",
         "home-manager": "home-manager_3",
         "impermanence": "impermanence",
         "lantern": "lantern",
+        "learnharness": "learnharness",
         "m3shapes": "m3shapes_2",
         "microvm": "microvm",
         "mnw": "mnw",
@@ -1417,19 +1397,19 @@
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "notebooklm-mcp-cli": "notebooklm-mcp-cli",
-        "permafrost": "permafrost",
         "prism": "prism",
         "rime": "rime",
         "searchlight": "searchlight",
-        "shards": "shards",
         "skald": "skald",
         "sled": "sled",
         "snowpack": "snowpack",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
+        "stowaway": "stowaway",
         "subtui": "subtui",
         "tapes": "tapes",
         "tapes-deck": "tapes-deck",
+        "wormhole": "wormhole",
         "zen-browser": "zen-browser"
       }
     },
@@ -1489,26 +1469,6 @@
       "original": {
         "owner": "ilyamiro",
         "repo": "serpantinum",
-        "type": "github"
-      }
-    },
-    "shards": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797936323,
-        "narHash": "sha256-NAKtyuc3wkcNovTFUlFBWiFUE4eo+sdhN40jFoSENS4=",
-        "owner": "SpanishSyntax",
-        "repo": "Shards",
-        "rev": "ed4bf8f5f8668bd54797754daaccb1a1cdd82bbf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SpanishSyntax",
-        "repo": "Shards",
         "type": "github"
       }
     },
@@ -1644,6 +1604,26 @@
       "original": {
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
+        "type": "github"
+      }
+    },
+    "stowaway": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797936323,
+        "narHash": "sha256-NAKtyuc3wkcNovTFUlFBWiFUE4eo+sdhN40jFoSENS4=",
+        "owner": "SpanishSyntax",
+        "repo": "Shards",
+        "rev": "ed4bf8f5f8668bd54797754daaccb1a1cdd82bbf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SpanishSyntax",
+        "repo": "Shards",
         "type": "github"
       }
     },
@@ -1812,6 +1792,26 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "wormhole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797936124,
+        "narHash": "sha256-z7IFrPeUrHy+VcKXfFfy6oMhHmwo8EKG0v6ISymDu7Y=",
+        "owner": "SpanishSyntax",
+        "repo": "Fjord",
+        "rev": "62de7b4b290a0d74fdf96e150860c06b981d0fd6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SpanishSyntax",
+        "repo": "Fjord",
         "type": "github"
       }
     },

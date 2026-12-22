@@ -36,7 +36,7 @@ in {
       default = false;
       description = ''
         Whether to enable `pam_u2f` globally across all PAM services including `login`/`greetd`.
-        Disabled by default so display managers (e.g. PermaFrost/greetd) pass the login password
+        Disabled by default so display managers (e.g. Airlock/greetd) pass the login password
         to `pam_gnome_keyring.so` for automatic keyring unlock instead of short-circuiting on U2F.
       '';
     };

@@ -19,10 +19,10 @@ Frost provides a strict 2-level option hierarchy for system-level NixOS modules 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `dms` | `permafrost`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, `cosmic_greeter` | Decoupled display managers with unified `frost.desktop.dms.defaultSession` resolution |
+| `dms` | `airlock`, `greetd`, `sddm`, `gdm`, `ly`, `lightdm`, `cosmic_greeter` | Decoupled display managers with unified `frost.desktop.dms.defaultSession` resolution |
 | `des` | `gnome`, `plasma`, `cosmic`, `xfce`, `cinnamon`, `mate`, `lxqt`, `budgie` | Full desktop environments (co-installable without portal or service conflicts) |
 | `wms` | `hyprland`, `niri`, `sway`, `river`, `mango`, `i3`, `bspwm`, `awesome`, `qtile` | Wayland and X11 window managers with IIO rotation (`hyprland.iioOutput`, `hyprland.iioTabletModeOnly`, `sway` `rot8`) and XWayland toggles (`niri.xwayland.enable`, `mango.xwayland.enable`) |
-| `portals` | `xdg`, `fjord` | Session-scoped XDG Desktop Portal unifier (`<session>-portals.conf`) and Fjord (Wormhole Material 3) portal |
+| `portals` | `xdg`, `wormhole` | Session-scoped XDG Desktop Portal unifier (`<session>-portals.conf`) and Wormhole Material 3 portal |
 
 ### Hardware (`frost.hardware.*`)
 
@@ -78,7 +78,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `agents` | `amp`, `antigravity`, `beacon`, `claude_code`, `codex`, `hermes`, `openclaw`, `opencode`, `pi` | Interactive AI agents and harnesses (`hermes` includes optional `webui` systemd service + GTK4/WebKitGTK `hermes-panel` / `hermes-panel-toggle`) |
+| `agents` | `amp`, `antigravity`, `claude_code`, `codex`, `hermes`, `learnharness`, `openclaw`, `opencode`, `pi` | Interactive AI agents and harnesses (`hermes` includes optional `webui` systemd service + GTK4/WebKitGTK `hermes-panel` / `hermes-panel-toggle`) |
 | `infra` | `cliproxyapi`, `mcp`, `sled` | Local OpenAI-compatible multi-provider router (`cliproxyapi` on `:8317`), unified `mcp-gateway` (`:39400/mcp`), and Sled atomic MCP bridge |
 | `workflows` | `comfyui`, `flox`, `n8n` | Visual diffusion node graphs, environment workflows, and automation pipelines |
 
@@ -143,7 +143,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `desktop` | `helm`, `nwg_look`, `tapes` | Helm Hyprland configuration studio, GTK theme switcher, and Tapes v2 (`enable`, `gui.enable`, `featured`) |
+| `desktop` | `flightdeck`, `nwg_look`, `tapes` | FlightDeck Hyprland configuration studio, GTK theme switcher, and Tapes v2 (`enable`, `gui.enable`, `featured`) |
 | `packages` | `gnome_software` | Graphical software center |
 | `security` | `gnome_seahorse`, `onepassword`, `pass`, `sops`, `vulnix` | Password managers, PGP/SSH keyrings, SOPS CLI, and Nix vulnerability scanner |
 
@@ -152,7 +152,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
 | `core` | `bluetooth`, `sqlite`, `usbutils`, `zip` | Core CLI and archive utilities |
-| `desktop` | `gnome_characters`, `gnome_file_roller`, `gnome_files`, `gnome_system_monitor`, `thunar` | Graphical file managers, archive extractors, and system monitors |
+| `desktop` | `atlas`, `gnome_characters`, `gnome_file_roller`, `gnome_files`, `gnome_system_monitor`, `thunar` | Graphical file managers, archive extractors, and system monitors |
 | `shell` | `bat`, `curl`, `eza`, `fastfetch`, `file`, `fzf`, `glow`, `jq`, `kitty`, `magika`, `pay_respects`, `pdfgrep`, `ripgrep`, `starship`, `tmux`, `tree`, `wget`, `zoxide`, `zsh` | GPU-accelerated terminal (`kitty`), Zsh + Starship prompt, and modern Unix CLI replacements |
 | `virtualization` | `boxbuddy`, `devbox`, `distrobox`, `docker`, `kontainer`, `virt_manager` | Distrobox container management, Devbox environments, and Libvirt GUI |
 | `accessories` | `calculator`, `gnome_calculator`, `gnome_calendar`, `gnome_clocks`, `gnome_fretboard`, `gnome_typing`, `gnome_weather`, `memorado`, `rime`, `rss` | Rime batch filename sanitizer, desktop calculators, clocks, and flashcards |
@@ -162,7 +162,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
 | `shells` | `caelestia` | Caelestia Quickshell desktop shell (`compositor`, `manageConfig`, `systemd.enable`) |
-| `tools` | `awww`, `borealis`, `caelestia_cli`, `shards` | Dynamic atmospheric wallpaper daemon (`borealis`), Wayland clipboard/emoji overlay (`shards`), and shell CLI |
+| `tools` | `awww`, `borealis`, `caelestia_cli`, `stowaway` | Dynamic atmospheric wallpaper daemon (`borealis`), Wayland clipboard/emoji overlay (`stowaway`), and shell CLI |
 
 ### Environment & Services (`frost.home.environment.*`, `frost.home.services.*`)
 
@@ -210,7 +210,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
       tools = {
         borealis.enable = true;
         caelestia_cli.enable = true;
-        shards.enable = true;
+        stowaway.enable = true;
       };
     };
 

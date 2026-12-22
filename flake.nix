@@ -83,47 +83,9 @@
       inputs.m3shapes.follows = "m3shapes";
     };
 
-    #################################################################
-    # Icebergs
-    #################################################################
-
     m3shapes = {
       url = "github:soramanew/m3shapes";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    barograph = {
-      url = "github:SpanishSyntax/Barograph";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.prism.follows = "prism";
-    };
-
-    basecamp = {
-      url = "github:SpanishSyntax/Basecamp";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.prism.follows = "prism";
-    };
-
-    beacon = {
-      url = "github:SpanishSyntax/Beacon";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
-    borealis = {
-      url = "github:SpanishSyntax/Borealis";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.prism.follows = "prism";
-    };
-
-    goggles = {
-      url = "github:SpanishSyntax/Goggles";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.prism.follows = "prism";
     };
 
     caelestia-lib = {
@@ -145,18 +107,71 @@
       inputs.caelestia-lib.follows = "caelestia-lib";
     };
 
+    airlock = {
+      url = "github:SpanishSyntax/PermaFrost";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.m3shapes.follows = "m3shapes";
+    };
+
+    atlas = {
+      url = "github:SpanishSyntax/Compass";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    flightdeck = {
+      url = "github:SpanishSyntax/Helm";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.m3shapes.follows = "m3shapes";
+    };
+
+    stowaway = {
+      url = "github:SpanishSyntax/Shards";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    wormhole = {
+      url = "github:SpanishSyntax/Fjord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    #################################################################
+    # Icebergs
+    #################################################################
+
+    barograph = {
+      url = "github:SpanishSyntax/Barograph";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+      inputs.prism.follows = "prism";
+    };
+
+    basecamp = {
+      url = "github:SpanishSyntax/Basecamp";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+      inputs.prism.follows = "prism";
+    };
+
+    borealis = {
+      url = "github:SpanishSyntax/Borealis";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+      inputs.prism.follows = "prism";
+    };
+
+    goggles = {
+      url = "github:SpanishSyntax/Goggles";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+      inputs.prism.follows = "prism";
+    };
+
     lantern = {
       url = "github:SpanishSyntax/Lantern";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
       inputs.barograph.follows = "barograph";
-    };
-
-    permafrost = {
-      url = "github:SpanishSyntax/PermaFrost";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.m3shapes.follows = "m3shapes";
     };
 
     prism = {
@@ -177,27 +192,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
       inputs.prism.follows = "prism";
-    };
-
-    shards = {
-      url = "github:SpanishSyntax/Shards";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    fjord = {
-      url = "github:SpanishSyntax/Fjord";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    helm = {
-      url = "github:SpanishSyntax/Helm";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.m3shapes.follows = "m3shapes";
-    };
-
-    compass = {
-      url = "github:SpanishSyntax/Compass";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     sled = {
@@ -224,6 +218,12 @@
     #################################################################
     # AI
     #################################################################
+
+    learnharness = {
+      url = "github:SpanishSyntax/Beacon";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
 
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";

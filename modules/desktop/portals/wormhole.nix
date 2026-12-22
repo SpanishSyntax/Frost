@@ -3,42 +3,27 @@
   lib,
   pkgs,
   inputs,
-  wrapBin ? null,
   ...
 }: let
-  cfg = config.frost.desktop.portals.fjord;
+  cfg = config.frost.desktop.portals.wormhole;
   pkg =
-    if inputs ? fjord
-    then inputs.fjord.packages.${pkgs.stdenv.hostPlatform.system}.default
+    if inputs ? wormhole
+    then inputs.wormhole.packages.${pkgs.stdenv.hostPlatform.system}.default
     else null;
-  wrappedPkg =
-    if wrapBin != null
-    then
-      wrapBin pkgs {
-        pkg = cfg.package;
-        name = "fjord";
-        target = "wormhole";
-      }
-    else cfg.package;
 in {
   options.frost.desktop.portals = {
-    fjord = {
-      enable = lib.mkEnableOption "Fjord Material 3 XDG desktop portal integration";
+    wormhole = {
+      enable = lib.mkEnableOption "Wormhole Material 3 XDG desktop portal integration";
       package = lib.mkOption {
         type = lib.types.nullOr lib.types.package;
         default = pkg;
-        description = "The Fjord package to use.";
+        description = "The Wormhole package to use.";
       };
     };
   };
 
   config = lib.mkIf (cfg.enable && cfg.package != null) {
-    environment.systemPackages = [wrappedPkg];
-
-    systemd.user.services.xdg-desktop-portal-wormhole = {
-      overrideStrategy = "asDropin";
-      aliases = ["fjord.service"];
-    };
+    environment.systemPackages = [cfg.package];
 
     frost.desktop.portals.xdg = {
       enable = lib.mkDefault true;

@@ -5,10 +5,10 @@
   inputs,
   ...
 }: let
-  cfg = config.frost.desktop.dms.permafrost;
+  cfg = config.frost.desktop.dms.airlock;
   pkg =
-    if inputs ? permafrost
-    then inputs.permafrost.packages.${pkgs.stdenv.hostPlatform.system}.default
+    if inputs ? airlock
+    then inputs.airlock.packages.${pkgs.stdenv.hostPlatform.system}.default
     else null;
   hyprlandPkg =
     if (config.programs.hyprland.package or null) != null
@@ -16,7 +16,7 @@
     else pkgs.hyprland;
   kbLayout = config.services.xserver.xkb.layout or "us";
   kbVariant = config.services.xserver.xkb.variant or "";
-  hyprlandConfig = pkgs.writeText "permafrost-hyprland.lua" ''
+  hyprlandConfig = pkgs.writeText "airlock-hyprland.lua" ''
     ${
       if cfg.primaryOutput != null
       then ''
@@ -78,7 +78,7 @@
     ["${cfg.package}/bin/astra-airlock"]
     ++ map lib.escapeShellArg cfg.extraArgs
   );
-  kanshiConfig = pkgs.writeText "permafrost-kanshi.conf" ''
+  kanshiConfig = pkgs.writeText "airlock-kanshi.conf" ''
     profile undocked {
       output "${cfg.primaryOutput}" enable position 0,0
     }
@@ -94,11 +94,11 @@
     }
   '';
   airlockSession = pkgs.writeShellApplication {
-    name = "permafrost-session";
+    name = "airlock-session";
     runtimeInputs = [pkgs.kanshi];
     text = ''
       ${lib.optionalString cfg.debug ''
-        echo "=== permafrost-session start $(date -Is) ===" >&2
+        echo "=== airlock-session start $(date -Is) ===" >&2
         echo "USER=''${USER:-} HOME=''${HOME:-} XDG_RUNTIME_DIR=''${XDG_RUNTIME_DIR:-} WAYLAND_DISPLAY=''${WAYLAND_DISPLAY:-}" >&2
       ''}
       kanshi -c ${lib.escapeShellArg kanshiConfig} &
@@ -126,12 +126,12 @@
     then ">/var/cache/astra-airlock/greeter.log 2>&1"
     else ">/dev/null 2>&1";
 in {
-  options.frost.desktop.dms.permafrost = {
-    enable = lib.mkEnableOption "PermaFrost Material 3 display manager greeter";
+  options.frost.desktop.dms.airlock = {
+    enable = lib.mkEnableOption "Airlock Material 3 display manager greeter";
     package = lib.mkOption {
       type = lib.types.nullOr lib.types.package;
       default = pkg;
-      description = "The PermaFrost greeter package to use.";
+      description = "The Airlock greeter package to use.";
     };
     compositor = lib.mkOption {
       type = lib.types.enum ["cage" "hyprland"];
@@ -155,7 +155,7 @@ in {
         if cfg.primaryOutput != null
         then "extend"
         else "last";
-      defaultText = lib.literalExpression ''if config.frost.desktop.dms.permafrost.primaryOutput != null then "extend" else "last"'';
+      defaultText = lib.literalExpression ''if config.frost.desktop.dms.airlock.primaryOutput != null then "extend" else "last"'';
       description = ''
         Cage multi-monitor mode (`-m`). `"last"` renders only on the
         last-connected output (preventing stretching across multiple screens);
@@ -172,12 +172,12 @@ in {
     cursorTheme = lib.mkOption {
       type = lib.types.str;
       default = "Bibata-Modern-Classic";
-      description = "Cursor theme used in the PermaFrost greeter.";
+      description = "Cursor theme used in the Airlock greeter.";
     };
     cursorSize = lib.mkOption {
       type = lib.types.int;
       default = 24;
-      description = "Cursor size used in the PermaFrost greeter.";
+      description = "Cursor size used in the Airlock greeter.";
     };
     cursorPackage = lib.mkOption {
       type = lib.types.nullOr lib.types.package;
