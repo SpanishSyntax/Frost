@@ -15,7 +15,6 @@
     };
 
     kernelParams = [
-      "usbcore.autosuspend=-1"
       "quiet"
       "splash"
       "boot.shell_on_fail"
