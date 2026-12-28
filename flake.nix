@@ -73,7 +73,10 @@
 
     # Keep upstream nixpkgs on tapes & tapes-deck so they hit https://tapes.cachix.org
     tapes.url = "github:futurekismo-oss/tapes";
-    tapes-deck.url = "github:LilaccFlowerr/tapes-deck";
+    tapes-deck = {
+      url = "github:LilaccFlowerr/tapes-deck";
+      inputs.tapes.follows = "tapes";
+    };
 
     featured-tapes = {
       url = "github:futurekismo-oss/featured-tapes";
@@ -254,6 +257,7 @@
 
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     hermes-webui = {

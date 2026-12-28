@@ -2,9 +2,24 @@
   config,
   lib,
   pkgs,
+  inputs ? {},
   ...
 }: let
   cfg = config.frost.system.runtime.nh;
+
+  # Pin only the heavy core nixpkgs / home-manager source trees (never iterate all
+  # flake inputs, which would force fetching unused lazy inputs like flox/hermes).
+  pinnedInputPaths = lib.unique (
+    lib.optional (inputs ? nixpkgs) inputs.nixpkgs.outPath
+    ++ lib.optional (inputs ? nixpkgs-unstable) inputs.nixpkgs-unstable.outPath
+    ++ lib.optional (inputs ? home-manager) inputs.home-manager.outPath
+    ++ lib.optional (inputs ? autofirma-nix && inputs.autofirma-nix ? inputs && inputs.autofirma-nix.inputs ? nixpkgs)
+      inputs.autofirma-nix.inputs.nixpkgs.outPath
+    ++ lib.optional (inputs ? tapes && inputs.tapes ? inputs && inputs.tapes.inputs ? nixpkgs)
+      inputs.tapes.inputs.nixpkgs.outPath
+    ++ lib.optional (inputs ? tapes-deck && inputs.tapes-deck ? inputs && inputs.tapes-deck.inputs ? nixpkgs)
+      inputs.tapes-deck.inputs.nixpkgs.outPath
+  );
 in {
   options.frost.system.runtime.nh = {
     enable = lib.mkEnableOption "nh (Yet another Nix CLI helper with bundled nom & nvd)";
@@ -40,6 +55,12 @@ in {
         default = "--keep-since 7d --keep 5";
         description = "Extra arguments passed to `nh clean all`.";
       };
+
+      keepFlakeInputs = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Pin active flake input source trees in system.extraDependencies so `nh clean` does not delete them and force re-downloading nixpkgs during eval.";
+      };
     };
   };
 
@@ -51,6 +72,8 @@ in {
         inherit (cfg.clean) enable dates extraArgs;
       };
     };
+
+    system.extraDependencies = lib.mkIf cfg.clean.keepFlakeInputs pinnedInputPaths;
 
     # NixOS asserts that `nix.gc.automatic` and `programs.nh.clean.enable` cannot both be true.
     nix.gc.automatic = lib.mkIf cfg.clean.enable (lib.mkForce false);
