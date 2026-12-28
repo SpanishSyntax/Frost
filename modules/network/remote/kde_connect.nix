@@ -15,21 +15,9 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    programs.kdeconnect.enable = true;
-
-    networking.firewall = lib.mkIf cfg.openFirewall {
-      allowedTCPPortRanges = [
-        {
-          from = 1714;
-          to = 1764;
-        }
-      ];
-      allowedUDPPortRanges = [
-        {
-          from = 1714;
-          to = 1764;
-        }
-      ];
+    programs.kdeconnect = {
+      enable = true;
+      openFirewall = cfg.openFirewall;
     };
   };
 }
