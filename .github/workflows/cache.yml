@@ -87,6 +87,8 @@ jobs:
         include:
           - name: learnharness
             targets: ".#learnharness"
+          - name: tapes
+            targets: ".#tapes .#tapes-deck"
           - name: atlas
             targets: ".#atlas"
           - name: astra-apps

@@ -23,10 +23,6 @@
     ++ lib.optional (inputs ? home-manager) inputs.home-manager.outPath
     ++ lib.optional (usesAutofirma && inputs ? autofirma-nix && inputs.autofirma-nix ? inputs && inputs.autofirma-nix.inputs ? nixpkgs)
       inputs.autofirma-nix.inputs.nixpkgs.outPath
-    ++ lib.optional (inputs ? tapes && inputs.tapes ? inputs && inputs.tapes.inputs ? nixpkgs)
-      inputs.tapes.inputs.nixpkgs.outPath
-    ++ lib.optional (inputs ? tapes-deck && inputs.tapes-deck ? inputs && inputs.tapes-deck.inputs ? nixpkgs)
-      inputs.tapes-deck.inputs.nixpkgs.outPath
   );
 in {
   options.frost.system.runtime.nh = {

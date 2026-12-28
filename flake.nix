@@ -71,10 +71,13 @@
       url = "github:Gerg-L/mnw";
     };
 
-    # Keep upstream nixpkgs on tapes & tapes-deck so they hit https://tapes.cachix.org
-    tapes.url = "github:futurekismo-oss/tapes";
+    tapes = {
+      url = "github:futurekismo-oss/tapes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     tapes-deck = {
       url = "github:LilaccFlowerr/tapes-deck";
+      inputs.nixpkgs.follows = "nixpkgs";
       inputs.tapes.follows = "tapes";
     };
 
@@ -351,6 +354,8 @@
       stowaway = inputs.stowaway.packages.${system}.default;
       wormhole = inputs.wormhole.packages.${system}.default;
       learnharness = inputs.learnharness.packages.${system}.default;
+      tapes = inputs.tapes.packages.${system}.default;
+      tapes-deck = inputs.tapes-deck.packages.${system}.default;
 
       barograph = inputs.barograph.packages.${system}.default;
       basecamp = inputs.basecamp.packages.${system}.default;
