@@ -15,6 +15,9 @@ in {
 
   options.frost.home.apps.office.tools.autofirma = {
     enable = lib.mkEnableOption "Autofirma feature set";
+    configuradorFnmt = {
+      enable = lib.mkEnableOption "Configurador FNMT (opt-in; only needed for requesting/renewing FNMT certificates via fnmtcr://)";
+    };
     dnieRemote = {
       enable = lib.mkEnableOption "DNIeRemote smartphone NFC DNIe reader (requires legacy OpenSSL 1.1)";
       package = lib.mkOption {
@@ -49,8 +52,8 @@ in {
         else lib.optionalAttrs (autofirmaPkgs ? dnieremote) {package = autofirmaPkgs.dnieremote;}
       ));
 
-    # FNMT certificate configurator
-    programs.configuradorfnmt =
+    # FNMT certificate configurator (opt-in; only needed when requesting/renewing FNMT certs)
+    programs.configuradorfnmt = lib.mkIf cfg.configuradorFnmt.enable (
       {
         enable = true;
         firefoxIntegration.profiles = {
@@ -61,7 +64,8 @@ in {
       }
       // lib.optionalAttrs (autofirmaPkgs ? configuradorfnmt) {
         package = autofirmaPkgs.configuradorfnmt;
-      };
+      }
+    );
 
     # Configure Firefox
     programs.firefox = {
