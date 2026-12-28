@@ -7,13 +7,21 @@
 }: let
   cfg = config.frost.system.runtime.nh;
 
-  # Pin only the heavy core nixpkgs / home-manager source trees (never iterate all
-  # flake inputs, which would force fetching unused lazy inputs like flox/hermes).
+  hmUsers = lib.attrValues (config.home-manager.users or {});
+  usesAutofirma = lib.any (
+    u: let
+      a = u.frost.home.apps.office.tools.autofirma or {};
+    in
+      (a.enable or false) || (a.configuradorFnmt.enable or false) || (a.dnieRemote.enable or false)
+  ) hmUsers;
+
+  # Pin only the heavy core nixpkgs / home-manager source trees actually used by this host
+  # (never iterate all flake inputs, which would force fetching unused lazy inputs like flox/hermes).
   pinnedInputPaths = lib.unique (
     lib.optional (inputs ? nixpkgs) inputs.nixpkgs.outPath
     ++ lib.optional (inputs ? nixpkgs-unstable) inputs.nixpkgs-unstable.outPath
     ++ lib.optional (inputs ? home-manager) inputs.home-manager.outPath
-    ++ lib.optional (inputs ? autofirma-nix && inputs.autofirma-nix ? inputs && inputs.autofirma-nix.inputs ? nixpkgs)
+    ++ lib.optional (usesAutofirma && inputs ? autofirma-nix && inputs.autofirma-nix ? inputs && inputs.autofirma-nix.inputs ? nixpkgs)
       inputs.autofirma-nix.inputs.nixpkgs.outPath
     ++ lib.optional (inputs ? tapes && inputs.tapes ? inputs && inputs.tapes.inputs ? nixpkgs)
       inputs.tapes.inputs.nixpkgs.outPath
