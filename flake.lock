@@ -280,11 +280,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798475209,
-        "narHash": "sha256-bwyS5RQE8yjlWtGWCnkP/yX7YLXwjqAtuWJTXvlqJV4=",
+        "lastModified": 1798479367,
+        "narHash": "sha256-4kEuP4dazoq/xp28MWHROtDrzB4Y4F8Phu57QIC2cFs=",
         "owner": "SpanishSyntax",
         "repo": "caelestia-shell",
-        "rev": "d54d60944f16abe86a67592e1a39be2a81d52a0d",
+        "rev": "c357205c6c658f42f9f84e9e83040054232423f8",
         "type": "github"
       },
       "original": {
