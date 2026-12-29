@@ -120,7 +120,7 @@
     };
 
     caelestia-dots = {
-      url = "github:caelestia-dots/caelestia/unstable";
+      url = "github:caelestia-dots/caelestia";
       flake = false;
     };
 

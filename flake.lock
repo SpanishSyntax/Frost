@@ -212,16 +212,15 @@
     "caelestia-dots": {
       "flake": false,
       "locked": {
-        "lastModified": 1797951701,
-        "narHash": "sha256-U6NWWM04NznWkGUjgvgjrMGBITbbVb0Lmy9xhpHK9ec=",
+        "lastModified": 1798448815,
+        "narHash": "sha256-hu9OrNNh9XbdMbt/yD9Y8CjKcp4MTW/jddU6r/KEFZo=",
         "owner": "caelestia-dots",
         "repo": "caelestia",
-        "rev": "890ecc78be74ce8319ae5e94e469ed3d70cb11cb",
+        "rev": "530547fa2fcd744636f811255720392fd7a166c8",
         "type": "github"
       },
       "original": {
         "owner": "caelestia-dots",
-        "ref": "unstable",
         "repo": "caelestia",
         "type": "github"
       }
