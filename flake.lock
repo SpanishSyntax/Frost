@@ -33,11 +33,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798614765,
-        "narHash": "sha256-WfQnlzCtZQoMPDNDZ9/PYk84nKCejc5Q55oNIvLapog=",
+        "lastModified": 1798701151,
+        "narHash": "sha256-BKbOFr5WhksvFV+Pgji7js6rj/7BR+dApCm/UJEgbDo=",
         "owner": "jacopone",
         "repo": "antigravity-nix",
-        "rev": "066cbb00a1a53580db6ddf07b1125a3504a286e6",
+        "rev": "a63ee869c3180d1a9784ebf33af7929bba1963bb",
         "type": "github"
       },
       "original": {
@@ -368,11 +368,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797949780,
-        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+        "lastModified": 1798698284,
+        "narHash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+        "rev": "8eca3aab851775a085ffac33064f23d25af1ae5d",
         "type": "github"
       },
       "original": {
@@ -594,11 +594,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1798637578,
-        "narHash": "sha256-4aFjPf3Ys+83oEPiPgEA66WSaObuxRhUt43oRfE1+g4=",
+        "lastModified": 1798716084,
+        "narHash": "sha256-J8XOFf8PnMrzRMu4KvUoRPokxaAHPnhxUytczQSmXWc=",
         "owner": "flox",
         "repo": "flox",
-        "rev": "2f7f674291d075f76e1eacccd1e5b3db64c3dd32",
+        "rev": "7e841c0b6b9ebaf96e0d7b9f13d266298eaa5609",
         "type": "github"
       },
       "original": {
@@ -667,11 +667,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798638773,
-        "narHash": "sha256-filQAEq94u7OdeNCmKiT3DLoST02tR5z+vk5dhqRSRA=",
+        "lastModified": 1798725539,
+        "narHash": "sha256-ksVXXTuKJhj4/04WWmMHQvfx6AHNve/Aei2E67DG3vM=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "bfbc6ad456581c447b6303dfd2eadd3a4e8bd8e7",
+        "rev": "cfa7979e450381bdce44872160ea41d2acc62605",
         "type": "github"
       },
       "original": {
@@ -687,11 +687,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798604099,
-        "narHash": "sha256-uRR4/HG06Js4LkTJtoMiDLobrWZms+SuJ5bKY7UR0iU=",
+        "lastModified": 1798694198,
+        "narHash": "sha256-IK6pxFGphlskjQ2xWzMiQoULW4LfvAP/lhI35s8K+BM=",
         "owner": "nesquena",
         "repo": "hermes-webui",
-        "rev": "7d7a2d3e1d54c36fb010bb54e8aa08e8407f9e48",
+        "rev": "ea64234ddd5bc1e4133f1030e677ab5c088dafe5",
         "type": "github"
       },
       "original": {
@@ -1081,11 +1081,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1798465808,
-        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -1113,11 +1113,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1798525466,
-        "narHash": "sha256-AV/dLwfn0HGrHFC0+CuFF8jTvdygZOooMIMN8dcycwc=",
+        "lastModified": 1798627441,
+        "narHash": "sha256-uL+VwtefSFGHFkQv2/jqwzHQB7WsnK2KZAVAA5dggV8=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2b3e32f383b898dd2d63f0133062d3f176925674",
+        "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
         "type": "github"
       },
       "original": {
@@ -1146,11 +1146,11 @@
     "notebooklm-mcp-cli": {
       "flake": false,
       "locked": {
-        "lastModified": 1798581304,
-        "narHash": "sha256-oOyCzYRMgyV/7yE2h6bIqOi4zsCUZgDkoVxwOlepEws=",
+        "lastModified": 1798658975,
+        "narHash": "sha256-X80LVZh9zqHD/L3Q3bwHOssbs2+KLi+WELT1KaL/oOM=",
         "owner": "jacob-bd",
         "repo": "gemini-notebook-mcp-cli",
-        "rev": "bad73bb066b4cf36e38d2cfe6696c44a20cc9b23",
+        "rev": "53c48d637f8574857ebeb0341d5cdbc94aadcc7c",
         "type": "github"
       },
       "original": {
@@ -1668,11 +1668,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798547040,
-        "narHash": "sha256-bH6cUN+fOllpYCc1MKxuPwKggkLBPPykvGsfe2HNHyY=",
+        "lastModified": 1798724267,
+        "narHash": "sha256-OMwWCr+9s35914vUQToQdDHpM3FuIlKq3kFSc4Fm7rk=",
         "owner": "LilaccFlowerr",
         "repo": "tapes-deck",
-        "rev": "340b167bdbf0cef905b6315c769c9cecf55b95de",
+        "rev": "ab21d119b97d5c72cf8e04556d7fd3ad6061f29f",
         "type": "github"
       },
       "original": {
