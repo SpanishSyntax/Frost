@@ -53,11 +53,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797431596,
-        "narHash": "sha256-UVQvkeP5KGxncoINUGgocLby5bpqjW8e19CjAhyW2pk=",
+        "lastModified": 1798833736,
+        "narHash": "sha256-D1GS0vSia3+Uta1vAHRue5krj10/ujRJdiiEx4CP5hM=",
         "owner": "SpanishSyntax",
         "repo": "Atlas",
-        "rev": "093316d5704d230e049d5fb281250a339a112cf4",
+        "rev": "026c95510e401d0c71f918b6e666d4a06fdd1687",
         "type": "github"
       },
       "original": {
