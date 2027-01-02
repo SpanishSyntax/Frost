@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -20,11 +21,13 @@ DEFAULT_FLAKE_URI = "github:SpanishSyntax/Frost"
 STARTER_HOSTS: dict[str, dict[str, str]] = {
     "workstation": {
         "disk": "/dev/nvme0n1",
+        "swap": "8G",
         "desc": "Hyprland + Caelestia + Airlock (user: wanderer)",
         "layout": "Disko (LUKS2 + Btrfs)",
     },
     "server": {
         "disk": "/dev/sda",
+        "swap": "",
         "desc": "Headless Docker + OpenSSH (user: frost)",
         "layout": "Disko (Btrfs)",
     },
@@ -205,8 +208,104 @@ def select_target_disk(host: str, arg_disk: str | None) -> str:
         ui.error(f"'{disk}' is not a valid block device. Please try again.")
 
 
-def stage_patched_flake(flake_uri: str, host: str, target_disk: str, tmp_root: Path) -> str:
-    """Clone or copy flake into tmp_root and patch hosts/<host>/disko.nix for target_disk."""
+def detect_ram_gib() -> int | None:
+    """Detect total physical RAM in GiB (rounded up to match installed DIMM size)."""
+    try:
+        meminfo = Path("/proc/meminfo").read_text(encoding="utf-8")
+        match = re.search(r"^MemTotal:\s+(\d+)\s+kB", meminfo, re.MULTILINE)
+        if not match:
+            return None
+        kb = int(match.group(1))
+        return max(1, math.ceil(kb / (1024 * 1024)))
+    except (OSError, ValueError):
+        return None
+
+
+def is_valid_swap_size(value: str) -> bool:
+    """Return True for valid Disko swapfile sizes like 4G, 16G, 512M."""
+    return bool(re.fullmatch(r"[1-9]\d*[MG]", value))
+
+
+def select_swap_size(host: str, arg_swap: str | None) -> str:
+    """Resolve Btrfs swapfile size via CLI flag or RAM-aware Prism menu."""
+    default_swap = STARTER_HOSTS.get(host, {}).get("swap", "")
+
+    if arg_swap:
+        normalized = arg_swap.strip().upper()
+        if not is_valid_swap_size(normalized):
+            ui.error_panel(
+                "Invalid Swap Size",
+                [f"'{arg_swap}' is not a valid swapfile size (use e.g. 4G, 8G, 16G, 512M)."],
+            )
+            sys.exit(1)
+        return normalized
+
+    if not default_swap:
+        return ""
+
+    ram_gib = detect_ram_gib()
+    options: list[tuple[str, str, str]] = []
+    seen: set[str] = set()
+
+    if ram_gib is not None:
+        ram_opt = f"{ram_gib}G"
+        options.append(
+            (
+                ram_opt,
+                ram_opt,
+                f"Match detected {ram_gib} GiB RAM (hibernation-ready, recommended)",
+            )
+        )
+        seen.add(ram_opt)
+
+    presets = [
+        ("4G", "Lightweight / small VM"),
+        ("8G", "Standard desktop swap"),
+        ("16G", "Workstation / multitasking"),
+        ("32G", "Heavy workloads / 32 GiB hibernation"),
+    ]
+    for size, desc in presets:
+        if size not in seen:
+            options.append((size, size, desc))
+            seen.add(size)
+
+    options.append(
+        (
+            "__custom__",
+            "Enter custom size...",
+            "Type a custom swapfile size (e.g. 12G, 24G, 512M)",
+        )
+    )
+
+    title = (
+        f"Select swapfile size (detected {ram_gib} GiB RAM)"
+        if ram_gib is not None
+        else "Select swapfile size"
+    )
+    selected = ui.select(title, options, default_index=0)
+    if selected != "__custom__":
+        return selected
+
+    fallback = f"{ram_gib}G" if ram_gib is not None else default_swap
+    while True:
+        entered = ui.prompt(
+            "Swapfile size (e.g. 8G, 16G, 512M)", default=fallback
+        ).strip().upper()
+        if is_valid_swap_size(entered):
+            return entered
+        ui.error(f"'{entered}' is not valid. Use a number followed by M or G (e.g. 16G).")
+
+
+def stage_patched_flake(
+    flake_uri: str,
+    host: str,
+    target_disk: str,
+    default_disk: str,
+    swap_size: str,
+    default_swap: str,
+    tmp_root: Path,
+) -> str:
+    """Clone or copy flake into tmp_root and patch hosts/<host>/disko.nix overrides."""
     tmp_flake = tmp_root / "flake"
     flake_path = Path(flake_uri)
 
@@ -247,17 +346,31 @@ def stage_patched_flake(flake_uri: str, host: str, target_disk: str, tmp_root: P
             f"Could not locate hosts/{host}/disko.nix in flake to override target disk."
         )
 
-    original = disko_file.read_text(encoding="utf-8")
-    patched, count = re.subn(
-        r'(device\s*=\s*(?:lib\.mkDefault\s+)?)"/dev/[^"]+"',
-        rf'\1"{target_disk}"',
-        original,
-        count=1,
-    )
-    if count == 0 or target_disk not in patched:
-        raise RuntimeError(
-            f"Failed to patch target disk '{target_disk}' into {disko_file}."
+    patched = disko_file.read_text(encoding="utf-8")
+
+    if target_disk and target_disk != default_disk:
+        patched, count = re.subn(
+            r'(device\s*=\s*(?:lib\.mkDefault\s+)?)"/dev/[^"]+"',
+            rf'\1"{target_disk}"',
+            patched,
+            count=1,
         )
+        if count == 0 or target_disk not in patched:
+            raise RuntimeError(
+                f"Failed to patch target disk '{target_disk}' into {disko_file}."
+            )
+
+    if swap_size and swap_size != default_swap:
+        patched, count = re.subn(
+            r'(swap\.swapfile\.size\s*=\s*)"[^"]+"',
+            rf'\1"{swap_size}"',
+            patched,
+            count=1,
+        )
+        if count == 0 or f'"{swap_size}"' not in patched:
+            raise RuntimeError(
+                f"Failed to patch swapfile size '{swap_size}' into {disko_file}."
+            )
 
     disko_file.write_text(patched, encoding="utf-8")
     return f"path:{tmp_flake}"
@@ -347,7 +460,7 @@ def print_help() -> None:
     ui.print_help(
         tagline="Declarative NixOS installer for Frost OS (Disko + persistence + Cachix)",
         usage=[
-            "frost-install [host] [flake-uri] [--disk /dev/...]",
+            "frost-install [host] [flake-uri] [--disk /dev/...] [--swap 16G]",
         ],
         commands=[
             ("workstation", STARTER_HOSTS["workstation"]["desc"]),
@@ -355,6 +468,7 @@ def print_help() -> None:
         ],
         options=[
             ("--disk <path>", "Target block device (e.g. /dev/nvme0n1, /dev/sda)"),
+            ("--swap <size>", "Btrfs swapfile size (e.g. 4G, 16G, 32G; auto-detected from RAM)"),
             ("-h, --help", "Show this help message and exit"),
         ],
         examples=[
@@ -379,6 +493,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("host", nargs="?", default=None)
     parser.add_argument("flake", nargs="?", default=None)
     parser.add_argument("--disk", default=None)
+    parser.add_argument("--swap", default=None)
     parser.add_argument("-h", "--help", action="store_true")
     return parser.parse_args(argv)
 
@@ -428,17 +543,23 @@ def main(argv: list[str] | None = None) -> int:
 
     host, flake_uri = select_host_and_flake(args.host, args.flake)
     target_disk = select_target_disk(host, args.disk)
+    swap_size = select_swap_size(host, args.swap)
     default_disk = STARTER_HOSTS.get(host, {}).get("disk", "")
+    default_swap = STARTER_HOSTS.get(host, {}).get("swap", "")
     layout_desc = STARTER_HOSTS.get(host, {}).get("layout", "Disko (host disko.nix)")
+
+    confirm_details: list[tuple[str, str]] = [
+        ("Target Host", host),
+        ("Flake URI", flake_uri),
+        ("Target Disk", target_disk or "(declared in host disko.nix)"),
+        ("Storage", layout_desc),
+    ]
+    if swap_size:
+        confirm_details.append(("Swapfile", swap_size))
 
     ui.status_card(
         "DESTRUCTIVE DISK WIPE CONFIRMATION",
-        details=[
-            ("Target Host", host),
-            ("Flake URI", flake_uri),
-            ("Target Disk", target_disk or "(declared in host disko.nix)"),
-            ("Storage", layout_desc),
-        ],
+        details=confirm_details,
         warning="ALL EXISTING DATA ON THE TARGET DISK WILL BE PERMANENTLY ERASED.",
         border_color="1;31",
     )
@@ -453,11 +574,29 @@ def main(argv: list[str] | None = None) -> int:
     tmp_root: Path | None = None
     try:
         install_flake = flake_uri
-        if target_disk and target_disk != default_disk:
+        needs_disk_patch = bool(target_disk and target_disk != default_disk)
+        needs_swap_patch = bool(swap_size and swap_size != default_swap)
+        if needs_disk_patch or needs_swap_patch:
             tmp_root = Path(tempfile.mkdtemp(prefix="frost-install-"))
-            with ui.spinner(f"Staging temporary flake copy for {target_disk}..."):
-                install_flake = stage_patched_flake(flake_uri, host, target_disk, tmp_root)
-            ui.success(f"Staged flake targeting {target_disk}")
+            patch_desc = ", ".join(
+                part
+                for part in (
+                    f"disk={target_disk}" if needs_disk_patch else "",
+                    f"swap={swap_size}" if needs_swap_patch else "",
+                )
+                if part
+            )
+            with ui.spinner(f"Staging temporary flake copy ({patch_desc})..."):
+                install_flake = stage_patched_flake(
+                    flake_uri,
+                    host,
+                    target_disk,
+                    default_disk,
+                    swap_size,
+                    default_swap,
+                    tmp_root,
+                )
+            ui.success(f"Staged flake ({patch_desc})")
 
         flake_target = f"{install_flake}#{host}"
 

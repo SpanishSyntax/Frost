@@ -14,15 +14,15 @@ This document covers operational recipes, maintenance tasks, and CLI workflows f
 # Interactive Prism TUI from a stock NixOS live ISO (picks host & disk via arrow-key menus)
 sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost
 
-# Or pre-select host / custom flake URI directly
-sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> [flake-uri] [--disk /dev/...]
+# Or pre-select host / custom flake URI / disk / swap directly
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> [flake-uri] [--disk /dev/...] [--swap 16G]
 ```
 
 If `[flake-uri]` is omitted, `frost-install` uses `.` when run inside a local flake checkout and otherwise defaults to `github:SpanishSyntax/Frost`.
 
 ### Execution Pipeline
 
-1. **Interactive Prism Wizard**: Launches arrow-key menus (`↑/↓` or `j/k`) to select the host archetype (`workstation`, `server`, or custom fleet host) and target disk detected via `lsblk`, staging a temporary patched flake copy when a non-default disk is selected.
+1. **Interactive Prism Wizard**: Launches arrow-key menus (`↑/↓` or `j/k`) to select the host archetype (`workstation`, `server`, or custom fleet host), target disk detected via `lsblk`, and Btrfs swapfile size (auto-detecting installed RAM from `/proc/meminfo` for hibernation-ready sizing), staging a temporary patched flake copy whenever a non-default disk or swap size is chosen.
 2. **Disko Execution**: Runs `disko --mode disko` against the selected host configuration, partitioning the drive and formatting LUKS/Btrfs/swap filesystems.
 3. **Persist Setup**: Creates required persistence directories:
    - `/mnt/persist/etc/ssh`
