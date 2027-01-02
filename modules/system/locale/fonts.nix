@@ -44,7 +44,7 @@ in {
           vista-fonts
         ];
 
-      fontDir.enable = cfg.x11FontDir.enable;
+      fontDir.enable = lib.mkIf cfg.x11FontDir.enable true;
 
       fontconfig = {
         enable = true;
