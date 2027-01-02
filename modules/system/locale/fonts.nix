@@ -73,5 +73,8 @@ in {
         };
       };
     };
+
+    # Keep xwayland on the pre-built cache.nixos.org binary even when services.flatpak enables fonts.fontDir
+    programs.xwayland.defaultFontPath = lib.mkIf (!cfg.x11FontDir.enable) (lib.mkDefault "");
   };
 }
