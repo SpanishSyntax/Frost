@@ -54,9 +54,9 @@ The repository is structured into distinct, non-overlapping domains:
 ```text
 Frost/
 ├── flake.nix               # Flake inputs, library exports, and starter configurations
-├── installer/              # Deployment & rescue tooling (frost-install, frost-recover)
+├── installer/              # Deployment & rescue tooling (frost-install Prism TUI, frost-recover)
 │   ├── default.nix         # Derivations for installer tools
-│   ├── install.sh          # Automated Disko partitioning & deployment script
+│   ├── install.py          # Automated Prism TUI Disko partitioning & deployment installer
 │   └── recover.sh          # Auto-mounting rescue tool for Btrfs impermanence
 ├── lib/
 │   └── helpers/            # Reusable builders (mkSystem, mkHome, recursive file scraper)
@@ -80,10 +80,11 @@ Frost/
     ├── home.nix            # Central user module collector
     ├── applications/       # 110+ XDG-categorized app modules (ai, dev, gaming, graphics, ...)
     ├── desktop/            # Wayland shells (caelestia) & desktop tools (borealis, caelestia_cli)
-    ├── environment/        # configsPath / extraConfigs / mkSource, fonts, GTK, XDG, ignores
+    ├── environment/        # configsPath / extraConfigs / mkSource, fonts, GTK, notifications, XDG, ignores
     ├── services/           # User services (syncthing, google_drive)
     └── users/              # User profiles
-        └── frost.nix       # Generic starter user environment
+        ├── wanderer.nix    # Starter graphical workstation user (Caelestia + Hyprland)
+        └── frost.nix       # Lightweight starter server user
 ```
 
 ---

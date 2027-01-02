@@ -153,7 +153,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 | :--- | :--- | :--- |
 | `core` | `bluetooth`, `sqlite`, `usbutils`, `zip` | Core CLI and archive utilities |
 | `desktop` | `atlas`, `gnome_characters`, `gnome_file_roller`, `gnome_files`, `gnome_system_monitor`, `thunar` | Graphical file managers, archive extractors, and system monitors |
-| `shell` | `bat`, `curl`, `eza`, `fastfetch`, `file`, `fzf`, `glow`, `jq`, `kitty`, `magika`, `pay_respects`, `pdfgrep`, `ripgrep`, `starship`, `tmux`, `tree`, `wget`, `zoxide`, `zsh` | GPU-accelerated terminal (`kitty`), Zsh + Starship prompt, and modern Unix CLI replacements |
+| `shell` | `bat`, `btop`, `curl`, `eza`, `fastfetch`, `file`, `fzf`, `glow`, `jq`, `kitty`, `magika`, `pay_respects`, `pdfgrep`, `ripgrep`, `starship`, `tmux`, `tree`, `wget`, `zoxide`, `zsh` | GPU-accelerated terminal (`kitty`), Zsh + Starship prompt, and modern Unix CLI replacements |
 | `virtualization` | `boxbuddy`, `devbox`, `distrobox`, `docker`, `kontainer`, `virt_manager` | Distrobox container management, Devbox environments, and Libvirt GUI |
 | `accessories` | `calculator`, `gnome_calculator`, `gnome_calendar`, `gnome_clocks`, `gnome_fretboard`, `gnome_typing`, `gnome_weather`, `memorado`, `rime`, `rss` | Rime batch filename sanitizer, desktop calculators, clocks, and flashcards |
 
@@ -161,14 +161,14 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `shells` | `caelestia` | Caelestia Quickshell desktop shell (`compositor`, `manageConfig`, `systemd.enable`) |
+| `shells` | `caelestia` | Caelestia Quickshell desktop shell (`compositor`, `manageConfig`, `manageHypr`, `systemd.enable`) |
 | `tools` | `awww`, `borealis`, `caelestia_cli` | Dynamic atmospheric wallpaper daemon (`borealis`) and shell CLI |
 
 ### Environment & Services (`frost.home.environment.*`, `frost.home.services.*`)
 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
-| `environment` | `configsPath`, `mutable`, `extraConfigs`, `mkSource`, `fonts`, `gtk`, `xdg`, `ignores` | Centralized dotfile path resolver (pure store vs live out-of-store symlinks), theming, and XDG directories |
+| `environment` | `configsPath`, `mutable`, `extraConfigs`, `mkSource`, `fonts`, `gtk`, `notifications`, `xdg`, `ignores` | Centralized dotfile path resolver (pure store vs live out-of-store symlinks), theming, FreeDesktop notifications, and XDG directories |
 | `services` | `google_drive`, `syncthing` | User-level Rclone Google Drive FUSE mount and Syncthing continuous file synchronization |
 
 ### Example Configuration

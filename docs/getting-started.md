@@ -16,6 +16,20 @@ This guide walks through deploying a system using Frost, either as a standalone 
 
 ---
 
+## Quick Install (Brand-New Machine from NixOS Live ISO)
+
+Boot a UEFI NixOS live ISO, connect to the internet, and launch the interactive **Prism TUI** installer:
+
+```bash
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost
+```
+
+Select `workstation` and your target disk from the arrow-key menu. After installation and reboot:
+- Unlock LUKS with the passphrase you chose during Disko.
+- Log into **Airlock → Hyprland + Caelestia** as `wanderer` / `frost`, then run `passwd` to change your password.
+
+---
+
 ## Adoption Models
 
 Frost supports two primary architectural workflows:
