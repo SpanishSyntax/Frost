@@ -25,7 +25,7 @@ If `[flake-uri]` is omitted, `frost-install` uses `.` when run inside a local fl
 1. **Interactive Prism Wizard**: Launches arrow-key menus (`↑/↓` or `j/k`) and 1-Enter defaults to select the host archetype (`workstation`, `server`, or custom fleet host), target disk (`lsblk`), RAM-detected Btrfs swapfile size, username/hostname, keyboard layout (LUKS console, Airlock, and Hyprland), and NVIDIA driver (auto-detected if an NVIDIA GPU is present).
 2. **Disko Execution**: Runs `disko --mode disko` against the staged flake, partitioning the drive and formatting LUKS/Btrfs/swap filesystems.
 3. **Persist Setup & Wi-Fi Carry-Over**: Creates `/mnt/persist/etc/{ssh,sops,secrets/initrd}`, generates SSH/Dropbear/age host keys, copies any active live ISO NetworkManager Wi-Fi profiles into `/mnt`, and displays the host's age public key in a Prism panel.
-4. **NixOS Install & Flake Persistence**: Invokes `nixos-install --flake "<flake-uri>#<host>" --no-root-passwd` with Frost's Cachix caches pre-configured, then saves the customized flake into `~/Frost` so `nh os switch` works immediately on first boot.
+4. **NixOS Install & Flake Persistence**: Invokes `nixos-install --flake "<flake-uri>#<host>" --no-root-passwd` with Frost's Cachix caches pre-configured, then saves the customized flake into `~/Frost` (and wires `frost.home.environment.configsPath` to `~/Frost/configs/home` on `workstation` for live writable dotfiles) so `nh os switch` works immediately on first boot.
 
 > [!CAUTION]
 > **Destructive Disk Wipe & Liability Disclaimer**
