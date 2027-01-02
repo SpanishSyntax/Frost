@@ -19,19 +19,24 @@ in {
     };
   };
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf cfg.enable (let
+    tvEnabled = config.frost.home.apps.system.shell.television.enable;
+  in {
     frost.home.apps.system.shell.television.enable = lib.mkDefault true;
 
     programs.nix-search-tv = {
       enable = true;
-      enableTelevisionIntegration = true;
+      enableTelevisionIntegration = tvEnabled;
       settings = {
         inherit (cfg) indexes;
       };
     };
 
     home.shellAliases = {
-      ns = "tv nix-search-tv";
+      ns =
+        if tvEnabled
+        then "tv nix-search-tv"
+        else "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
     };
-  };
+  });
 }
