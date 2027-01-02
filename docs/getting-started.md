@@ -11,7 +11,7 @@ This guide walks through deploying a system using Frost, either as a standalone 
   mkdir -p ~/.config/nix
   echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
   ```
-- **NixOS target machine** or virtual machine with UEFI support and network connectivity.
+- **NixOS target machine** or virtual machine with UEFI support, network connectivity, and **at least 4 GB RAM** (recommended for NixOS flake evaluation on the RAM-backed live ISO).
 - A target disk device (you can confirm or pick your drive interactively during `frost-install`, e.g. `/dev/nvme0n1` or `/dev/sda`).
 
 ---
