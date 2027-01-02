@@ -222,6 +222,7 @@ in {
     ];
 
     home.packages = with pkgs; [
+      gtk3 # Provides gtk-launch for launching XDG .desktop entries
       xdg-user-dirs
       xdg-user-dirs-gtk
       xdg-utils

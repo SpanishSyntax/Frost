@@ -9,6 +9,10 @@ in {
   options.frost.home.environment.gtk.enable = lib.mkEnableOption "GTK config";
 
   config = lib.mkIf cfg.enable {
+    home.packages = [
+      pkgs.glib # Provides gsettings for runtime GTK/cursor theme updates
+    ];
+
     home.sessionVariables = {
       NIXOS_OZONE_WL = "1";
     };

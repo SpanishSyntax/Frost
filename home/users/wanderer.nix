@@ -1,15 +1,9 @@
-{pkgs, ...}: {
-  home.packages = with pkgs; [
-    btop
-    glib # gsettings (used by Caelestia Hyprland cursor setup)
-    gtk3 # gtk-launch (used by Caelestia pathpicker & Wormhole AppChooser)
-    libnotify # notify-send
-  ];
-
+{...}: {
   frost.home = {
     environment = {
       fonts.enable = true;
       gtk.enable = true;
+      notifications.enable = true;
       xdg.enable = true;
     };
 
@@ -81,6 +75,7 @@
         };
         shell = {
           bat.enable = true;
+          btop.enable = true;
           curl.enable = true;
           eza.enable = true;
           fastfetch.enable = true;
