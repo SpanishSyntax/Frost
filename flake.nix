@@ -141,11 +141,6 @@
       inputs.m3shapes.follows = "m3shapes";
     };
 
-    stowaway = {
-      url = "github:SpanishSyntax/Stowaway";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     wormhole = {
       url = "github:SpanishSyntax/Wormhole";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -351,7 +346,6 @@
       airlock = inputs.airlock.packages.${system}.default;
       atlas = inputs.atlas.packages.${system}.default;
       flightdeck = inputs.flightdeck.packages.${system}.default;
-      stowaway = inputs.stowaway.packages.${system}.default;
       wormhole = inputs.wormhole.packages.${system}.default;
       learnharness = inputs.learnharness.packages.${system}.default;
       tapes = inputs.tapes.packages.${system}.default;

@@ -92,7 +92,7 @@ jobs:
           - name: atlas
             targets: ".#atlas"
           - name: astra-apps
-            targets: ".#airlock .#flightdeck .#stowaway .#wormhole"
+            targets: ".#airlock .#flightdeck .#wormhole"
           - name: icebergs
             targets: ".#barograph .#basecamp .#borealis .#goggles .#lantern .#prism .#rime .#searchlight .#skald .#sled .#snowpack"
 

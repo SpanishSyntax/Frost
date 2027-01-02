@@ -1366,7 +1366,6 @@
         "snowpack": "snowpack",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
-        "stowaway": "stowaway",
         "subtui": "subtui",
         "tapes": "tapes",
         "tapes-deck": "tapes-deck",
@@ -1565,26 +1564,6 @@
       "original": {
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "type": "github"
-      }
-    },
-    "stowaway": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797936323,
-        "narHash": "sha256-NAKtyuc3wkcNovTFUlFBWiFUE4eo+sdhN40jFoSENS4=",
-        "owner": "SpanishSyntax",
-        "repo": "Stowaway",
-        "rev": "ed4bf8f5f8668bd54797754daaccb1a1cdd82bbf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SpanishSyntax",
-        "repo": "Stowaway",
         "type": "github"
       }
     },

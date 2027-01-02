@@ -162,7 +162,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
 | `shells` | `caelestia` | Caelestia Quickshell desktop shell (`compositor`, `manageConfig`, `systemd.enable`) |
-| `tools` | `awww`, `borealis`, `caelestia_cli`, `stowaway` | Dynamic atmospheric wallpaper daemon (`borealis`), Wayland clipboard/emoji overlay (`stowaway`), and shell CLI |
+| `tools` | `awww`, `borealis`, `caelestia_cli` | Dynamic atmospheric wallpaper daemon (`borealis`) and shell CLI |
 
 ### Environment & Services (`frost.home.environment.*`, `frost.home.services.*`)
 
@@ -210,7 +210,6 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
       tools = {
         borealis.enable = true;
         caelestia_cli.enable = true;
-        stowaway.enable = true;
       };
     };
 
