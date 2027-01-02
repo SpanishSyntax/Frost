@@ -19,36 +19,9 @@ pcall(function()
   end
 end)
 
+-- Frost Caelestia Hyprland Variable Overrides (Starter)
+-- Uses upstream Caelestia keybinds by default; override any variable from hypr/variables.lua here.
 return {
-  -- Touchpad
-  touchpadScrollFactor = 0.8,
-
-  -- Gaps
-  windowGapsIn = 5,
-  windowGapsOut = 10,
-  singleWindowGapsOut = 10,
-
-  -- Misc
   cursorTheme = "Bibata-Modern-Classic",
   sleepGestureCmd = "systemctl suspend",
-  specialWsCloseAny = false,
-
-  -- Workspaces
-  kbMoveWinToWs = "SUPER + SHIFT",
-  kbMoveWinToWsSilent = "SUPER + ALT",
-  kbMoveWinToWsGroup = "CTRL + SUPER + SHIFT",
-  kbMoveWinToWsSpecial = { "SUPER + SHIFT + S", "CTRL + SUPER + SHIFT + Up" },
-  kbNextWs = { "SUPER + mouse_down", "CTRL + SUPER + Right", "SUPER + Page_Down" },
-  kbPrevWs = { "SUPER + mouse_up", "CTRL + SUPER + Left", "SUPER + Page_Up" },
-
-  -- Apps (Super + W is bound to the browser special workspace in hypr-user.lua)
-  kbBrowser = "",
-  kbFileExplorer = "SUPER + E",
-
-  -- Utilities
-  kbScreenshot = "SUPER + SHIFT + Print",
-  kbScreenshotRegion = { "Print", "SUPER + SHIFT + ALT + Print" },
-
-  -- Launcher
-  kbLauncher = "SUPER + Return",
 }

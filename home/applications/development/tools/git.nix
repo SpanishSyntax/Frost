@@ -32,10 +32,14 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.packages = [
-      pkgs.gh
       pkgs.ghr
       pkgs.lazygit
     ];
+
+    programs.gh = {
+      enable = true;
+      gitCredentialHelper.enable = true;
+    };
 
     programs.git = {
       enable = true;

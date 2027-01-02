@@ -1014,7 +1014,7 @@ def main(argv: list[str] | None = None) -> int:
                 [
                     ("Desktop", "Airlock → Hyprland + Caelestia"),
                     ("Login", f"{plan.username} / frost  (run 'passwd' after first login)"),
-                    ("Keybinds", "Super+Enter: Launcher · Super+T: Term · Super+W: Web · Super+E: Files · Super+Q: Close"),
+                    ("Keybinds", "Super: Launcher · Super+T: Term · Super+W: Browser · Super+E: Files · Super+Q: Close"),
                 ]
             )
             tip = "Remove the live USB and run 'reboot' to enter Airlock → Caelestia."
