@@ -596,23 +596,31 @@ def apply_workstation_patches(tmp_flake: Path, plan: InstallPlan) -> None:
             )
             user_profile.write_text(txt, encoding="utf-8")
 
-    # 3b. Point workstation Home Manager configsPath at saved ~/Frost/configs/home
+    # 3b. Ensure workstation Home Manager configsPath points at saved ~/Frost/configs/home
     # so ~/.config/caelestia/shell.json (and nvim/zsh.d) are writable out-of-store symlinks
     if plan.host == "workstation":
         effective_user = plan.username or default_user
         hm_file = host_dir / "home-manager.nix"
         if hm_file.is_file() and effective_user:
             txt = hm_file.read_text(encoding="utf-8")
-            configs_line = (
-                f'      frost.home.environment.configsPath = "/home/{effective_user}/Frost/configs/home";'
-            )
-            if "frost.home.environment.configsPath" not in txt:
+            target_path = f'"/home/{effective_user}/Frost/configs/home"'
+            if "frost.home.environment.configsPath" in txt:
+                txt = re.sub(
+                    r'(frost\.home\.environment\.configsPath\s*=\s*(?:lib\.mkDefault\s+)?)"[^"]+"',
+                    rf"\1{target_path}",
+                    txt,
+                    count=1,
+                )
+            else:
+                configs_line = (
+                    f"      frost.home.environment.configsPath = lib.mkDefault {target_path};"
+                )
                 txt = txt.replace(
                     "      home.stateVersion = stateVersion;",
                     f"      home.stateVersion = stateVersion;\n{configs_line}",
                     1,
                 )
-                hm_file.write_text(txt, encoding="utf-8")
+            hm_file.write_text(txt, encoding="utf-8")
 
     # 4. Patch Hyprland Caelestia keyboard layout for workstation
     if plan.host == "workstation" and plan.keymap and plan.keymap != default_keymap:
