@@ -328,6 +328,10 @@
         username = "frost";
         host = "frost";
       };
+      wanderer = mkHome {
+        username = "wanderer";
+        host = "wanderer";
+      };
     };
 
     packages.x86_64-linux = let

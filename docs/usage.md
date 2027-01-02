@@ -11,13 +11,17 @@ This document covers operational recipes, maintenance tasks, and CLI workflows f
 ### Usage
 
 ```bash
-sudo nix run github:SpanishSyntax/Frost#install -- <host> [flake-uri]
+# From a stock NixOS live ISO (enables flakes for the outer nix invocation;
+# frost-install automatically enables flakes & Frost binary caches for child steps)
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> [flake-uri]
 ```
+
+If `[flake-uri]` is omitted, `frost-install` uses `.` when run inside a local flake checkout and otherwise defaults to `github:SpanishSyntax/Frost`.
 
 ### Execution Pipeline
 
-1. **Safety Confirmation**: Verifies target host and confirms destructive drive repartitioning.
-2. **Disko Execution**: Runs `disko --mode disko` against the selected host configuration, partitioning the drive and formatting Btrfs/ext4/swap filesystems.
+1. **Disk Selection & Confirmation**: Lists detected drives via `lsblk`, lets you confirm the default or pick another block device (staging a temporary patched flake copy if a non-default disk is chosen), and confirms destructive drive repartitioning.
+2. **Disko Execution**: Runs `disko --mode disko` against the selected host configuration, partitioning the drive and formatting LUKS/Btrfs/swap filesystems.
 3. **Persist Setup**: Creates required persistence directories:
    - `/mnt/persist/etc/ssh`
    - `/mnt/persist/etc/sops`
@@ -27,7 +31,7 @@ sudo nix run github:SpanishSyntax/Frost#install -- <host> [flake-uri]
    - Generates a Dropbear ed25519 key for early remote LUKS unlocking.
    - Initializes SOPS age identity file (`/mnt/persist/etc/sops/identities.txt`).
    - Prints the host's age public key derived via `ssh-to-age`.
-5. **NixOS Install**: Invokes `nixos-install --flake "<flake-uri>#<host>" --no-root-passwd`.
+5. **NixOS Install**: Invokes `nixos-install --flake "<flake-uri>#<host>" --no-root-passwd` with Frost's Cachix binary caches pre-configured in `NIX_CONFIG`.
 
 > [!CAUTION]
 > **Destructive Disk Wipe & Liability Disclaimer**
@@ -45,7 +49,7 @@ sudo nix run github:SpanishSyntax/Frost#install -- <host> [flake-uri]
 
 ```bash
 # Run rescue tool from a live installer environment
-sudo nix run github:SpanishSyntax/Frost#recover
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#recover
 ```
 
 ### Recovery Actions

@@ -6,13 +6,13 @@ This guide walks through deploying a system using Frost, either as a standalone 
 
 ## Prerequisites
 
-- **Nix** with experimental features enabled (`nix-command`, `flakes`):
+- **Nix** with experimental features enabled (`nix-command`, `flakes`) — on a stock NixOS live ISO, pass `--extra-experimental-features "nix-command flakes"` directly to `sudo nix ...`, or configure it persistently:
   ```bash
   mkdir -p ~/.config/nix
   echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
   ```
 - **NixOS target machine** or virtual machine with UEFI support and network connectivity.
-- A target disk device matching your Disko declarations (e.g. `/dev/nvme0n1` or `/dev/sda`).
+- A target disk device (you can confirm or pick your drive interactively during `frost-install`, e.g. `/dev/nvme0n1` or `/dev/sda`).
 
 ---
 
@@ -40,19 +40,19 @@ cd ~/Frost
 
 Frost ships with two pre-configured host archetypes:
 
-- **Workstation** (`hosts/workstation/`): Hyprland Wayland compositor, GNOME Desktop Environment option, SDDM / Caelestia greeter, PipeWire low-latency audio, and NVMe Disko partitioning.
-- **Server** (`hosts/server/`): Headless server setup with OpenSSH, Docker OCI container runtime, and SATA Disko partitioning.
+- **Workstation** (`hosts/workstation/`): Hyprland Wayland compositor, Caelestia desktop shell, Airlock greeter, Wormhole portal, PipeWire low-latency audio, and LUKS + Btrfs Disko partitioning (starter user `wanderer`, default password `frost`).
+- **Server** (`hosts/server/`): Headless server setup with OpenSSH, Docker OCI container runtime, and SATA Disko partitioning (starter user `frost`, default password `frost`).
 
 Inspect `hosts/workstation/configuration.nix` or `hosts/server/configuration.nix` and enable the modules you need.
 
 ### 3. Set User Credentials
 
-Edit `hosts/workstation/users.nix`:
+Edit `hosts/workstation/users.nix` (or change the starter password with `passwd` after first boot):
 
 ```nix
-users.users.frost = {
+users.users.wanderer = {
   isNormalUser = true;
-  extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
+  extraGroups = [ "wheel" "networkmanager" "video" "audio" "render" ];
   initialPassword = "change-me-immediately";
   # openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAA..." ];
 };

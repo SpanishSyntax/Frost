@@ -9,6 +9,8 @@
     runtimeInputs = [
       diskoPkg
       pkgs.git
+      pkgs.gnugrep
+      pkgs.gnused
       pkgs.dropbear
       pkgs.ssh-to-age
       pkgs.openssh

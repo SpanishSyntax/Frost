@@ -1,0 +1,24 @@
+{
+    "apps": {
+        "terminal": [
+            "kitty"
+        ],
+        "browser": [
+            "firefox"
+        ],
+        "editor": [
+            "kitty",
+            "-e",
+            "nvim"
+        ],
+        "fileExplorer": [
+            "atlas"
+        ],
+        "audioSettings": [
+            "pwvucontrol"
+        ],
+        "shell": [
+            "zsh"
+        ]
+    }
+}

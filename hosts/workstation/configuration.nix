@@ -9,6 +9,11 @@
     kernelParams = [];
   };
 
+  hardware.graphics.enable = true;
+
+  # Unlock gnome-keyring automatically on Airlock/greetd password login
+  security.pam.services.greetd.enableGnomeKeyring = true;
+
   # Frost OS Modular Configuration
   frost = {
     system = {
@@ -18,7 +23,10 @@
         fonts.enable = true;
         locales.locale = "en_US.UTF-8";
       };
-      runtime.home_manager.enable = true;
+      runtime = {
+        home_manager.enable = true;
+        nh.enable = true;
+      };
     };
 
     hardware = {
@@ -33,22 +41,35 @@
     };
 
     network = {
-      stack.networking = {
-        hostname = "frost-workstation";
-        backend = "networkmanager";
+      stack = {
+        networking = {
+          hostname = "frost-workstation";
+          backend = "networkmanager";
+          waitOnline = false;
+        };
+        firewall.enable = true;
       };
     };
 
     security = {
-      auth.polkit.enable = true;
+      auth.polkit = {
+        enable = true;
+        agent = "kde";
+      };
       secrets.gnome_keyring.enable = true;
     };
 
     desktop = {
-      des.gnome.enable = true;
-      dms.sddm.enable = true;
+      dms.airlock = {
+        enable = true;
+        compositor = "hyprland";
+        primaryOutput = null;
+      };
       wms.hyprland.enable = true;
-      portals.xdg.enable = true;
+      portals = {
+        xdg.enable = true;
+        wormhole.enable = true;
+      };
     };
   };
 }

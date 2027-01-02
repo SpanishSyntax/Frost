@@ -1,0 +1,23 @@
+{
+  "toggles": {
+    "browser": {
+      "firefox": {
+        "enable": true,
+        "match": [
+          { "class": "firefox", "initial_title": "Mozilla Firefox" }
+        ],
+        "command": ["firefox"],
+        "move": true
+      }
+    },
+    "sysmon": {
+      "btop": {
+        "match": [
+          { "class": "btop" }
+        ],
+        "command": ["kitty", "--class", "btop", "-T", "btop", "btop"],
+        "move": true
+      }
+    }
+  }
+}

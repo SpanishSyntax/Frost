@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   inputs,
   stateVersion,
@@ -46,5 +47,5 @@
     ];
   };
 
-  users.mutableUsers = false;
+  users.mutableUsers = lib.mkDefault false;
 }

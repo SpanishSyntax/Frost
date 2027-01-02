@@ -46,7 +46,7 @@ Frost/
 ├── hosts/                  # Host profiles & archetypes
 │   ├── base.nix            # Core Nix settings (GC, flakes, trusted-users)
 │   ├── boot.nix            # Standard systemd-boot loader configuration
-│   ├── workstation/        # Starter graphical workstation (Hyprland + GNOME)
+│   ├── workstation/        # Starter graphical workstation (Hyprland + Caelestia + Airlock)
 │   └── server/             # Starter headless server (Docker + SSH)
 ├── modules/                # System-level 2-level modules (frost.* namespace)
 │   ├── system/             # Boot (console, custom Plymouth builder), locale, runtime, storage
@@ -66,7 +66,8 @@ Frost/
     ├── environment/        # configsPath / extraConfigs / mkSource, fonts, GTK, XDG, ignores
     ├── services/           # User services (syncthing, google_drive)
     └── users/              # User profiles
-        └── frost.nix       # Generic starter user environment
+        ├── wanderer.nix    # Starter graphical workstation user (Caelestia + Hyprland)
+        └── frost.nix       # Lightweight starter server user
 ```
 
 ---
@@ -84,16 +85,16 @@ Ideal for configuring a single workstation or server directly in one repository:
    ```
 
 2. **Adjust starter configurations**:
-   - `hosts/workstation/` — Pre-configured with Hyprland, GNOME, PipeWire, SDDM, and Disko NVMe partitioning.
-   - `hosts/server/` — Pre-configured headless setup with Docker, OpenSSH, and standard Disko SATA partitioning.
-   - `home/users/frost.nix` — Starter user dotfiles (Zsh, Starship, Neovim, Kitty, Git).
+   - `hosts/workstation/` — Pre-configured with Hyprland, Caelestia shell, Airlock greeter, Wormhole portal, PipeWire, and LUKS + Btrfs Disko partitioning (default user `wanderer`, password `frost`).
+   - `hosts/server/` — Pre-configured headless setup with Docker, OpenSSH, and standard Disko SATA partitioning (default user `frost`, password `frost`).
+   - `home/users/wanderer.nix` & `home/users/frost.nix` — Starter user dotfiles (Caelestia, Atlas, Zsh, Starship, Neovim, Kitty, Git).
 
 3. **Customize credentials**:
-   In `hosts/workstation/users.nix`, adjust user settings and authorized SSH keys:
+   In `hosts/workstation/users.nix`, adjust user settings and authorized SSH keys (or run `passwd` after first login):
    ```nix
-   users.users.frost = {
+   users.users.wanderer = {
      isNormalUser = true;
-     extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
+     extraGroups = [ "wheel" "networkmanager" "video" "audio" "render" ];
      initialPassword = "your-password-here";
      # openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAA..." ];
    };
@@ -168,15 +169,18 @@ Frost packages deployment and rescue utilities available as Flake apps:
 
 ### 1. frost-install — Automated Partitioning & Deployment
 
-Executes Disko to partition and format drives, prepares persistent directory structures (`/persist`), sets up host SSH keys, and installs NixOS:
+Lists detected drives so you can confirm or pick your target disk, runs Disko to partition and format the drive, prepares persistent directory structures (`/persist`), sets up host SSH/age keys, automatically enables flakes + Frost's binary caches for child steps, and installs NixOS:
 
 ```bash
-# Direct execution from live installer:
-sudo nix run github:SpanishSyntax/Frost#install -- workstation
+# Direct one-command execution from a stock NixOS live ISO:
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- workstation
 
-# From a local clone:
-sudo nix run .#install -- workstation
+# From a local clone (or custom fleet repository):
+sudo nix --extra-experimental-features "nix-command flakes" run .#install -- workstation
 ```
+
+> [!NOTE]
+> The starter `workstation` boots directly into **Airlock → Hyprland + Caelestia** with default credentials `wanderer` / `frost` (`users.mutableUsers = true`, so you can immediately run `passwd` after logging in).
 
 > [!CAUTION]
 > **Destructive Disk Wipe & Liability Disclaimer**
@@ -189,8 +193,8 @@ sudo nix run .#install -- workstation
 Detects Btrfs root partitions (including LUKS-encrypted roots), discovers subvolumes (`@`, `@nix`, `@persist`, `@home`, `@boot`), and mounts them cleanly to `/mnt`:
 
 ```bash
-# Auto-detects and mounts root filesystem to /mnt
-sudo nix run github:SpanishSyntax/Frost#recover
+# Auto-detects and mounts root filesystem to /mnt (from a NixOS live ISO)
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#recover
 
 # Enter the system chroot
 sudo nixos-enter
