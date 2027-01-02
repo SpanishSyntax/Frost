@@ -6,13 +6,9 @@ This guide walks through deploying a system using Frost, either as a standalone 
 
 ## Prerequisites
 
-- **Nix** with experimental features enabled (`nix-command`, `flakes`) — on a stock NixOS live ISO, pass `--extra-experimental-features "nix-command flakes"` directly to `sudo nix ...`, or configure it persistently:
-  ```bash
-  mkdir -p ~/.config/nix
-  echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
-  ```
 - **NixOS target machine** or virtual machine with UEFI support, network connectivity, and **at least 4 GB RAM** (recommended for NixOS flake evaluation on the RAM-backed live ISO).
 - A target disk device (you can confirm or pick your drive interactively during `frost-install`, e.g. `/dev/nvme0n1` or `/dev/sda`).
+- *(Existing non-Frost NixOS systems only)* Enable flakes in `~/.config/nix/nix.conf` (`experimental-features = nix-command flakes`) before running `nixos-rebuild switch --flake .#workstation`. On a live ISO, the one-command installer below handles flakes automatically.
 
 ---
 

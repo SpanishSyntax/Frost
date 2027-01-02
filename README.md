@@ -175,11 +175,8 @@ Launches an interactive **Prism** terminal UI to pick your host profile and targ
 # Interactive TUI straight from a stock NixOS live ISO:
 sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost
 
-# Or pre-select a host directly:
-sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- workstation
-
-# From a local clone (or custom fleet repository):
-sudo nix --extra-experimental-features "nix-command flakes" run .#install -- workstation
+# Or deploy a specific host from a private fleet repository:
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> <flake-uri>
 ```
 
 > [!NOTE]
