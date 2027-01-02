@@ -2,15 +2,17 @@
   pkgs,
   inputs,
 }: let
-  diskoPkg = inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.disko;
+  system = pkgs.stdenv.hostPlatform.system;
+  diskoPkg = inputs.disko.packages.${system}.disko;
+  prismPkg = inputs.prism.packages.${system}.default;
+  pythonEnv = pkgs.python3.withPackages (_: [prismPkg]);
 
   frostInstall = pkgs.writeShellApplication {
     name = "frost-install";
     runtimeInputs = [
+      pythonEnv
       diskoPkg
       pkgs.git
-      pkgs.gnugrep
-      pkgs.gnused
       pkgs.dropbear
       pkgs.ssh-to-age
       pkgs.openssh
@@ -18,7 +20,9 @@
       pkgs.coreutils
       pkgs.util-linux
     ];
-    text = builtins.readFile ./install.sh;
+    text = ''
+      exec "${pythonEnv}/bin/python3" "${./install.py}" "$@"
+    '';
   };
 
   frostRecover = pkgs.writeShellApplication {

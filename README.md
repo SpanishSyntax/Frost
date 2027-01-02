@@ -38,8 +38,8 @@ In polar extremes, frost is not inert freezing—it is the crystalline glaze tha
 ```text
 Frost/
 ├── flake.nix               # Flake inputs, library exports, and starter configurations
-├── installer/              # Automated installation & rescue tools (frost-install, frost-recover)
-│   ├── install.sh
+├── installer/              # Automated installation & rescue tools (frost-install Prism TUI, frost-recover)
+│   ├── install.py
 │   └── recover.sh
 ├── lib/                    # Helpers (mkSystem generator, recursive file scraper)
 │   └── helpers/
@@ -167,12 +167,15 @@ Ideal if you maintain a private fleet repository containing host identities, dis
 
 Frost packages deployment and rescue utilities available as Flake apps:
 
-### 1. frost-install — Automated Partitioning & Deployment
+### 1. frost-install — Automated Prism TUI Installer
 
-Lists detected drives so you can confirm or pick your target disk, runs Disko to partition and format the drive, prepares persistent directory structures (`/persist`), sets up host SSH/age keys, automatically enables flakes + Frost's binary caches for child steps, and installs NixOS:
+Launches an interactive **Prism** terminal UI to pick your host profile and target disk (via `lsblk`), runs Disko partitioning & formatting, prepares persistent directories (`/persist`) and host SSH/Dropbear/age keys, automatically enables flakes + Frost's binary caches for child steps, and installs NixOS:
 
 ```bash
-# Direct one-command execution from a stock NixOS live ISO:
+# Interactive TUI straight from a stock NixOS live ISO:
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost
+
+# Or pre-select a host directly:
 sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- workstation
 
 # From a local clone (or custom fleet repository):

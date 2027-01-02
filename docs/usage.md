@@ -11,16 +11,18 @@ This document covers operational recipes, maintenance tasks, and CLI workflows f
 ### Usage
 
 ```bash
-# From a stock NixOS live ISO (enables flakes for the outer nix invocation;
-# frost-install automatically enables flakes & Frost binary caches for child steps)
-sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> [flake-uri]
+# Interactive Prism TUI from a stock NixOS live ISO (picks host & disk via arrow-key menus)
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost
+
+# Or pre-select host / custom flake URI directly
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> [flake-uri] [--disk /dev/...]
 ```
 
 If `[flake-uri]` is omitted, `frost-install` uses `.` when run inside a local flake checkout and otherwise defaults to `github:SpanishSyntax/Frost`.
 
 ### Execution Pipeline
 
-1. **Disk Selection & Confirmation**: Lists detected drives via `lsblk`, lets you confirm the default or pick another block device (staging a temporary patched flake copy if a non-default disk is chosen), and confirms destructive drive repartitioning.
+1. **Interactive Prism Wizard**: Launches arrow-key menus (`↑/↓` or `j/k`) to select the host archetype (`workstation`, `server`, or custom fleet host) and target disk detected via `lsblk`, staging a temporary patched flake copy when a non-default disk is selected.
 2. **Disko Execution**: Runs `disko --mode disko` against the selected host configuration, partitioning the drive and formatting LUKS/Btrfs/swap filesystems.
 3. **Persist Setup**: Creates required persistence directories:
    - `/mnt/persist/etc/ssh`
@@ -30,7 +32,7 @@ If `[flake-uri]` is omitted, `frost-install` uses `.` when run inside a local fl
    - Copies existing installer SSH keys or generates a fresh ed25519 host key.
    - Generates a Dropbear ed25519 key for early remote LUKS unlocking.
    - Initializes SOPS age identity file (`/mnt/persist/etc/sops/identities.txt`).
-   - Prints the host's age public key derived via `ssh-to-age`.
+   - Displays the host's age public key derived via `ssh-to-age` in a Prism panel.
 5. **NixOS Install**: Invokes `nixos-install --flake "<flake-uri>#<host>" --no-root-passwd` with Frost's Cachix binary caches pre-configured in `NIX_CONFIG`.
 
 > [!CAUTION]
