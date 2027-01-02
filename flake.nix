@@ -131,7 +131,7 @@
     };
 
     atlas = {
-      url = "github:SpanishSyntax/Atlas";
+      url = "github:AstraSuite/Atlas";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

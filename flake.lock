@@ -53,15 +53,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1798837051,
-        "narHash": "sha256-0LVxy5bYFtx2x+xHYlVY622e8BQ9042dhxHPsjKRtFo=",
-        "owner": "SpanishSyntax",
+        "lastModified": 1798848059,
+        "narHash": "sha256-ioPp/Tqt7gmOeh1+N3gBBMTQpyThCKNUoRPdW3DwQ4M=",
+        "owner": "AstraSuite",
         "repo": "Atlas",
-        "rev": "5d5ff72d9a4a013b0b2895894efc2a9e375417dd",
+        "rev": "66e4a55f2a1e904ec1ac479dc4a03bb225750546",
         "type": "github"
       },
       "original": {
-        "owner": "SpanishSyntax",
+        "owner": "AstraSuite",
         "repo": "Atlas",
         "type": "github"
       }
