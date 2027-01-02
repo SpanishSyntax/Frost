@@ -11,6 +11,8 @@
 
   hardware.graphics.enable = true;
 
+  services.xserver.xkb.layout = "us";
+
   # Unlock gnome-keyring automatically on Airlock/greetd password login
   security.pam.services.greetd.enableGnomeKeyring = true;
 
@@ -25,7 +27,10 @@
       };
       runtime = {
         home_manager.enable = true;
-        nh.enable = true;
+        nh = {
+          enable = true;
+          flake = "/home/wanderer/Frost";
+        };
       };
     };
 

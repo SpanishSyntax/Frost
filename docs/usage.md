@@ -14,26 +14,18 @@ This document covers operational recipes, maintenance tasks, and CLI workflows f
 # Interactive Prism TUI from a stock NixOS live ISO (picks host & disk via arrow-key menus)
 sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost
 
-# Or pre-select host / custom flake URI / disk / swap directly
-sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> [flake-uri] [--disk /dev/...] [--swap 16G]
+# Or pre-select host / custom flake URI / options directly
+sudo nix --extra-experimental-features "nix-command flakes" run github:SpanishSyntax/Frost#install -- <host> [flake-uri] [--disk /dev/...] [--swap 16G] [--user name] [--hostname name] [--keymap us]
 ```
 
 If `[flake-uri]` is omitted, `frost-install` uses `.` when run inside a local flake checkout and otherwise defaults to `github:SpanishSyntax/Frost`.
 
 ### Execution Pipeline
 
-1. **Interactive Prism Wizard**: Launches arrow-key menus (`↑/↓` or `j/k`) to select the host archetype (`workstation`, `server`, or custom fleet host), target disk detected via `lsblk`, and Btrfs swapfile size (auto-detecting installed RAM from `/proc/meminfo` for hibernation-ready sizing), staging a temporary patched flake copy whenever a non-default disk or swap size is chosen.
-2. **Disko Execution**: Runs `disko --mode disko` against the selected host configuration, partitioning the drive and formatting LUKS/Btrfs/swap filesystems.
-3. **Persist Setup**: Creates required persistence directories:
-   - `/mnt/persist/etc/ssh`
-   - `/mnt/persist/etc/sops`
-   - `/mnt/persist/etc/secrets/initrd`
-4. **Host Identity & Keys**:
-   - Copies existing installer SSH keys or generates a fresh ed25519 host key.
-   - Generates a Dropbear ed25519 key for early remote LUKS unlocking.
-   - Initializes SOPS age identity file (`/mnt/persist/etc/sops/identities.txt`).
-   - Displays the host's age public key derived via `ssh-to-age` in a Prism panel.
-5. **NixOS Install**: Invokes `nixos-install --flake "<flake-uri>#<host>" --no-root-passwd` with Frost's Cachix binary caches pre-configured in `NIX_CONFIG`.
+1. **Interactive Prism Wizard**: Launches arrow-key menus (`↑/↓` or `j/k`) and 1-Enter defaults to select the host archetype (`workstation`, `server`, or custom fleet host), target disk (`lsblk`), RAM-detected Btrfs swapfile size, username/hostname, keyboard layout (LUKS console, Airlock, and Hyprland), and NVIDIA driver (auto-detected if an NVIDIA GPU is present).
+2. **Disko Execution**: Runs `disko --mode disko` against the staged flake, partitioning the drive and formatting LUKS/Btrfs/swap filesystems.
+3. **Persist Setup & Wi-Fi Carry-Over**: Creates `/mnt/persist/etc/{ssh,sops,secrets/initrd}`, generates SSH/Dropbear/age host keys, copies any active live ISO NetworkManager Wi-Fi profiles into `/mnt`, and displays the host's age public key in a Prism panel.
+4. **NixOS Install & Flake Persistence**: Invokes `nixos-install --flake "<flake-uri>#<host>" --no-root-passwd` with Frost's Cachix caches pre-configured, then saves the customized flake into `~/Frost` so `nh os switch` works immediately on first boot.
 
 > [!CAUTION]
 > **Destructive Disk Wipe & Liability Disclaimer**

@@ -6,38 +6,45 @@
 }: let
   cfg = config.frost.system.locale.fonts;
 in {
-  options.frost.system.locale.fonts.enable =
-    lib.mkEnableOption "Fonts";
+  options.frost.system.locale.fonts = {
+    enable = lib.mkEnableOption "Fonts";
+
+    x11FontDir.enable = lib.mkEnableOption "legacy X11 fontDir (note: overrides xwayland default_font_path and triggers a local xwayland build)";
+
+    microsoftFonts.enable = lib.mkEnableOption "unfree Microsoft corefonts and vista-fonts (downloaded and extracted locally)";
+  };
 
   config = lib.mkIf cfg.enable {
     fonts = {
-      packages = with pkgs; [
-        inter
-        material-symbols
+      packages = with pkgs;
+        [
+          inter
+          material-symbols
 
-        libertinus
-        source-serif
-        source-sans
-        source-code-pro
-        eb-garamond
-        merriweather
-        recursive
+          libertinus
+          source-serif
+          source-sans
+          source-code-pro
+          eb-garamond
+          merriweather
+          recursive
 
-        liberation_ttf
+          liberation_ttf
 
-        corefonts
-        vista-fonts
+          noto-fonts
+          noto-fonts-cjk-sans
+          noto-fonts-cjk-serif
+          noto-fonts-color-emoji
 
-        noto-fonts
-        noto-fonts-cjk-sans
-        noto-fonts-cjk-serif
-        noto-fonts-color-emoji
+          dejavu_fonts
+          gyre-fonts
+        ]
+        ++ lib.optionals cfg.microsoftFonts.enable [
+          corefonts
+          vista-fonts
+        ];
 
-        dejavu_fonts
-        gyre-fonts
-      ];
-
-      fontDir.enable = true;
+      fontDir.enable = cfg.x11FontDir.enable;
 
       fontconfig = {
         enable = true;
