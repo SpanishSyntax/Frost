@@ -25,11 +25,14 @@
           bash.enable = true;
           nix.enable = true;
         };
-        tools.git = {
-          enable = true;
-          userName = "Wanderer";
-          userEmail = "wanderer@frost.local";
-          signByDefault = false;
+        tools = {
+          git = {
+            enable = true;
+            userName = "Wanderer";
+            userEmail = "wanderer@frost.local";
+            signByDefault = false;
+          };
+          nix_search_tv.enable = true;
         };
       };
 

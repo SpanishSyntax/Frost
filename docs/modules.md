@@ -87,7 +87,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 | Category | Modules | Description |
 | :--- | :--- | :--- |
 | `editors` | `nvim`, `vscode`, `zed`, `android_studio` | Modal terminal and graphical IDEs with out-of-store config support |
-| `tools` | `basecamp`, `dbeaver`, `git`, `heimdall`, `postman`, `prism` | DevShell scaffolding, Git/SSH signing, database & API clients, and terminal UI engine |
+| `tools` | `basecamp`, `dbeaver`, `git`, `heimdall`, `nix_search_tv`, `postman`, `prism` | DevShell scaffolding, Git/SSH signing, fuzzy Nix search TUI (`ns`), database & API clients, and terminal UI engine |
 | `langs` | `bash`, `cpp`, `go`, `java`, `js`, `latex`, `lua`, `markdown`, `nginx`, `nix`, `python`, `rust`, `toml`, `typst`, `yaml` | Language toolchains, LSP servers, formatters, and linters |
 
 #### Gaming (`frost.home.apps.gaming.*`)
@@ -153,7 +153,7 @@ User modules live under `frost.home.apps.*` (following XDG desktop categories), 
 | :--- | :--- | :--- |
 | `core` | `bluetooth`, `sqlite`, `usbutils`, `zip` | Core CLI and archive utilities |
 | `desktop` | `atlas`, `gnome_characters`, `gnome_file_roller`, `gnome_files`, `gnome_system_monitor`, `thunar` | Graphical file managers, archive extractors, and system monitors |
-| `shell` | `bat`, `btop`, `curl`, `eza`, `fastfetch`, `file`, `fzf`, `glow`, `jq`, `kitty`, `magika`, `pay_respects`, `pdfgrep`, `ripgrep`, `starship`, `tmux`, `tree`, `wget`, `zoxide`, `zsh` | GPU-accelerated terminal (`kitty`), Zsh + Starship prompt, and modern Unix CLI replacements |
+| `shell` | `bat`, `btop`, `curl`, `eza`, `fastfetch`, `file`, `fzf`, `glow`, `jq`, `kitty`, `magika`, `pay_respects`, `pdfgrep`, `ripgrep`, `starship`, `television`, `tmux`, `tree`, `wget`, `zoxide`, `zsh` | GPU-accelerated terminal (`kitty`), Zsh + Starship prompt, Television fuzzy finder, and modern Unix CLI replacements |
 | `virtualization` | `boxbuddy`, `devbox`, `distrobox`, `docker`, `kontainer`, `virt_manager` | Distrobox container management, Devbox environments, and Libvirt GUI |
 | `accessories` | `calculator`, `gnome_calculator`, `gnome_calendar`, `gnome_clocks`, `gnome_fretboard`, `gnome_typing`, `gnome_weather`, `memorado`, `rime`, `rss` | Rime batch filename sanitizer, desktop calculators, clocks, and flashcards |
 
