@@ -12,6 +12,7 @@
     runtimeInputs = [
       pythonEnv
       diskoPkg
+      pkgs.cryptsetup
       pkgs.git
       pkgs.dropbear
       pkgs.ssh-to-age

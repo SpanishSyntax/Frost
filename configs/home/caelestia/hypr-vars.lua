@@ -30,6 +30,7 @@ return {
 
   -- Misc
   cursorTheme = "Bibata-Modern-Classic",
+  sleepGestureCmd = "systemctl suspend",
   specialWsCloseAny = false,
 
   -- Workspaces

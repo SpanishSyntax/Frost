@@ -1,6 +1,9 @@
 {pkgs, ...}: {
-  home.packages = [
-    pkgs.btop
+  home.packages = with pkgs; [
+    btop
+    glib # gsettings (used by Caelestia Hyprland cursor setup)
+    gtk3 # gtk-launch (used by Caelestia pathpicker & Wormhole AppChooser)
+    libnotify # notify-send
   ];
 
   frost.home = {

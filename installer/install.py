@@ -30,11 +30,25 @@ STARTER_HOSTS: dict[str, dict[str, str]] = {
     },
 }
 
-NIX_CONFIG_BLOCK = """\
-experimental-features = nix-command flakes
-extra-substituters = https://glacier.cachix.org https://nix-community.cachix.org https://tapes.cachix.org https://cache.flox.dev
-extra-trusted-public-keys = glacier.cachix.org-1:FsFpCwnVLYKA5n4ZFGMRkO/HNkM4I8dlOLetUlFoVfI= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= tapes.cachix.org-1:7kG+f53cmbxxASjiOPF9il5CQbNOVtgm676ld0lwP7U= flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs=
-"""
+EXTRA_SUBSTITUTERS = (
+    "https://glacier.cachix.org "
+    "https://nix-community.cachix.org "
+    "https://tapes.cachix.org "
+    "https://cache.flox.dev"
+)
+
+EXTRA_TRUSTED_PUBLIC_KEYS = (
+    "glacier.cachix.org-1:FsFpCwnVLYKA5n4ZFGMRkO/HNkM4I8dlOLetUlFoVfI= "
+    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= "
+    "tapes.cachix.org-1:7kG+f53cmbxxASjiOPF9il5CQbNOVtgm676ld0lwP7U= "
+    "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
+)
+
+NIX_CONFIG_BLOCK = (
+    "experimental-features = nix-command flakes\n"
+    f"extra-substituters = {EXTRA_SUBSTITUTERS}\n"
+    f"extra-trusted-public-keys = {EXTRA_TRUSTED_PUBLIC_KEYS}\n"
+)
 
 ui = UI(app_name="frost", icon="❄️", badge_color="1;36")
 
@@ -205,7 +219,16 @@ def stage_patched_flake(flake_uri: str, host: str, target_disk: str, tmp_root: P
         )
     else:
         subprocess.run(
-            ["nix", "flake", "clone", flake_uri, "--dest", str(tmp_flake)],
+            [
+                "nix",
+                "--extra-experimental-features",
+                "nix-command flakes",
+                "flake",
+                "clone",
+                flake_uri,
+                "--dest",
+                str(tmp_flake),
+            ],
             check=True,
             capture_output=True,
             text=True,
@@ -238,6 +261,33 @@ def stage_patched_flake(flake_uri: str, host: str, target_disk: str, tmp_root: P
 
     disko_file.write_text(patched, encoding="utf-8")
     return f"path:{tmp_flake}"
+
+
+def cleanup_previous_mounts() -> None:
+    """Clean up leftover mounts/swap/LUKS mapper from any earlier aborted install."""
+    subprocess.run(["swapoff", "-a"], check=False, capture_output=True)
+    subprocess.run(["umount", "-R", "/mnt"], check=False, capture_output=True)
+    if Path("/dev/mapper/cryptroot").exists():
+        subprocess.run(["cryptsetup", "close", "cryptroot"], check=False, capture_output=True)
+
+
+def copy_live_wifi_connections() -> int:
+    """Carry over NetworkManager Wi-Fi profiles from the live ISO into /mnt."""
+    src_dir = Path("/etc/NetworkManager/system-connections")
+    if not src_dir.is_dir():
+        return 0
+    files = [p for p in src_dir.iterdir() if p.is_file()]
+    if not files:
+        return 0
+    dst_dir = Path("/mnt/etc/NetworkManager/system-connections")
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for src in files:
+        dst = dst_dir / src.name
+        shutil.copy2(src, dst)
+        os.chmod(dst, 0o600)
+        copied += 1
+    return copied
 
 
 def setup_persistence_and_keys() -> str:
@@ -352,6 +402,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
 
+    if not Path("/sys/firmware/efi/efivars").is_dir():
+        ui.error_panel(
+            "UEFI Boot Required",
+            [
+                "Frost OS uses systemd-boot and GPT/EFI partitioning, but this",
+                "machine appears to have booted the live ISO in Legacy BIOS mode.",
+                "",
+                "Reboot your PC, open the BIOS/UEFI boot menu, and select the",
+                "UEFI entry for your NixOS USB drive before running frost-install.",
+            ],
+        )
+        return 1
+
     configure_nix_env()
 
     ui.status_card(
@@ -400,6 +463,7 @@ def main(argv: list[str] | None = None) -> int:
 
         # 1. Disko partitioning & formatting (direct TTY for interactive LUKS passphrase)
         ui.action(f"[1/4] Partitioning and formatting with Disko ({host})...")
+        cleanup_previous_mounts()
         if host == "workstation":
             ui.info("Disko will prompt you to set a LUKS disk encryption passphrase.")
         subprocess.run(
@@ -408,10 +472,13 @@ def main(argv: list[str] | None = None) -> int:
         )
         ui.success("Disko partitioning and mount completed")
 
-        # 2. Persistent storage directories & host cryptographic identity
-        with ui.spinner("[2/4] Setting up /mnt/persist and host SSH/Dropbear/age keys..."):
+        # 2. Persistent storage directories, host keys & live Wi-Fi profiles
+        with ui.spinner("[2/4] Setting up /mnt/persist, host keys, and Wi-Fi profiles..."):
             age_pubkey = setup_persistence_and_keys()
+            wifi_count = copy_live_wifi_connections()
         ui.success("Persistent identity initialized")
+        if wifi_count:
+            ui.info(f"Copied {wifi_count} live ISO NetworkManager connection(s) into target system")
         ui.panel(
             f"HOST AGE PUBLIC KEY ({host})",
             [age_pubkey],
@@ -421,7 +488,18 @@ def main(argv: list[str] | None = None) -> int:
         # 3. NixOS installation (direct TTY so Cachix downloads & progress stream live)
         ui.action(f"[3/4] Installing NixOS ({flake_target})...")
         subprocess.run(
-            ["nixos-install", "--flake", flake_target, "--no-root-passwd"],
+            [
+                "nixos-install",
+                "--flake",
+                flake_target,
+                "--no-root-passwd",
+                "--option",
+                "extra-substituters",
+                EXTRA_SUBSTITUTERS,
+                "--option",
+                "extra-trusted-public-keys",
+                EXTRA_TRUSTED_PUBLIC_KEYS,
+            ],
             check=True,
         )
 
@@ -435,11 +513,11 @@ def main(argv: list[str] | None = None) -> int:
             details.extend(
                 [
                     ("Desktop", "Airlock → Hyprland + Caelestia"),
-                    ("Username", "wanderer"),
-                    ("Password", "frost"),
+                    ("Login", "wanderer / frost  (run 'passwd' after first login)"),
+                    ("Keybinds", "Super+Enter: Launcher · Super+T: Term · Super+W: Web · Super+E: Files · Super+Q: Close"),
                 ]
             )
-            tip = "Reboot, log in as wanderer / frost, then run 'passwd' to set your own password."
+            tip = "Remove the live USB and run 'reboot' to enter Airlock → Caelestia."
         elif host == "server":
             details.extend([("Username", "frost"), ("Password", "frost")])
 
